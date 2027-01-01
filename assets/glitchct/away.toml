@@ -1,0 +1,14 @@
+# Place your own file at assets/glitchct/away.toml in the site root.
+# 在站点同路径创建此文件即可覆盖默认值。仅保留需要的语言，语录会写入公开网页。
+# VA-11 HALL-A · Jill / https://cowlevel.net/article/1945887
+# 中文据玩家整理节选，英文为 AI 译文，可能存在误差。English translations may contain errors.
+zh = [
+  "调制饮料，改变人生。",
+  "调制人生，改变饮料。",
+  "等等……好像说岔了。"
+]
+en = [
+  "Time to mix drinks and change lives.",
+  "Time to mix lives and change drinks.",
+  "Wait… I think I said that wrong."
+]

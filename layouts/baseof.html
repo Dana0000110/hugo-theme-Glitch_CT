@@ -48,6 +48,12 @@
   </dialog>
   {{ end }}
   {{ if ne .Kind "404" }}{{ partial "footer.html" . }}{{ end }}
+  {{ if site.Params.awayTitle }}
+    {{ with resources.Get "glitchct/away.toml" }}
+      {{ $lines := . | transform.Unmarshal }}
+      <script type="application/json" id="away-titles">{{ dict "zh" $lines.zh "en" $lines.en | jsonify | safeJS }}</script>
+    {{ end }}
+  {{ end }}
   {{ partial "head/js.html" . }}
   {{ partial "custom/body-end.html" . }}
 </body>

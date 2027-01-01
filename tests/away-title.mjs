@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { initAwayTitle } from '../assets/js/away-title.js';
+
+const { JSDOM } = createRequire(import.meta.url)('jsdom');
+
+test('one new title per absence, restoring the actual page title on return', t => {
+  const dom = new JSDOM('<title>A &amp; B</title><script type="application/json" id="away-titles"></script>', { pretendToBeVisual: true });
+  const { window } = dom;
+  const { document } = window;
+  Object.assign(globalThis, { window, document });
+  t.after(() => { dom.window.close(); delete globalThis.window; delete globalThis.document; });
+  let focused = true;
+  document.hasFocus = () => focused;
+  const fire = type => (type === 'visibilitychange' ? document : window).dispatchEvent(new window.Event(type));
+  document.querySelector('script').textContent = JSON.stringify({ zh: ['甲', '乙', '甲', '', null], en: ['Away'] });
+  initAwayTitle();
+  assert.equal(document.title, 'A & B');
+  focused = false;
+  fire('blur');
+  const first = document.title;
+  assert.ok(['甲', '乙'].includes(first));
+  fire('visibilitychange');
+  assert.equal(document.title, first);
+  focused = true;
+  fire('focus');
+  assert.equal(document.title, 'A & B');
+  document.title = 'New post';
+  focused = false;
+  fire('visibilitychange');
+  assert.equal(document.title, first === '甲' ? '乙' : '甲');
+  fire('pagehide');
+  assert.equal(document.title, 'New post');
+  document.documentElement.dataset.lang = 'en';
+  fire('pageshow');
+  assert.equal(document.title, 'Away');
+  focused = true;
+  fire('visibilitychange');
+  assert.equal(document.title, 'New post');
+});

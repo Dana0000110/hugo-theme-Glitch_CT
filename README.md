@@ -1,18 +1,20 @@
 <h1 align="center">GlitchCT</h1>
 
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md" lang="en">English</a></p>
+
 <p align="center">
   GlitchCT 是一款专为 <a href="https://gohugo.io/"><img src="docs/hugo.svg" alt="" width="19" height="19"> <strong>Hugo</strong></a> 设计的博客主题，灵感来自《VA-11 HALL-A》。<br>
   白天窝在被炉旁读文章，入夜到吧台调一杯，换一种配色。
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/tree/v0.1.0-beta.1"><strong>v0.1.0-beta.1</strong></a> ·
+  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/tree/v0.1.0-beta.2"><strong>v0.1.0-beta.2</strong></a> ·
   <a href="https://gohugo.io/installation/">Hugo Extended ≥ 0.158.0</a> ·
   <a href="LICENSE">MITNC-1.0</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/tags/v0.1.0-beta.1.zip">下载主题</a> ·
+  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/tags/v0.1.0-beta.2.zip">下载主题</a> ·
   <a href="https://dana0000110.github.io/GlitchCT-Wiki/">中文手册</a> ·
   <a href="https://dana0000110.github.io/GlitchCT-Wiki/en/">English Wiki</a> ·
   <a href="https://dana0000110.github.io/GlitchCT-Wiki/settings/">配置速查</a> ·
@@ -32,14 +34,18 @@
 
 ## 快速开始
 
-已在 Hugo Extended 0.165.0 上测试。在已有 Git 博客的根目录运行下面的命令。也可以[下载 ZIP](https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/tags/v0.1.0-beta.1.zip)，将解压出的主题文件夹放到 `themes/GlitchCT/`。
+已在 Hugo Extended 0.165.0 上测试。**使用主题无需 Node.js 或 npm**，仅在选择 npm 更新时需要它们。
+
+**npm**　[首次接入](https://dana0000110.github.io/GlitchCT-Wiki/settings/#npm)后，在博客根目录运行 `npm run theme:update` 跟随 GitHub 标签更新。[指定版本回退](https://dana0000110.github.io/GlitchCT-Wiki/settings/#npm-rollback)会保留站点配置和文章。
+
+**Git 或 ZIP**　在已有 Git 博客的根目录运行下面的命令。也可以[下载 ZIP](https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/tags/v0.1.0-beta.2.zip)，将解压出的主题文件夹放到 `themes/GlitchCT/`。
 
 ```sh
 git submodule add https://github.com/Dana0000110/hugo-theme-Glitch_CT.git themes/GlitchCT
-git -C themes/GlitchCT checkout v0.1.0-beta.1
+git -C themes/GlitchCT checkout v0.1.0-beta.2
 ```
 
-在**站点根目录**的 `hugo.toml` 顶部设置主题。已有同名键时修改原值。
+使用 Git 或 ZIP 时，在**站点根目录**的 `hugo.toml` 顶部设置主题。已有同名键时修改原值。
 
 ```toml
 theme = "GlitchCT"

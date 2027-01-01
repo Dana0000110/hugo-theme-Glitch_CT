@@ -71,6 +71,10 @@ mainSections = ['posts', 'articles'] # 首页、搜索、猫咪荐文 / Home fee
   # nightIntroEn = 'Stargazing tonight.'
   # dayIntroEn = 'Reviewing the observation log.'
   # footerQuote = '记得抬头。'      # 页脚短句 / Footer note
+  # 切换标签页或窗口时随机显示一句，回来恢复原题。未设置时关闭，示例站开启。
+  # 可选，在站点 assets/glitchct/away.toml 里写 zh = ['稍后见'] 和下一行 en = ['See you soon']
+  # Random tab title while away. Off by default. Override public lines in site assets/glitchct/away.toml.
+  awayTitle = true
 
   # 04 · 文章与归档 / Reading and archives
   # 文章可在头部覆盖 toc、headingLinks、copyLink、codeCollapsed、mermaid、license、licenseURL。

@@ -10,6 +10,7 @@ import { initComments } from './comments.js';
 import { initGallery } from './gallery.js';
 import { initPlayers } from './players.js';
 import { initSidebar } from './sidebar.js';
+import { initAwayTitle } from './away-title.js';
 
 const root = document.documentElement;
 const byId = id => document.getElementById(id);
@@ -210,6 +211,7 @@ initSidebar({ playClickBlip, playMixChord, getLang: () => currentLang });
 initRadio(preferences);
 initGallery();
 setLanguage(currentLang);
+initAwayTitle();
 initIndicators();
 const back = byId('lostBack');
 if (back && history.length > 1) {
