@@ -1,0 +1,37 @@
+{{- $id := "" -}}
+{{- $page := "1" -}}
+{{- $title := "" -}}
+{{- $extra := "" -}}
+{{- if .IsNamedParams -}}
+  {{- $id = .Get "id" | default (.Get "bvid") | default (.Get "aid") | default "" | string -}}
+  {{- $page = .Get "p" | default (.Get "page") | default 1 | string -}}
+  {{- $title = .Get "title" -}}
+  {{- with .Get "t" }}{{ if findRE "^[0-9]+$" (string .) }}{{ $extra = printf "&t=%v" . }}{{ end }}{{ end -}}
+{{- else -}}
+  {{- $id = .Get 0 | default "" | string -}}
+  {{- $page = .Get 1 | default 1 | string -}}
+{{- end -}}
+{{- with findRESubmatch "^https?://(?:www\\.|m\\.)?bilibili\\.com/video/([a-zA-Z0-9]+)(?:[/?#]|$)" $id -}}
+  {{- with findRESubmatch "[?&]p=([1-9][0-9]*)" $id }}{{ $page = index . 0 1 }}{{ end -}}
+  {{- $id = index . 0 1 -}}
+{{- end -}}
+{{- $query := "" -}}
+{{- if findRE "^BV[A-Za-z0-9]{10}$" $id -}}
+  {{- $query = printf "bvid=%s" $id -}}
+{{- else if findRE "^(?i:av)?[0-9]+$" $id -}}
+  {{- $aid := replaceRE "^(?i:av)" "" $id -}}
+  {{- $id = print "av" $aid -}}
+  {{- $query = print "aid=" $aid -}}
+{{- end -}}
+{{- if and $query (findRE "^[1-9][0-9]*$" $page) -}}
+  {{- $src := printf "https://player.bilibili.com/player.html?%s&p=%s&autoplay=0%s" $query $page $extra -}}
+  {{- $link := printf "https://www.bilibili.com/video/%s/?p=%s%s" $id $page $extra -}}
+  {{- $title = $title | default (printf "Bilibili · %s · P%s" $id $page) -}}
+  <figure class="gc-media gc-video">
+    <iframe src="{{ $src }}" title="{{ $title }}" loading="lazy" allow="fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <figcaption><span>{{ $title }}</span><a href="{{ $link }}" rel="noopener" target="_blank"><span data-zh="在 B 站打开" data-en="Open on Bilibili">在 B 站打开</span> ↗</a></figcaption>
+  </figure>
+{{- else -}}
+  {{- warnf "bilibili: invalid video ID or part at %s" .Position -}}
+  <span>无效的 Bilibili 视频编号或分 P</span>
+{{- end -}}

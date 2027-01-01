@@ -1,0 +1,2 @@
+{{- /* Apply before pagination, feed limits and any lookup of neighbouring posts. */ -}}
+{{- return (where . "Params.hidden" "ne" true) -}}

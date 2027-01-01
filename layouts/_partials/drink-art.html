@@ -1,0 +1,181 @@
+{{/* Original pixel glassware. Each unit is one pixel at the 40 × 40 design size.
+     Reuse glass, ice and garnish independently so a serving stays legible at 80px. */}}
+<svg class="drink-art" viewBox="0 0 40 40" shape-rendering="crispEdges" aria-hidden="true">
+  <defs>
+    <g id="gc-foot">
+      <path fill="#9998df" d="M18 20h4v13h2v1h4v3H12v-3h4v-1h2z"/>
+      <path fill="#defaff" d="M19 21h2v13h3v1h3v1H13v-1h3v-1h3z"/>
+      <path fill="#fff" d="M19 26h1v7h-1zm-6 9h4v1h-4z"/>
+      <path fill="currentColor" opacity=".6" d="M20 23h1v5h-1zm-3 12h6v1h-6z"/>
+    </g>
+    <g id="gc-martini">
+      <use href="#gc-foot"/>
+      <path fill="#a3c1f5" d="M5 9h30v3h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-6v-2h-2v-2h-2v-2h-2v-2H9v-2H7v-2H5z"/>
+      <path fill="#373855" d="M7 10h26v2h-2v2h-2v2H11v-2H9v-2H7z"/>
+      <path fill="currentColor" d="M9 13h22v1h-2v2h-2v2h-2v2h-2v2h-2v1h-2v-1h-2v-2h-2v-2h-2v-2h-2v-2H9z"/>
+      <path fill="var(--depth)" d="M15 18h10v2h-2v2h-2v1h-2v-1h-2v-2h-2z"/>
+      <path fill="var(--fizz)" d="M9 13h22v1H9zm11 3h2v1h-2zm3-1h1v1h-1z"/>
+      <path fill="#fff" d="M5 9h28v1H5zm1 2h2v1H6zm2 2h2v1H8zm4 1h3v2h-3zm3 2h2v2h-2zm4 4h1v1h-1z"/>
+    </g>
+    <g id="gc-coupe">
+      <use href="#gc-foot"/>
+      <path fill="#accafa" d="M6 12h28v5h-1v2h-2v2h-3v2h-4v1h-8v-1h-4v-2H9v-2H7v-2H6z"/>
+      <path fill="#3e4162" d="M7 13h26v4H7z"/>
+      <path fill="currentColor" d="M8 15h24v3h-2v2h-3v2H13v-2h-3v-2H8z"/>
+      <path fill="var(--depth)" d="M11 19h16v-1h4v1h-1v1h-3v2H13v-2h-2z"/>
+      <path fill="var(--fizz)" d="M8 15h24v1H8zm13 2h2v1h-2zm3 2h1v1h-1z"/>
+      <path fill="#fff" d="M6 12h26v1H6zm1 2h1v3H7zm2 4h1v1H9zm2-2h3v2h-3zm3 3h2v1h-2z"/>
+    </g>
+    <g id="gc-wine">
+      <use href="#gc-foot"/>
+      <path fill="#a7bdf0" d="M12 7h16v5h1v4h1v5h-1v2h-2v2h-4v1h-6v-1h-4v-2h-2v-2h-1v-5h1v-4h1z"/>
+      <path fill="#333051" d="M13 8h14v5h1v5H12v-5h1z"/>
+      <path fill="currentColor" d="M12 14h16v3h1v3h-1v2h-2v2H14v-2h-2v-2h-1v-3h1z"/>
+      <path fill="var(--depth)" d="M13 21h7v-1h5v-2h3v4h-2v2H14v-2h-1z"/>
+      <path fill="var(--fizz)" d="M12 14h16v1H12zm10 2h2v1h-2zm-2 2h1v1h-1z"/>
+      <path fill="#fff" d="M12 7h15v1H12zm2 2h1v4h-1zm-1 6h2v5h-2zm2 6h2v1h-2zm11-9h1v6h-1z"/>
+    </g>
+    <g id="gc-flute">
+      <use href="#gc-foot"/>
+      <path fill="#b1c6fc" d="M14 5h12v13h-1v3h-2v2h-6v-2h-2v-3h-1z"/>
+      <path fill="#372e53" d="M15 6h10v5H15z"/>
+      <path fill="currentColor" d="M15 9h10v8h-1v3h-2v2h-4v-2h-2v-3h-1z"/>
+      <path fill="var(--depth)" d="M16 16h5v-1h3v5h-2v2h-4v-2h-2z"/>
+      <path fill="var(--fizz)" d="M15 9h10v1H15zm5 2h2v2h-2zm-1 3h1v1h-1zm2 3h1v1h-1z"/>
+      <path fill="#fff" d="M14 5h11v1H14zm2 2h1v9h-1zm1 10h1v2h-1zm6-5h1v3h-1z"/>
+    </g>
+    <g id="gc-tulip">
+      <use href="#gc-foot"/>
+      <path fill="#a6b9ed" d="M11 8h18v3h-2v4h1v3h2v7h-2v3h-3v2H15v-2h-3v-3h-2v-7h2v-3h1v-4h-2z"/>
+      <path fill="#302945" d="M12 9h16v1h-2v5H14v-5h-2z"/>
+      <path fill="currentColor" d="M14 12h12v4h1v3h2v5h-2v3h-3v2h-8v-2h-3v-3h-2v-5h2v-3h1z"/>
+      <path fill="var(--depth)" d="M11 22h5v1h7v-1h5v2h-1v3h-3v2h-8v-2h-3v-3h-2z"/>
+      <path fill="var(--fizz)" d="M14 12h12v2H14zm1 3h11v1H15zm4 5h2v2h-2zm2-3h2v1h-2z"/>
+      <path fill="#fff" d="M11 8h17v1H11zm4 2h2v5h-2zm-2 8h2v5h-2zm2 6h2v2h-2zm10-7h1v3h-1z"/>
+    </g>
+    <g id="gc-highball">
+      <path fill="#adc4f5" d="M11 9h18v25h-1v2H12v-2h-1z"/>
+      <path fill="#353259" d="M12 10h16v6H12z"/>
+      <path fill="currentColor" d="M12 14h16v18H12z"/>
+      <path fill="var(--depth)" d="M12 25h7v-1h4v-1h5v9H12z"/>
+      <path fill="var(--fizz)" d="M12 14h16v2H12zm7 5h2v1h-2zm4 3h1v1h-1zm-5 8h4v1h-4z"/>
+      <path fill="#fff" d="M11 9h17v1H11zm2 3h2v12h-2zm0 14h2v3h-2zm13-10h1v6h-1zM12 33h11v1H12z"/>
+    </g>
+    <g id="gc-rocks">
+      <path fill="#abb7ec" d="M8 16h24v5h-1v7h-1v6h-1v2H11v-2h-1v-6H9v-7H8z"/>
+      <path fill="#3b385b" d="M9 17h22v4H9z"/>
+      <path fill="currentColor" d="M10 20h20v7h-1v5H11v-5h-1z"/>
+      <path fill="var(--depth)" d="M11 27h10v-1h5v-1h3v7H11z"/>
+      <path fill="var(--fizz)" d="M10 20h20v1H10zm8 9h2v1h-2zm7-2h1v1h-1z"/>
+      <path fill="#fff" d="M8 16h22v1H8zm2 3h1v7h-1zm2 4h2v6h-2zm2 7h2v1h-2zm13-9h1v4h-1zm-16 12h15v1H11z"/>
+    </g>
+    <g id="gc-beer">
+      <path fill="#9da9dd" d="M24 14h9v2h2v12h-2v2h-9v-4h7v-8h-7z"/>
+      <path fill="#fff" d="M26 14h7v1h-7zm7 3h1v7h-1z"/>
+      <path fill="#cfe5fb" d="M7 11h21v23h-1v2H8v-2H7z"/>
+      <path fill="currentColor" d="M9 12h17v20H9z"/>
+      <path fill="var(--depth)" d="M9 20h2v11h2V20h2v10h4V19h1v12h3V18h3v14H9z"/>
+      <path fill="var(--fizz)" d="M16 18h2v2h-2zm6 7h1v2h-1zm-6 2h1v1h-1zm-4-5h1v1h-1z"/>
+      <path fill="#fff" d="M8 15h1v15H8zm2 2h2v10h-2zm4 0h1v4h-1zm8 3h1v5h-1zM8 33h17v1H8z"/>
+    </g>
+    <g id="gc-bottle">
+      <path fill="#adbaf3" d="M16 4h8v9h2v2h2v2h2v17h-2v2H12v-2h-2V17h2v-2h2v-2h2z"/>
+      <path fill="var(--depth)" d="M17 6h6v8h2v2h2v2h2v15h-2v2H13v-2h-2V18h2v-2h2v-2h2z"/>
+      <path fill="currentColor" d="M17 10h5v5h2v2h2v2h1v12h-2v2H13v-2h-1V19h2v-2h2v-2h1z"/>
+      <path fill="var(--fizz)" d="M15 3h10v4H15zm-1 17h12v9H14z"/>
+      <path fill="#f8ffff" d="M16 3h5v1h-5zm2 4h1v7h-1zm-4 10h2v2h-2zm-2 3h1v9h-1zm3 12h4v1h-4z"/>
+      <path fill="var(--depth)" d="M19 21h2v2h2v3h-2v2h-2v-2h-2v-3h2z"/>
+    </g>
+    <g id="gc-teacup">
+      <path fill="#d79550" d="M28 17h6v2h2v5h-2v2h-6v-2h4v-2h1v-3h-5zM5 32h30v2h-3v1h-4v1H12v-1H8v-1H5z"/>
+      <path fill="#f8dfbf" d="M7 15h24v8h-1v3h-2v2h-3v3H13v-3h-3v-2H8v-3H7zM5 32h29v1H5z"/>
+      <path fill="currentColor" d="M8 16h22v2H8zm1 5h20v2H9zm2 5h16v1H11zm2 4h12v2H13z"/>
+      <path fill="var(--depth)" d="M25 18h5v5h-1v3h-2v2h-4v-2h1v-3h1z"/>
+      <path fill="#fff" d="M9 18h3v6H9zm3 6h2v2h-2zm3-5h2v1h-2z"/>
+      <path fill="#ffe9dd" opacity=".82" d="M14 13v-3h-2V7h2V5h1v3h-1v1h2v4zm8 0v-3h-2V6h2V3h1v4h-1v2h2v4z"/>
+    </g>
+    <g id="gc-slice">
+      <path fill="currentColor" d="M3 0h6v1h2v2h1v6h-1v2H9v1H3v-1H1V9H0V3h1V1h2z"/>
+      <path fill="#fff4c1" d="M3 1h6v1h1v1h1v6h-1v1H9v1H3v-1H2V9H1V3h1V2h1z"/>
+      <path fill="currentColor" d="M4 2h2v3H5V4H4V3H3V2zm3 0h1v1h2v1H9v1H7zM2 4h1v1h1v1H2zm0 3h3v1H4v1H3V8H2zm4 0h1v3H5V9h1zm2-1h2v3H9V8H8z"/>
+    </g>
+    <g id="gc-cherry">
+      <path fill="#6df0ab" d="M3 7V3h2V1h4v1H6v2H5v3z"/>
+      <path fill="#ab235e" d="M2 5h4v1h1v5H6v1H1v-1H0V6h2z"/>
+      <path fill="#ff3763" d="M1 6h5v3H5v1H1z"/>
+      <path fill="#fff9ed" d="M1 7h2v1H1z"/>
+    </g>
+    <g id="gc-ice">
+      <path fill="#cefbff" opacity=".7" d="M0 1h5V0h2v5H6v2H1V6H0z"/>
+      <path fill="#948add" opacity=".5" d="M1 5h4V4h1V2h1v4H6v1H1z"/>
+      <path fill="#fff" d="M0 1h5v1H1v3H0z"/>
+    </g>
+    <g id="gc-foam">
+      <path fill="#ffe7bf" d="M0 4h2V2h4V1h3V0h5v1h4v2h4v1h2v5h-3v2h-3V9H7v4H4V9H0z"/>
+      <path fill="#fffdfa" d="M1 4h2V3h4V2h3V1h4v1h3v2h4v1h2v2h-5V6h-6v2H8V7H5v3H4V7H1z"/>
+    </g>
+    <g id="gc-straw">
+      <path fill="#fff5df" d="M0 0h6v2H4v2H2v12H0V3h2V2H0z"/>
+      <path fill="#ff486d" d="M4 0h2v2H4zM0 4h2v2H0zm0 4h2v2H0zm0 4h2v2H0z"/>
+    </g>
+    <path id="gc-star" fill="currentColor" d="M4 0h2v3h4v1H9v1H8v1H7v2h1v2H6V9H4v1H2V8h1V6H2V5H1V4H0V3h4z"/>
+    <path id="gc-mint" fill="#56eaae" d="M0 2h5v1h2v3h1V2h2V0h4v4h-2v2h-2v3H8V7H4V6H2V4H0z"/>
+    <path id="gc-key" fill="#fff" d="M0 0h16v6H0z"/>
+    <path id="gc-keys" fill="#292143" d="M2 0h2v4H3v2H2zm3 0h2v4H6v2H5zm5 0h2v4h-1v2h-1zm3 0h2v4h-1v2h-1z"/>
+    <path id="gc-bubbles" fill="#fffde6" d="M1 0h1v1H1zm3 3h2v2H4zM0 6h1v1H0zm3 3h1v1H3z"/>
+    <path id="gc-spark" fill="#ffefba" d="M2 0h1v2h2v1H3v2H2V3H0V2h2z"/>
+  </defs>
+  <path fill="#130e32" opacity=".85" d="M5 36h30v2h-3v1H8v-1H5z"/>
+  <path fill="#9b7ad8" d="M7 36h26v1H7z" opacity=".7"/>
+  <use href="#gc-spark" x="2" y="20"/>
+  <use href="#gc-spark" x="34" y="3"/>
+  <g class="bad-touch"><use href="#gc-rocks"/><use href="#gc-ice" x="12" y="17"/><use href="#gc-ice" x="20" y="20"/><use href="#gc-slice" x="23" y="8" color="#a3e63a"/></g>
+  <g class="beer"><use href="#gc-beer"/><use href="#gc-foam" x="5" y="4"/></g>
+  <g class="bleeding-jane"><use href="#gc-highball"/><use href="#gc-mint" x="4" y="4"/><use href="#gc-straw" x="23" y="2"/><use href="#gc-ice" x="16" y="13"/></g>
+  <g class="bloom-light"><use href="#gc-wine"/><use href="#gc-ice" x="18" y="11"/><use href="#gc-mint" x="22" y="2"/><use href="#gc-cherry" x="22" y="3"/></g>
+  <g class="blue-fairy"><use href="#gc-flute"/><use href="#gc-bubbles" x="18" y="1"/><use href="#gc-star" x="22" y="3" color="#f7f3ff"/></g>
+  <g class="brandtini"><use href="#gc-martini"/><path fill="#ffdf9d" d="M13 17h2v-2h2v-2h2v-2h2V9h2V7h2V5h2V3h2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2z"/><path fill="#bad94c" d="M18 8h5v1h1v4h-1v1h-5v-1h-1V9h1z"/><path fill="#ee7254" d="M20 10h2v2h-2z"/></g>
+  <g class="cobalt-velvet"><use href="#gc-coupe"/><use href="#gc-ice" x="16" y="10"/><use href="#gc-slice" x="24" y="4" color="#ffbb35"/></g>
+  <g class="crevice-spike"><use href="#gc-highball"/><use href="#gc-slice" x="5" y="4" color="#c1ef5b"/><use href="#gc-bubbles" x="20" y="8"/></g>
+  <g class="fluffy-dream"><use href="#gc-tulip"/><use href="#gc-foam" x="8" y="4"/><use href="#gc-cherry" x="21"/></g>
+  <g class="fringe-weaver"><use href="#gc-flute"/><use href="#gc-bubbles" x="16" y="1"/><use href="#gc-bubbles" x="24" y="2"/></g>
+  <g class="frothy-water"><use href="#gc-highball"/><use href="#gc-foam" x="8" y="5"/><use href="#gc-bubbles" x="17" y="19"/></g>
+  <g class="grizzly-temple"><use href="#gc-beer"/><use href="#gc-cherry" x="9" y="2"/><use href="#gc-straw" x="21" y="4"/></g>
+  <g class="gut-punch"><use href="#gc-rocks"/><use href="#gc-slice" x="7" y="8" color="#f07e30"/><use href="#gc-cherry" x="23" y="9"/></g>
+  <g class="marsblast"><use href="#gc-tulip"/><use href="#gc-slice" x="5" y="3" color="#ffa23b"/><use href="#gc-straw" x="22" y="2"/></g>
+  <g class="mercuryblast"><use href="#gc-highball"/><use href="#gc-ice" x="14" y="12"/><use href="#gc-ice" x="20" y="17"/><use href="#gc-mint" x="18" y="3"/></g>
+  <g class="moonblast"><use href="#gc-wine"/><use href="#gc-ice" x="16" y="13"/><path fill="#ffefa2" d="M24 2h4v1h-2v2h-1v3h2v2h4V9h2v2h-2v1h-7v-1h-2V9h-1V5h1V3h2z"/></g>
+  <g class="piano-man"><use href="#gc-rocks"/><use href="#gc-ice" x="18" y="13"/><use href="#gc-key" x="12" y="24"/><use href="#gc-keys" x="12" y="24"/></g>
+  <g class="piano-woman"><use href="#gc-coupe"/><use href="#gc-cherry" x="25" y="3"/><use href="#gc-key" x="12" y="14"/><use href="#gc-keys" x="12" y="14"/></g>
+  <g class="pile-driver"><use href="#gc-highball"/><path fill="#ffe485" d="M21 12h4v2h-1v4h-1v4h-1v4h-2v-4h1v-4h1v-4h-1zM20 5h7v6h-7z"/></g>
+  <g class="sparkle-star"><use href="#gc-martini"/><use href="#gc-star" x="23" y="3" color="#fff37b"/><use href="#gc-bubbles" x="11" y="2"/></g>
+  <g class="sugar-rush"><use href="#gc-tulip"/><use href="#gc-straw" x="23" y="1"/><use href="#gc-slice" x="5" y="4" color="#ffc136"/><use href="#gc-cherry" x="15" y="2"/></g>
+  <g class="sunshine-cloud"><use href="#gc-coupe"/><use href="#gc-foam" x="8" y="6"/><use href="#gc-slice" x="22" y="3" color="#ffaa2f"/></g>
+  <g class="suplex"><use href="#gc-rocks"/><use href="#gc-ice" x="12" y="18"/><use href="#gc-ice" x="20" y="15"/><use href="#gc-ice" x="22" y="22"/></g>
+  <g class="zen-star"><use href="#gc-wine"/><use href="#gc-star" x="15" y="13" color="#fff08e"/><use href="#gc-mint" x="6" y="2"/></g>
+  <g class="flaming-moai">
+    <use href="#gc-highball"/>
+    <path fill="#55223b" d="M13 16h14v2H13zm1 3h4v2h-4zm8 0h4v2h-4zm-3 1h2v4h2v2h-6v-2h2zm-3 8h8v2h-8z"/>
+    <path fill="#ff582f" d="M11 11V6h2v2h2V5h2V3h3V0h2v4h2v4h2V5h2v7h-2v2H13v-3z"/>
+    <path fill="#ffd84a" d="M15 13V9h2v1h2V7h2V5h1v5h3v3z"/>
+    <path fill="#fffeda" d="M19 13v-2h2v-2h1v4z"/>
+  </g>
+  <g class="fedora"><use href="#gc-bottle"/><path fill="#edbd81" d="M13 2h3V1h3v1h3V1h4v2h1v4h4v2H9V7h4z"/><path fill="#491e3f" d="M13 5h14v2H13z"/></g>
+  <g class="mulan-tea"><use href="#gc-teacup"/><use href="#gc-mint" x="23" y="9"/></g>
+  <g class="rum"><use href="#gc-bottle" transform="translate(-5 9) scale(1.25 .75)"/><path fill="#4a2243" d="M10 24h20v6H10z"/><path fill="#f9e6aa" d="M13 26h14v2H13z"/></g>
+  <g class="absinthe"><use href="#gc-bottle"/><use href="#gc-mint" x="20" y="9"/><use href="#gc-star" x="15" y="19" color="#125d45"/></g>
+  <g class="mess">
+    <!-- A lopsided tumbler of purple sludge, fluorescent foam and a wandering eye. -->
+    <path fill="#918cbc" d="M7 12h26v5h-1v6h-1v6h-1v6h-2v2H12v-2h-2v-6H9v-6H8v-6H7z"/>
+    <path fill="#ecfaff" d="M7 12h26v2H7zm2 3h2v7h1v6h1v6h14v-5h1v-8h1v-6h2v7h-1v7h-1v5h-2v2H12v-2h-1v-5h-1v-6H9z"/>
+    <path fill="currentColor" d="M11 15h18v7h-1v6h-1v5H13v-6h-1v-5h-1z"/>
+    <path fill="var(--depth)" d="M12 22h4v3h5v-2h7v5h-1v5H13v-6h-1z"/>
+    <path fill="#ff50bd" d="M11 18h5v2h3v3h-5v-2h-3zm12 9h5v2h-5zm-9 3h3v2h-3z"/>
+    <path fill="#6aaf36" d="M9 12h22v8h-2v4h-3v-6h-5v2h-3v-4h-4v2h-3v-3H9z"/>
+    <path fill="var(--fizz)" d="M8 11h3V8h4V6h4v3h6V8h4v3h3v7h-2v4h-2v-8h-5v2h-5v-2h-5v2h-3v-3H8zM9 4h2v2H9zm15-2h3v3h-3zM15 26h2v2h-2z"/>
+    <path fill="#fbffdc" d="M18 8h2V6h5v2h2v5h-2v2h-5v-2h-2zm-6 1h3v2h-3zm1 10h1v5h-1z"/>
+    <path fill="#240937" d="M22 8h3v5h-3z"/>
+    <path fill="#4dfff0" d="M4 16h6v1H4zm20 9h10v1H24zM8 31h4v1H8z"/>
+    <path fill="#ff3997" d="M30 10h5v1h-5zM6 23h11v1H6zm23 8h4v1h-4z"/>
+  </g>
+</svg>

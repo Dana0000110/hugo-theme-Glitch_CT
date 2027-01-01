@@ -1,0 +1,5 @@
+# Theme compatibility only. Configure your site in its own hugo.toml.
+# 主题兼容性声明。站点设置请参考 exampleSite/hugo.toml，在博客根目录修改。
+[module.hugoVersion]
+  extended = true
+  min = '0.158.0'

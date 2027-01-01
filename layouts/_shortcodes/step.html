@@ -1,0 +1,6 @@
+{{- if or (not .Parent) (ne .Parent.Name "steps") }}{{ errorf "step requires a steps parent at %s" .Position }}{{ end -}}
+{{- $title := cond .IsNamedParams (.Get "title") (.Get 0) -}}
+<li class="gc-step">
+  {{- with $title }}<div class="gc-step-label">{{ . }}</div>{{ end }}
+  <div class="gc-step-content">{{ .Page.RenderString (dict "display" "block") .InnerDeindent }}</div>
+</li>

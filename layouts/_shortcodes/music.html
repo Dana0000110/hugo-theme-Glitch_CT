@@ -1,0 +1,61 @@
+{{- $url := "" -}}
+{{- $server := "" -}}
+{{- $kind := "" -}}
+{{- $id := "" -}}
+{{- $name := "" -}}
+{{- $artist := "" -}}
+{{- $cover := "" -}}
+{{- if .IsNamedParams -}}
+  {{- $url = .Get "auto" | default (.Get "url") | default "" -}}
+  {{- $server = .Get "server" | default "" | lower -}}
+  {{- $kind = .Get "type" | default "" | lower -}}
+  {{- $id = .Get "id" | default "" | string -}}
+  {{- $name = .Get "name" | default (.Get "title") | default "" -}}
+  {{- $artist = .Get "artist" | default "" -}}
+  {{- $cover = .Get "cover" | default "" -}}
+{{- else if eq (len .Params) 1 -}}
+  {{- $url = .Get 0 -}}
+{{- else -}}
+  {{- $server = .Get 0 | default "" | lower -}}
+  {{- $kind = .Get 1 | default "" | lower -}}
+  {{- $id = .Get 2 | default "" | string -}}
+{{- end -}}
+{{- $p := partial "music-provider.html" (dict "url" $url "server" $server "kind" $kind "id" $id) -}}
+{{- if $p.embed -}}
+  {{- $title := $name | default (strings.TrimSpace (printf "%s %s" $p.label $p.kind)) -}}
+  <figure class="gc-media gc-music">
+    <figcaption>
+      <span class="gc-record" aria-hidden="true"></span>
+      <span class="gc-track"><strong>{{ $title }}</strong><small>{{ if $name }}{{ $p.label }}{{ else }}AUDIO{{ end }}{{ with $p.id }} · {{ . }}{{ end }}</small></span>
+      <button type="button" hidden aria-expanded="false" class="gc-load">
+        <span data-zh="加载播放器" data-en="Load player">加载播放器</span>
+        <span data-zh="关闭播放器" data-en="Close player">关闭播放器</span>
+      </button>
+      {{ with $p.url }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ $title }} ↗"><span data-zh="原站" data-en="Source">原站</span> ↗</a>{{ end }}
+    </figcaption>
+    <template><iframe src="{{ $p.embed }}" height="{{ $p.height }}" title="{{ $title }}" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></template>
+  </figure>
+{{- else if and (not $server) (findRE "(?i)[.](mp3|m4a|ogg|oga|opus|flac|wav|aac|webm)(?:[?#].*)?$" $url) (not (findRE "^(?i:[a-z]+:|//)" $url)) -}}
+  {{- $src := $url | relURL -}}
+  {{- with .Page.Resources.GetMatch $url }}{{ $src = .RelPermalink }}{{ end -}}
+  <figure class="gc-media gc-music">
+    <figcaption>
+      {{- if $cover -}}
+        {{- $art := $cover | relURL -}}
+        {{- with .Page.Resources.GetMatch $cover }}{{ $art = .RelPermalink }}{{ end -}}
+        <img src="{{ $art }}" alt="" width="48" height="48" loading="lazy">
+      {{- else -}}
+        <span class="gc-record" aria-hidden="true"></span>
+      {{- end -}}
+      <span class="gc-track"><strong>{{ $name | default (path.Base $url) }}</strong>{{ with $artist }}<small>{{ . }}</small>{{ end }}</span>
+    </figcaption>
+    <audio controls preload="none" src="{{ $src }}"><a href="{{ $src }}">音频</a></audio>
+  </figure>
+{{- else -}}
+  {{- warnf "music: no supported embed for this source at %s; check the URL or configure params.music.players" .Position -}}
+  {{- with $p.url -}}
+    <a href="{{ . }}" target="_blank" rel="noopener">{{ $name | default $p.label | default "在原站打开音乐" }} ↗</a>
+  {{- else -}}
+    <span>{{ $name | default $p.label | default "音乐" }} {{ $id }} · 暂无可用播放器</span>
+  {{- end -}}
+{{- end -}}

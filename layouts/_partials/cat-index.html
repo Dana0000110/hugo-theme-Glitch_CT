@@ -1,0 +1,7 @@
+{{- /* A small, lazy-loaded reading list, even when search is disabled. */ -}}
+{{- $posts := slice -}}
+{{- range partial "posts.html" . -}}
+  {{- $posts = $posts | append (dict "url" .RelPermalink "title" .Title) -}}
+{{- end -}}
+{{- $file := resources.FromString (printf "cat-picks.%s.json" site.Language.Lang) ($posts | jsonify) | fingerprint -}}
+{{- return $file.RelPermalink -}}

@@ -1,0 +1,65 @@
+{{ define "title" }}404 // {{ site.Title }}{{ end }}
+{{ define "main" }}
+  {{ $cat := site.Params.catName | default "Fore" }}
+  {{ $images := site.Params.notFound | default dict }}
+  {{ $speaker := site.Home.Param "bartender" | default "Jill" }}
+  <div class="lost-scene" aria-hidden="true">
+    {{ with $images.nightImage }}
+      {{ partial "hero-image.html" (dict "mode" "night" "src" .) }}
+    {{ else }}
+      <img class="night-only" src="{{ "images/background404.jpg" | relURL }}" alt="" loading="lazy">
+    {{ end }}
+    {{ partial "hero-image.html" (dict "mode" "day" "src" ($images.dayImage | default "images/apartment-404.png")) }}
+  </div>
+  <section class="lost-device" aria-labelledby="lostCode">
+    <div class="lost-screen">
+      <div class="lost-status">
+        <div class="day-only">
+          <svg aria-hidden="true" viewBox="0 0 18 12"><path d="M0 9h3v3H0zm5-3h3v6H5zm5-3h3v9h-3zm5-3h3v12h-3z"/></svg>
+          <time id="osClock" data-short></time>
+          <svg aria-hidden="true" viewBox="0 0 24 12"><path fill-rule="evenodd" d="M0 0h21v3h3v6h-3v3H0zM2 2v8h17V2zm2 1h3v6H4zm5 0h3v6H9zm5 0h3v6h-3z"/></svg>
+        </div>
+        <div class="night-only">
+          <span>CALICOMP OS <small>// VER. 4.04</small></span>
+          <span>B.T.C // ERROR</span>
+        </div>
+      </div>
+      <div class="lost-inbox day-only">
+        <svg viewBox="0 0 20 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 1h20v14H0zm2 2v1h2v2h3v2h2v1h2V8h2V6h3V4h2V3zm0 3v7h16V6h-2v2h-3v2h-2v1H9v-1H7V8H4V6z"/></svg>
+        <span data-zh="收件箱" data-en="Inbox">收件箱</span><small>01 / 01</small>
+      </div>
+      <div class="lost-display">
+        <div class="lost-art">
+          <div class="day-only">{{ partial "lost-mail.html" . }}</div>
+          <h1 id="lostCode">404<span>[ NOT FOUND ]</span></h1>
+          <div class="lost-cans night-only" aria-hidden="true">
+            {{ range slice "#ff4363" "#ffbe41" "#7d94ff" "#93d855" "#bcf6f1" }}
+              <span style="color: {{ . | safeCSS }}">{{ partial "chem-can.html" . }}</span>
+            {{ end }}
+          </div>
+        </div>
+        <div class="day-only lost-message">
+          <strong>{{ $speaker }}</strong>
+          {{ $day := printf "没找到那一页，倒是找到了 %s 藏起来的袜子。" $cat }}
+          <p data-zh="……被炉底下也找过了。" data-en="…I checked under the kotatsu, too.">……被炉底下也找过了。</p>
+          <p data-zh="{{ $day }}" data-en="No page. Just the socks {{ $cat }} hid.">{{ $day }}</p>
+        </div>
+        <button class="night-only lost-dialogue" id="lostDialogue" type="button">
+          <strong>{{ $speaker }}</strong>
+          <span class="lost-lines" aria-live="polite">
+            {{ $zh := "听着，伙计。我可以给你调一杯「Bad Touch」或者「Sugar Rush」，但我没法变出一个在 Glitch City 注册表里不存在的网页。" }}
+            <span class="lost-line" data-zh="{{ $zh }}" data-en="Look, buddy. I can mix you a Bad Touch or a Sugar Rush, but I can't mix up a webpage that doesn't exist in Glitch City's registry.">{{ $zh }}</span>
+            {{ $zh = "你要么拐错了巷子，要么是纳米机器人搞坏了这个 URL。" }}
+            <span class="lost-line" hidden data-zh="{{ $zh }}" data-en="You either took a wrong turn down an alleyway, or the Nanites got to this URL.">{{ $zh }}</span>
+          </span>
+          <span class="lost-next"><span id="lostPage">1 / 2</span><span class="sr-only" data-zh="下一句" data-en="Next line">下一句</span></span>
+        </button>
+      </div>
+      <div class="lost-actions">
+        <span class="night-only" data-zh="调制饮料，改变人生。" data-en="Time to mix drinks and change lives.">调制饮料，改变人生。</span>
+        <a href="{{ site.Home.RelPermalink }}" class="lost-home">{{ partial "icon.html" "home" }}<span data-zh="返回首页" data-en="Go home">返回首页</span></a>
+        <a href="{{ site.Home.RelPermalink }}#logs" id="lostBack">{{ partial "icon.html" "arrow" }}<span data-zh="返回上页" data-en="Go back">返回上页</span></a>
+      </div>
+    </div>
+  </section>
+{{ end }}

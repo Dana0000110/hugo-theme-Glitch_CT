@@ -1,0 +1,2 @@
+{{- $source := partial "image-source.html" (dict "page" .PageInner "src" .Destination) -}}
+{{- partial "content-image.html" (dict "source" $source "params" .Attributes "class" .Attributes.class "id" .Attributes.id "alt" .PlainText "title" .Title "preview" (and .Destination .PlainText)) -}}

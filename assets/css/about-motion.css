@@ -1,0 +1,99 @@
+/* Shared reading guide for Focus and Joinery. */
+.has-instruments .bio-map::after {
+  content:"";position:absolute;inset:auto 0 -1px;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,var(--pink),var(--cyan));transform:scaleX(var(--read,0));transform-origin:left;
+}
+.has-instruments .bio-pages {position:relative;isolation:isolate;--gutter:clamp(30px,5cqw,56px);padding-left:var(--gutter);}
+.bio-guide {
+  --line:0%;--thread:var(--cyan);position:absolute;inset:16px auto 16px 2px;width:14px;
+  pointer-events:none;background:linear-gradient(var(--edge),var(--edge)) center / 1px 100% no-repeat;
+}
+.bio-guide i {display:block;height:var(--line);background:linear-gradient(var(--thread),var(--thread)) center / 1px 100% no-repeat;}
+.bio-guide b {
+  position:absolute;left:50%;top:var(--line);transform:translate(-50%,-50%);
+  width:10px;height:10px;background:var(--pink);box-shadow:0 0 0 3px var(--bg);
+}
+.bio-guide::after {
+  content:"";position:absolute;top:var(--line);left:-4px;transform:translateY(-50%);height:120px;
+  width:calc(var(--gutter) + 7cqw);z-index:-1;
+  background:radial-gradient(ellipse at left,color-mix(in srgb,var(--cyan) 9%,transparent),transparent 70%);
+}
+.bio-replay {
+  position:absolute;bottom:-8px;right:-8px;display:grid;place-items:center;cursor:pointer;
+  width:40px;height:40px;padding:5px;background:var(--panel);color:var(--cyan);border:2px solid;
+  box-shadow:3px 3px var(--bg);border-radius:50%;
+}
+.bio-replay svg {width:100%;fill:currentColor;}
+.bio-replay:is(:hover,:focus-visible) {color:var(--pink);}
+.bio-replay i {
+  position:absolute;top:0;opacity:0;width:13px;height:14px;background:var(--pink);pointer-events:none;
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+}
+.bio-replay i:nth-child(odd) {background:var(--cyan);width:10px;}
+.has-instruments .cyber-prose > h2[data-number]::before {display:none;}
+.has-instruments .cyber-prose > h2[data-number] {
+  font-size:clamp(26px,4.3cqw,38px);letter-spacing:.045em;isolation:isolate;
+}
+.has-instruments .cyber-prose > h3 {border-left:3px solid var(--pink);padding-left:.56em;}
+.has-instruments .cyber-prose > h4 {width:fit-content;border-bottom:2px dotted var(--edge);padding-bottom:.22em;}
+.bio-instrument {
+  --travel:.5;position:relative;display:block;flex:none;pointer-events:none;
+  font:400 1em/1 var(--pixel);letter-spacing:0;color:var(--cyan);
+}
+.bio-instrument svg {display:block;width:100%;height:100%;overflow:hidden;}
+.bio-instrument .blades {transform-box:view-box;transform-origin:center;}
+.bio-instrument .spark {transform-box:fill-box;transform-origin:center;}
+.bio-instrument .hair {stroke:var(--muted);stroke-width:1;opacity:.72;}
+.bio-instrument .rose {fill:var(--pink);}
+.bio-instrument .blue {fill:var(--cyan);}
+@media(prefers-reduced-motion:no-preference) {
+  .has-instruments[data-motion=true] .bio-guide b,
+  .has-instruments[data-motion=true] .bio-guide::after {transition:top .14s ease-out;}
+  .has-instruments[data-motion=true] .bio-guide i {transition:height .14s ease-out;}
+  .has-instruments[data-motion=true] .bio-instrument .blades {transition:translate .3s ease-out,rotate .3s ease-out;}
+}
+
+/* A line of light sits behind the ink. Each edition has its own edge and texture. */
+.bio-lamp {
+  --beam:var(--cyan);--lit:color-mix(in srgb,var(--beam) 10%,transparent);
+  position:absolute;inset:0 0 auto calc(var(--gutter) - 7px);z-index:-1;
+  background:linear-gradient(90deg,var(--lit),color-mix(in srgb,var(--beam) 4%,transparent) 75%,transparent);
+  pointer-events:none;opacity:0;transition:transform .16s ease-out,opacity .18s;
+}
+.bio-lamp::before,.bio-lamp::after {
+  content:"";position:absolute;inset:0 0 auto;height:1px;
+  background:linear-gradient(to right,var(--beam),transparent 50%);opacity:.24;
+}
+.bio-lamp::after {top:auto;bottom:0;}
+[data-view=focus] .bio-lamp {border-inline:2px solid var(--pink);--beam:var(--pink);}
+@media(prefers-reduced-motion:no-preference) {
+  .bio-lamp {background-size:130% 100%;animation:bio-glimmer 4.6s ease-in-out alternate 1;}
+}
+@keyframes bio-glimmer {from {background-position:100% 50%;}to {background-position:0 50%;}}
+
+[data-view=focus] .bio-instrument {width:clamp(64px,11cqw,100px);aspect-ratio:1;}
+[data-view=focus] .bio-instrument::after {
+  content:attr(data-number);position:absolute;inset:0;display:grid;place-items:center;font-size:.86em;
+}
+/* 46. Focus brackets and mechanical iris. */
+.bio-grid[data-view=focus] .cyber-prose > h2[data-number] {padding:8px 19px;gap:.7em;}
+[data-view=focus] .bio-instrument {position:static;}
+[data-view=focus] .bio-instrument::after {inset:8px auto 8px 19px;width:clamp(64px,11cqw,100px);}
+[data-view=focus] .blades {rotate:calc(112deg * var(--travel));}
+[data-view=focus] .frame {
+  position:absolute;inset:0;
+  background:linear-gradient(var(--pink) 0 0) left top,linear-gradient(var(--pink) 0 0) left bottom,
+    linear-gradient(var(--pink) 0 0) right top,linear-gradient(var(--pink) 0 0) right bottom;
+  background-size:17px 2px;background-repeat:no-repeat;
+}
+[data-view=focus] .frame::after {content:"";position:absolute;inset:0;background:inherit;background-size:2px 17px;}
+[data-view=focus] .bio-guide b {background:none;border-block:2px solid var(--pink);width:17px;height:36px;}
+[data-view=focus] .bio-guide b::after {content:"";position:absolute;top:50%;left:2px;right:2px;height:2px;background:var(--cyan);}
+
+@container story (max-width:530px) {
+  .has-instruments .bio-pages {--gutter:25px;}
+  .has-instruments .bio-guide {scale:.75 1;transform-origin:left;}
+  .has-instruments .cyber-prose > h2[data-number] {font-size:24px;gap:10px;}
+  .bio-grid[data-view=focus] .cyber-prose > h2[data-number] {gap:10px;padding-inline:10px;}
+  [data-view=focus] .bio-instrument::after {left:10px;}
+}

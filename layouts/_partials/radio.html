@@ -1,0 +1,78 @@
+<section class="radio-dock" aria-labelledby="radioStation" hidden>
+  {{- with $radio := site.Params.radio }}
+    {{- range $mode := slice "night" "day" "tracks" }}
+      {{- range $track := index $radio $mode }}
+        {{- if .src }}
+          <span hidden data-station="{{ $mode }}" data-url="{{ .src | relURL }}" data-title="{{ $track.title }}" data-artist="{{ $track.artist | default "" }}"></span>
+        {{- else if or $track.netease $track.title }}
+          {{- $id := $track.netease | default "" | string -}}
+          {{- $type := $track.type | default "song" -}}
+          <template data-station="{{ $mode }}" data-title="{{ $track.title | default "网易云音乐" }}" data-artist="{{ $track.artist | default "" }}">
+            {{- if and (findRE "^[0-9]+$" $id) (in (slice "song" "playlist" "album") $type) -}}
+              {{- $player := partial "music-provider.html" (dict "url" "" "server" "netease" "kind" $type "id" $id) -}}
+              <iframe src="{{ $player.embed }}" height="{{ $player.height }}" title="{{ $track.title | default $player.label }}" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            {{- end -}}
+          </template>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  <div class="radio-bar">
+    <button type="button" id="radioToggle" aria-expanded="false" aria-controls="radioDeck">
+      <span class="radio-meter" aria-hidden="true">{{ range seq 6 }}<i></i>{{ end }}</span>
+      <span id="radioStation"><span class="night-only" data-zh="深夜电台" data-en="Night radio">深夜电台</span><span class="day-only" data-zh="午后电台" data-en="Day radio">午后电台</span></span>
+      <svg class="radio-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 7h2V5h2V3h2v2h2v2h2v2H9V7H7V5H5v2H3v2H1z"/></svg>
+    </button>
+    <button type="button" id="radioQuick" aria-pressed="false">{{ partial "icon.html" "play" }}{{ partial "icon.html" "pause" }}</button>
+    <button type="button" id="radioEject" hidden aria-label="停止并卸载播放器">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2h2v2h2v2h2v2h2v2H1V8h2V6h2V4h2zM1 12h14v2H1z"/></svg>
+    </button>
+  </div>
+  <div id="radioDeck" hidden>
+    <div class="radio-screen">
+      <svg aria-hidden="true" class="tape-art" viewBox="0 0 38 26" shape-rendering="crispEdges">
+        <path fill="#8170bd" d="M1 1h36v1h1v22h-1v1H1v-1H0V2h1z"/>
+        <path fill="#251942" d="M1 2h36v22H1z"/>
+        <path fill="var(--pink)" d="M3 4h32v15H3z"/>
+        <path fill="var(--cyan)" d="M3 14h32v2H3z"/>
+        <path fill="#f6e5ff" d="M3 4h32v4H3zm0 13h32v1H3z"/>
+        <path fill="#211736" d="M6 5h14v1H6zm16 0h2v1h-2zM8 8h22v1h1v6h-1v1H8v-1H7V9h1z"/>
+        <path fill="#695790" d="M16 10h6v4h-6zm-7 9h20v2h2v3H7v-3h2z"/>
+        <path fill="#bbb1ff" d="M10 20h18v1H10zm-1 2h2v1H9zm18 0h2v1h-2zM2 2h1v1H2zm33 0h1v1h-1zM2 22h1v1H2zm33 0h1v1h-1z"/>
+        {{ range slice 11 27 }}
+        <g transform="translate({{ . }} 12)">
+          <path class="tape-reel" fill="white" fill-rule="evenodd" d="M-2-3h4v1h1v4H2v1h-4V2h-1v-4h1zm1 1v1h-1v2h1v1h2V1h1v-2H1v-1zM-1-1h1v1h-1z"/>
+        </g>
+        {{ end }}
+      </svg>
+      <div class="radio-track">
+        <div class="radio-label"><span id="radioNumber"></span><span role="status" id="radioStatus"></span></div>
+        <strong id="jukeboxTrackName" aria-live="polite"></strong>
+        <span id="radioArtist"></span>
+      </div>
+    </div>
+    <div id="radioPlayer"></div>
+    <div id="radioQueue" hidden></div>
+    <div class="radio-time"><span id="radioTime"></span><input id="radioSeek" type="range" min="0" step="1" value="0"><span id="radioLength"></span></div>
+    <div class="jukebox-btns">
+      <button type="button" id="jukeboxPrevBtn" title="上一首" aria-label="Previous track">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h2v10H2zm3 4h2V6h2V5h2V4h2V3h1v10h-1v-1h-2v-1H9v-1H7V9H5z"/></svg>
+      </button>
+      <button type="button" id="jukeboxPlayBtn" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path class="play-icon" d="M3 2h2v1h2v1h2v1h2v1h2v1h1v2h-1v1h-2v1H9v1H7v1H5v1H3z"/>
+          <path class="pause-icon" d="M3 2h4v12H3zm6 0h4v12H9z"/>
+        </svg>
+        <span>PLAY</span>
+      </button>
+      <button type="button" id="jukeboxNextBtn" title="下一首" aria-label="Next track">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path transform="translate(16 0) scale(-1 1)" d="M2 3h2v10H2zm3 4h2V6h2V5h2V4h2V3h1v10h-1v-1h-2v-1H9v-1H7V9H5z"/></svg>
+      </button>
+    </div>
+    <div class="radio-volume" hidden>
+      <button type="button" id="radioMute"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 6h3V5h2V3h2v10H6v-2H4v-1H1z"/><path class="speaker-on" d="M10 5h1v1h1v4h-1v1h-1zm2-2h1v1h1v2h1v4h-1v2h-1v1h-1z"/><path class="speaker-off" d="M10 6h2v1h1V6h2v1h-1v2h1v1h-2V9h-1v1h-2V9h1V7h-1z"/></svg></button>
+      <input id="radioVolume" type="range" min="0" max="100" value="35"><span id="radioLevel"></span>
+    </div>
+    <audio preload="none"></audio>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+{{- $kind := "note" -}}
+{{- $title := "" -}}
+{{- $open := true -}}
+{{- if .IsNamedParams -}}
+  {{- $kind = .Get "type" | default $kind -}}
+  {{- $title = .Get "title" -}}
+  {{- if isset .Params "open" }}{{ $open = .Get "open" }}{{ end -}}
+{{- else -}}
+  {{- $kind = .Get 0 | default $kind -}}
+  {{- $title = .Get 1 -}}
+  {{- if ge (len .Params) 3 }}{{ $open = .Get 2 }}{{ end -}}
+{{- end -}}
+{{- partial "admonition.html" (dict "kind" $kind "title" $title "open" $open "body" (.Page.RenderString (dict "display" "block") .Inner)) -}}

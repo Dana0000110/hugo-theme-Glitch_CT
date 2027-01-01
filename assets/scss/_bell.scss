@@ -1,0 +1,92 @@
+// A brass counter bell and a pointer-anchored dialogue for the script example.
+// The CSS icon stays local and scales in integer pixels at the default size.
+.cyber-prose .gc-bell {
+  --rim: #78648c;
+  --base: #372d53;
+  --side: #19132b;
+  --shine: #594972;
+  --label: #ffe4aa;
+  [data-mode=day] & {
+    --rim: #aa7451;
+    --base: #f4d398;
+    --side: #af774f;
+    --shine: #fff3cb;
+    --label: #583223;
+  }
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 23px 8px 13px;
+  margin: 1.35em auto 1.65em 0;
+  border: 1px solid var(--rim);
+  border-radius: 7px;
+  background: linear-gradient(175deg, var(--shine) -78%, var(--base) 62%);
+  box-shadow: inset 0 2px 0 #ffffff26, 0 3px 0 var(--side), 0 4px 0 var(--rim), 0 7px 8px #120b231f;
+  color: var(--label);
+  font: 700 16px/1.4 var(--mono);
+  letter-spacing: .06em;
+  &:hover { border-color: var(--label); }
+  &:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--rim); }
+  &::before {
+    content: "";
+    width: 48px;
+    height: 40px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20' shape-rendering='crispEdges'%3E%3Cpath fill='%233e2136' d='M9 1h6v3h-1v1h2v1h2v1h1v1h1v2h1v4h1v1h1v4H1v-4h1v-1h1v-4h1V8h1V7h1V6h2V5h2V4H9z'/%3E%3Cpath fill='%23b46532' d='M10 2h4v1h-4zm1 1h2v3h-2zM4 10h1V8h2V7h2V6h6v1h2v1h2v2h1v4H4z'/%3E%3Cpath fill='%23ffa838' d='M4 11h1V9h1V8h1V7h2V6h6v1h2v2h1v2h1v2H4z'/%3E%3Cpath fill='%23ffde6e' d='M5 11h1V9h1V8h1V7h2V6h4v2h2v2h1v2H5zm5-9h3v1h-3z'/%3E%3Cpath fill='%23fffbe2' d='M7 9h1V8h3v1H9v2H7zm5-2h2v1h-2z'/%3E%3Cpath fill='%23ffe29a' d='M3 14h18v1H3z'/%3E%3Cpath fill='%23965140' d='M2 16h20v2H2z'/%3E%3Cpath fill='%23da8361' d='M2 16h17v1H2z'/%3E%3C/svg%3E") center / contain no-repeat;
+    image-rendering: pixelated;
+    transform-origin: center 85%;
+  }
+  &:active::before { transform: scaleY(.85); }
+  &:hover::before, &:focus-visible::before { animation: gc-bell-wiggle .4s ease-out; }
+}
+@keyframes gc-bell-wiggle {
+  25% { transform: rotate(-9deg); }
+  50% { transform: rotate(8deg); }
+  75% { transform: rotate(-4deg); }
+}
+.gc-bell-reply {
+  position: fixed;
+  z-index: 9;
+  pointer-events: none;
+  max-width: calc(100vw - 24px);
+  transform: translateY(calc(-100% - 15px));
+  &:empty { display: none; }
+  > span {
+    --edge: var(--cyan);
+    --paper: var(--panel);
+    --lift: 9px;
+    display: block;
+    position: relative;
+    padding: 10px 16px;
+    border: 2px solid var(--edge);
+    border-radius: 5px;
+    color: var(--text);
+    background: var(--paper);
+    box-shadow: 3px 4px 0 var(--bg), 0 6px 18px #07051844;
+    font: 600 15px/1.55 var(--sans);
+    overflow-wrap: anywhere;
+    animation: gc-bell-say 2.2s ease-out both;
+    &::before { content: "✦"; margin-right: 8px; color: var(--pink); }
+    &::after {
+      content: "";
+      position: absolute;
+      left: clamp(13px, calc(var(--tip) - 2px), calc(100% - 13px));
+      bottom: -8px;
+      width: 13px;
+      height: 13px;
+      background: var(--paper);
+      border: solid var(--edge);
+      border-width: 0 2px 2px 0;
+      transform: translateX(-50%) rotate(45deg);
+    }
+  }
+  &[data-below] {
+    transform: translateY(16px);
+    > span { --lift: -9px; }
+    > span::after { top: -8px; bottom: auto; transform: translateX(-50%) rotate(225deg); }
+  }
+}
+@keyframes gc-bell-say {
+  0%, 100% { opacity: 0; transform: translateY(var(--lift)); }
+  7%, 88% { opacity: 1; transform: translateY(0); }
+}

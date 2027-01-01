@@ -1,0 +1,6 @@
+{{- /* Explicit inline HTML in shortcode arguments works with Goldmark unsafe off. */ -}}
+{{- if findRE "<[a-zA-Z][^>]*>" . -}}
+  {{- . | safeHTML -}}
+{{- else -}}
+  {{- . | markdownify -}}
+{{- end -}}

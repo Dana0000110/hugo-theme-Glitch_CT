@@ -1,0 +1,13 @@
+<section class="calicomp-window kotatsu day-only" id="kotatsu" data-name="{{ site.Params.catName | default "Fore" }}" data-current="{{ .RelPermalink }}" data-archive="{{ partialCached "cat-index.html" site }}">
+  <header class="panel-header">
+    <h2 class="widget-title">
+      {{ partial "icon.html" "paw" }}
+      <span data-zh="被炉一角" data-en="Cat nap">被炉一角</span><small>// KOTATSU</small>
+    </h2>
+  </header>
+  <button type="button" class="pet-cat" aria-controls="catPick">
+    {{ partial "cat-scene.html" . }}
+    <span class="cat-hint"></span>
+  </button>
+  <div id="catPick" aria-live="polite" aria-atomic="true"></div>
+</section>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "zh-CN" }}" data-cocktail-theme="default" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <script id="glitchct-appearance">{{ with resources.Get "js/appearance.js" }}{{ .Content | safeJS }}{{ end }}</script>
+  <script>
+    try {
+      const page = document.documentElement;
+      {{ if site.Params.enableMixer | default true }}
+      page.dataset.cocktailTheme = localStorage.getItem('glitchct_cocktail_theme') || 'default';
+      {{ end }}
+    } catch {}
+  </script>
+  <title>{{ block "title" . }}{{ if not .IsHome }}{{ .Title }} // {{ end }}{{ site.Title }}{{ end }}</title>
+  {{ partial "head/meta.html" . }}
+  {{ partial "head/css.html" . }}
+  {{ partial "head/seo.html" . }}
+  {{ if and .IsPage (eq .Layout "about") }}{{ partial "about/head.html" . }}{{ end }}
+  {{ partial "custom/head-end.html" . }}
+</head>
+<body class="{{ if site.Params.enableCRT }}crt-active{{ end }}">
+  {{ if and .IsPage (ne .Layout "about") }}<div class="reading-laser" id="readingLaser"></div>{{ end }}
+  {{ partial "header.html" . }}
+  {{ block "masthead" . }}{{ end }}
+  {{ if eq .Kind "404" }}
+    <main id="logs" class="lost-route">{{ template "main" . }}</main>
+  {{ else if and .IsPage (eq .Layout "about") }}
+    {{ template "main" . }}
+  {{ else }}
+    {{ $sidebar := partial "sidebar.html" . }}
+    <div class="wrap desktop-workspace{{ if not (strings.TrimSpace $sidebar) }} single-column{{ end }}">
+      <main class="primary-viewport" id="logs">
+        {{ block "main" . }}{{ end }}
+      </main>
+      {{ if strings.TrimSpace $sidebar }}<aside class="sidebar-stack">{{ $sidebar }}</aside>{{ end }}
+    </div>
+  {{ end }}
+  {{ with site.Home.OutputFormats.Get "JSON" }}
+  <dialog id="searchDialog" data-index-url="{{ .RelPermalink }}" aria-labelledby="searchLabel">
+    <div class="search-input-wrap">
+      <label for="cyberSearchInput" id="searchLabel">{{ partial "icon.html" "search" }}<span class="sr-only" data-zh="搜索日志" data-en="Search logs">搜索日志</span></label>
+      <input autofocus type="search" id="cyberSearchInput" autocomplete="off" placeholder="搜索日志、标签…">
+      <button type="button" id="closeSearchBtn" aria-label="Close">Esc</button>
+    </div>
+    <div class="search-results" id="cyberSearchResults" aria-live="polite"></div>
+  </dialog>
+  {{ end }}
+  {{ if ne .Kind "404" }}{{ partial "footer.html" . }}{{ end }}
+  {{ partial "head/js.html" . }}
+  {{ partial "custom/body-end.html" . }}
+</body>
+</html>

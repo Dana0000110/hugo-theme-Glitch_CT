@@ -1,0 +1,20 @@
+{{- $code := transform.HighlightCodeBlock . -}}
+{{- $name := .Attributes.title -}}
+{{- $wrap := eq (printf "%v" .Attributes.wrap) "true" -}}
+{{- $collapsed := eq (.Page.Param "codeCollapsed") true -}}
+{{- if isset .Attributes "collapsed" }}{{ $collapsed = eq (printf "%v" .Attributes.collapsed) "true" }}{{ end -}}
+{{- $diagram := and (eq (lower .Type) "mermaid") (ne (.Page.Param "mermaid") false) -}}
+{{- if $diagram -}}
+  {{- $lib := resources.Get "vendor/mermaid.min.js" | fingerprint -}}
+  <div class="gc-diagram" data-library="{{ $lib.RelPermalink }}" data-integrity="{{ $lib.Data.Integrity }}">
+    <div class="gc-plot"></div>
+    <details open>
+      <summary><span data-zh="查看图表源码" data-en="Diagram source">查看图表源码</span></summary>
+      {{ $code.Wrapped }}
+    </details>
+  </div>
+{{- else if or $name $wrap $collapsed -}}
+  <div class="gc-code"{{ with $name }} data-title="{{ . }}"{{ end }}{{ if $wrap }} data-wrap{{ end }}{{ if $collapsed }} data-collapsed{{ end }}>{{ $code.Wrapped }}</div>
+{{- else -}}
+  {{- $code.Wrapped -}}
+{{- end -}}

@@ -1,0 +1,4 @@
+{{- $name := .Params.author | default site.Params.authorName | default "" -}}
+{{- if reflect.IsMap $name }}{{ $name = $name.name | default "" }}{{ end -}}
+{{- if reflect.IsSlice $name }}{{ $name = delimit $name " · " }}{{ end -}}
+{{- return $name -}}

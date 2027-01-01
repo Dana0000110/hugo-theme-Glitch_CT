@@ -1,0 +1,89 @@
+{{ define "main" }}
+  {{ $isPost := and .Section (or (not site.MainSections) (in site.MainSections .Section)) }}
+  {{ $comments := partial "comments.html" . }}
+  <article class="calicomp-window log-reader">
+    {{ if $isPost }}
+      <header class="reader-stats">
+        <div class="reader-path">
+          {{ with .Parent }}
+            <a href="{{ .RelPermalink }}">
+              <svg class="icon" viewBox="0 0 18 16" aria-hidden="true" fill="currentColor">
+                <path d="M1 2h6v1h2v1h8v9H1z" opacity=".25"/>
+                <path d="M0 1h7v1h2v1h9v11H0zm2 2v2h14V4H8V3zm0 4v5h14V7z"/>
+              </svg>
+              <span {{ if eq .LinkTitle "Posts" }}data-i18n="nav_posts"{{ end }}>{{ .LinkTitle }}</span>
+            </a>
+          {{ end }}
+          {{ range .GetTerms "categories" }}
+            <span aria-hidden="true">/</span>
+            <a class="category-link" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+          {{ end }}
+        </div>
+        <div class="reader-meta">
+          {{ with .Date }}
+            <time datetime="{{ . | time.Format "2006-01-02T15:04:05-07:00" }}">{{ partial "icon.html" "calendar" }}{{ . | time.Format "2006.01.02" }}</time>
+          {{ end }}
+          <span>{{ partial "icon.html" "clock" }}{{ .ReadingTime | default 1 }} <span data-zh="分钟阅读" data-en="min read">分钟阅读</span></span>
+        </div>
+      </header>
+    {{ end }}
+
+    <div class="reader-paper">
+      <header class="reader-intro">
+        <div class="reader-title-line">
+          <h1>{{ .Title }}</h1>
+          {{- if $comments }}
+            <a class="jump-comments" href="#comments">
+              <svg width="16" height="16" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M1 3h20v13H9l-5 4v-4H1zm2 2v9h3v2l2-2h11V5z"/><path d="M6 9h2v2H6zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg>
+              <span data-zh="评论" data-en="Comments">评论</span>
+            </a>
+          {{- end }}
+        </div>
+        {{ with .GetTerms "tags" }}
+          <div class="flavor-tags">
+            {{ range . }}
+              <a href="{{ .RelPermalink }}" class="flavor-chip">{{ .LinkTitle }}</a>
+            {{ end }}
+          </div>
+        {{ end }}
+      </header>
+
+      {{ if and (ne (.Param "toc") false) (gt (len .TableOfContents) 35) }}
+        <details class="reader-outline" hidden>
+          <summary>
+            <span data-zh="目录" data-en="Contents">目录</span>
+            <span class="reader-section"></span>
+          </summary>
+        </details>
+      {{ end }}
+
+      {{ partial "custom/content-before.html" . }}
+      <div class="cyber-prose"{{ if eq (.Param "headingLinks") false }} data-no-anchors{{ end }}>{{ partial "inline-marks.html" .Content }}</div>
+      {{ partial "custom/content-after.html" . }}
+
+      {{ if and $isPost (not .Params.hidden) }}
+        {{ partial "reader-foot.html" . }}
+        {{ $siblings := partialCached "public-pages.html" .CurrentSection.RegularPages .CurrentSection.RelPermalink }}
+        {{ $prev := $siblings.Prev . }}
+        {{ $next := $siblings.Next . }}
+        {{ if or $prev $next }}
+          <nav class="reader-nav" aria-label="Post navigation">
+            {{ with $prev }}
+              <a href="{{ .RelPermalink }}" rel="prev">
+                <span>{{ partial "icon.html" "arrow" }}<span data-zh="上一篇" data-en="Previous">上一篇</span></span>
+                {{ .LinkTitle }}
+              </a>
+            {{ end }}
+            {{ with $next }}
+              <a href="{{ .RelPermalink }}" rel="next">
+                <span><span data-zh="下一篇" data-en="Next">下一篇</span>{{ partial "icon.html" "arrow" }}</span>
+                {{ .LinkTitle }}
+              </a>
+            {{ end }}
+          </nav>
+        {{ end }}
+      {{ end }}
+    </div>
+  </article>
+  {{ $comments }}
+{{ end }}

@@ -1,0 +1,12 @@
+<link rel="icon" href="{{ site.Params.favicon | default "images/favicon.ico" | relURL }}">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ "fonts/jersey-10.woff2" | relURL }}">
+<style>@font-face{font-family:"Jersey 10";src:url('{{ "fonts/jersey-10.woff2" | relURL }}') format("woff2");font-display:swap}</style>
+{{ with resources.Get "scss/glitchct.scss" }}
+  {{ $css := . | css.Sass (dict "outputStyle" (cond hugo.IsDevelopment "expanded" "compressed")) }}
+  {{ if not hugo.IsDevelopment }}{{ $css = $css | fingerprint }}{{ end }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ end }}
+{{ with resources.Get "css/glitchct-custom.css" }}
+  {{ $custom := . | fingerprint }}
+  <link rel="stylesheet" href="{{ $custom.RelPermalink }}">
+{{ end }}

@@ -1,0 +1,227 @@
+# GlitchCT · 示例站 / Example site · Hugo Extended ≥ 0.158.0
+# 先试用：在名为 GlitchCT 的主题目录运行 hugo server --source exampleSite --themesDir ../..
+# 已有博客：只在博客根目录 hugo.toml 顶部设置 theme，按需合并下列字段。同名表不要重复声明。
+# Existing site: set theme in your own hugo.toml. Merge individual keys into existing tables.
+# 示例使用 articles 和 posts 两个栏目。自己的站点请按实际目录调整。请勿填写密码、私钥或访问令牌。
+# This demo uses two sections. Adjust mainSections to your content. Never put secrets here.
+
+# 01 · 站点 / Site — 顶层字段必须写在第一个 [表头] 之前 / Keep before the first table.
+theme = 'GlitchCT'                 # 与 themes/ 下文件夹名一致，注意大小写 / Exact theme folder name
+baseURL = 'https://example.org/'   # 换为完整公开地址，包含子路径和末尾 /，如 https://example.org/blog/
+title = '星轨手记'                  # 网站标题，导航、头图、页脚默认沿用 / Site title
+locale = 'zh-CN'                   # HTML 语言标记，不会翻译文章 / HTML locale, not content translation
+hasCJKLanguage = true              # 含中日韩文字时开启，影响字数与摘要 / CJK word counts and summaries
+enableEmoji = true                 # 支持 :smile: 等表情简码 / Emoji short names
+mainSections = ['posts', 'articles'] # 首页、搜索、猫咪荐文 / Home feed, search and cat picks
+
+# 02 · 搜索、分页、导航 / Search, pagination and navigation
+[outputs]
+  # JSON 提供站内搜索，RSS 提供订阅。合并时保留原有输出格式 / Keep existing output formats.
+  home = ['HTML', 'RSS', 'JSON']
+
+[pagination]
+  pagerSize = 6                    # 每页卡片数，年表始终显示全部 / Cards per page, timeline is unpaginated
+
+# 未配置菜单时自动列出栏目。定义第一项后请列全所需链接。pageRef 对应内容路径，不带 .md。
+# Without a menu, sections are listed automatically. With a menu, define all desired items.
+# identifier 决定图标 / Icons: home, posts, tags, categories, about, friends. Lower weights first.
+[[menus.main]]
+  identifier = 'home'
+  name = '首页'
+  pageRef = '/'
+  weight = 10
+  [menus.main.params]
+    en = 'Home'                    # 切换界面语言时的英文标签 / English UI label
+[[menus.main]]
+  identifier = 'posts'
+  name = '日志'
+  pageRef = '/posts'
+  weight = 20
+  [menus.main.params]
+    en = 'Posts'
+[[menus.main]]
+  identifier = 'tags'
+  name = '标签'
+  pageRef = '/tags'
+  weight = 30
+  [menus.main.params]
+    en = 'Tags'
+[[menus.main]]
+  identifier = 'about'
+  name = '关于'
+  pageRef = '/about'
+  weight = 40
+  [menus.main.params]
+    en = 'About'
+
+# 03 · 站点资料 / Identity
+# 首页 content/_index.md 的 [params] 可覆盖同名首页字段，示例中的 authorName 和 dayIntro 就在该文件。
+# Home front matter overrides the corresponding home fields. Article bylines use author or params.authorName.
+[params]
+  description = '观星、写代码和夜班手记。' # 页面没有独立简介时的后备 / Fallback description
+  # brand = '星轨'                  # 左上角短站名 / Navigation title
+  # authorName = '站长'             # 文章默认署名，也是页脚和 About 的后备 / Default author
+  # logo = 'images/logo.svg'        # 放在 static/images/ 下，省略使用主题图标 / Relative to static/
+  # favicon = 'images/favicon.ico'  # 浏览器标签图标 / Browser tab icon
+  # shareImage = 'images/share.jpg' # 分享图，文章 shareImage、cover 优先 / Fallback social card
+  # dayLabel = '观测室'             # 日间头图小字 / Day label
+  # nightLabel = '天台'             # 夜间头图小字 / Night label
+  # nightIntro = '今晚看星星。'     # 默认使用首页正文 / Defaults to the home page body
+  # dayIntro = '整理昨晚的记录。'   # 留空沿用夜间简介 / Falls back to nightIntro
+  # nightIntroEn = 'Stargazing tonight.'
+  # dayIntroEn = 'Reviewing the observation log.'
+  # footerQuote = '记得抬头。'      # 页脚短句 / Footer note
+
+  # 04 · 文章与归档 / Reading and archives
+  # 文章可在头部覆盖 toc、headingLinks、copyLink、codeCollapsed、mermaid、license、licenseURL。
+  # Override these reading options in individual pages as needed.
+  toc = true                       # 目录，标题范围见下方 markup / Table of contents
+  headingLinks = true              # 章标题锚点 / Heading permalinks
+  copyLink = true                  # 文末复制链接 / Copy article URL
+  codeCollapsed = false            # 初始收起代码块 / Start code blocks collapsed
+  mermaid = true                   # 渲染 mermaid 代码围栏 / Diagram rendering
+  responsiveImages = true          # 为可处理的正文图片生成多种宽度 / Responsive local images
+  archiveView = 'cards'            # cards 封面卡片，years 年表 / Default archive view
+  # homePageSize = 6               # 覆盖首页每页条数 / Override pagerSize for the home feed
+  # archivePageSize = 24           # 栏目、分类、标签卡片每页条数 / Archive card count
+  searchExcerptLength = 240        # 正文检索字符数，0 仍搜标题、摘要和标签 / 0 omits extra body text
+
+  # 05 · 日夜互动 / Day and night
+  # 首次访问跟随系统，手动选择保存在读者浏览器 / Follows OS appearance until the reader chooses.
+  enableCRT = false                # 扫描线初始状态，读者仍可切换 / Initial scanlines
+  enableMixer = true               # 夜间调酒台 / Night bar
+  enableCat = true                 # 日间被炉，省略时跟随 enableMixer / Defaults to enableMixer if omitted
+  enableJukebox = true             # 电台、首页按钮和移动端入口 / Radio and shortcuts
+  # catName = 'Fore'               # 被炉和 404 页的猫名 / Cat name
+  # bartender = '店长'             # 酒保称呼 / Bartender name
+
+  # 06 · 页脚与署名 / Footer and attribution
+  # 只填愿意公开的信息。社交链接使用完整网址，邮箱不用 mailto:。RSS 由 outputs 自动生成。
+  # Public links only. Use full URLs and a bare email address. RSS follows outputs.
+  # github = 'https://github.com/example'
+  # steam = 'https://steamcommunity.com/id/example'
+  # bilibili = 'https://space.bilibili.com/0000'
+  # email = 'hello@example.org'
+  # licenseName = '文章许可'         # 页脚展示文本 / Footer license label
+  # license = '文章许可'             # 文章末尾文本 / Article license label
+  # licenseURL = 'https://example.org/terms/'
+  icp = ''                         # 工信部备案号，留空隐藏 / Optional ICP label
+  icpURL = 'https://beian.miit.gov.cn/'
+  moeICP = ''                      # 萌备号，用引号保留前导零，可与 ICP 并列 / Optional Moe ICP
+  moeICPURL = ''                   # 留空时按编号生成链接 / Auto-generated when omitted
+
+# 07 · 场景 / Scenes
+# 场景图建议放在站点 assets/images/，路径从 images/ 开始。保留默认值即可用主题内置图。
+# Override under your site's assets/images/. Keep the built-in paths to use bundled artwork.
+[params.hero]
+  enabled = true                   # 显示首页头图 / Show the entire hero
+  # title = '星轨手记'             # 覆盖头图标题 / Override the site title in the hero
+  showTitle = true                 # 标题 / Title
+  showActions = true               # 浏览日志和电台按钮 / Action buttons
+  showClock = true                 # 读者本地时钟 / Local clock
+  dayImage = 'images/kotatsu-jill.png'
+  nightImage = 'images/bar-interior.png'
+
+# [params.notFound]                # 404 独立背景，建议宽幅构图 / Optional wide 404 artwork
+#   dayImage = 'images/room.png'
+#   nightImage = 'images/counter.png'
+
+# 08 · About / Profile and drink
+# 在 content/about.md 的 +++ 内写 layout = "about"。正文照常写 Markdown，用 ## 分章。
+# Set layout = "about" in page front matter. Use level-two headings for chapters.
+[params.about]
+  view = 'joinery'                 # 榫合 joinery / 徽章 pixels / 刻度 ticks / 光圈 focus
+  profile = 'auto'                 # 自动 auto / 横排 letter / 侧栏 portrait
+  chooser = false                  # 本地开发选版器，生产构建自动隐藏 / Development only
+  # name = '站长'                  # 默认首页 authorName，再回退站名 / Falls back to author or title
+  # avatar = 'images/avatar.webp'  # 相对 static/ 的路径或 HTTPS 地址 / Public avatar
+  # role = '站长'
+  # roleEn = 'Author'
+  # intro = '欢迎来到我的博客。'    # 默认日间简介 / Defaults to dayIntro
+  # introEn = 'Welcome to my blog.'
+  # dayImage = 'images/room.png'   # 省略时沿用 hero / Inherits the home scenes
+  # nightImage = 'images/counter.png'
+  # maxWidth = 1180                # 桌面宽度 / Desktop width, 900–1600 px
+  # avatarSize = 144               # 桌面头像 / Portrait, 64–224 px
+  # nameSize = 86                  # 桌面名字字号 / Name, 36–144 px
+  showProfile = true               # 资料区 / Profile
+  showTitle = true                 # 站名 / Site name
+  showIntro = true                 # 简介 / Introduction
+  scene = true                     # 日夜背景 / Scene backdrop
+  motion = true                    # 尊重系统减少动效设置 / Respects reduced motion
+  readingLight = true              # 光圈、榫合正文光带 / Reading highlight in focus and joinery
+  widgets = ['toc', 'drink']        # 去掉对应项以隐藏组件 / Remove an entry to hide it
+  tocTitle = '目录'
+  # social = []                    # 默认继承页脚社交链接，空数组隐藏 / Empty array hides inherited links
+  # social = [{label='GitHub',icon='github',url='https://github.com/example'}] # 二选一 / Choose one
+
+[params.about.drink]
+  enabled = true                   # 示例开启，主题默认关闭。还需 widgets 包含 drink / Opt-in outside demo
+  placement = 'auto'               # auto 随版式，open 常驻，toggle 点击展开 / Visibility
+  coaster = true                   # 允许保存杯垫 / Save a coaster
+  title = '请我喝一杯'
+  titleEn = 'Mix me a drink'
+  label = 'FRUIT MIX'
+  prompt = '选三份果味，可以重复。'
+  promptEn = 'Pick three flavors. Repeats welcome.'
+  berry = '樱桃'
+  lemon = '柠檬'
+  mint = '薄荷'
+  colors = ['#ff497d', '#ffbe38', '#42d7a3'] # 与三种原料顺序一致 / In ingredient order
+  # mix 按樱桃、柠檬、薄荷顺序写三位，总和为 3 / Three counts in order, totaling three.
+  # recipes = [{mix='111',name='三色日落',nameEn='Sunset',color='#ff927e',reply='干杯！',replyEn='Cheers!'}]
+
+# 09 · 电台 / Radio
+# 每首歌取消一整组注释并替换示例网址。同组可重复。日夜歌单分别优先，缺省回退 tracks。
+# Repeat a whole table per track. Day/night override tracks. No sources means a silent demo.
+# src 为允许外链的 HTTPS 音频或 static/ 相对路径，不能填分享页。网易云条目改用 netease 和 type。
+# Use a direct audio URL or a static/ path. For NetEase choose a quoted numeric ID instead of src.
+# [[params.radio.night]]
+#   title = '深夜选曲'
+#   artist = '演奏者'
+#   src = 'https://example.org/night.mp3'
+# [[params.radio.day]]
+#   title = '午后选曲'
+#   src = 'audio/day.mp3'
+# [[params.radio.tracks]]
+#   title = '共用歌单'
+#   netease = '0000'               # 占位 ID，请替换 / Replace placeholder
+#   type = 'playlist'               # song (default) / playlist / album
+
+# 10 · 评论与短码 / Comments and shortcodes
+# 从 giscus.app 获取四个公开字段，填全后设 enabled = true。单页可用 comments = false 关闭。
+# Fill in all four public Giscus fields, then enable. Never paste a GitHub token.
+[params.giscus]
+  enabled = false
+  repo = ''                        # owner/repository
+  repoId = ''                      # data-repo-id
+  category = ''                    # data-category
+  categoryId = ''                  # data-category-id
+
+# [params.typeit]                  # 短码上的参数优先，时间单位为毫秒 / Shortcode overrides, times in ms
+#   speed = 55                     # 打字间隔 / Typing interval
+#   deleteSpeed = 30               # 删除间隔 / Deletion interval
+#   pause = 1200                   # 行间停顿 / Pause between lines
+#   breakLines = false             # false 先删再打，true 保留上一行 / Keep previous lines if true
+#   typoRate = 0.08                # 打错概率 0–1，默认 0 / Typo probability
+#   loop = 2                       # 播放轮数，true 持续循环 / Iterations or true for continuous playback
+
+# [params.music.players]           # 自管的 music 短码播放器，地址不带查询串 / Optional custom embed
+#   tencent = 'https://player.example.org/widget'
+
+# 11 · Markdown / Rendering
+[markup.highlight]
+  noClasses = false                # 保留 false，让代码配色随日夜切换 / Required for day and night CSS
+  lineNos = true                   # 代码行号 / Line numbers
+  style = 'monokai'
+
+[markup.tableOfContents]
+  startLevel = 2                   # 从 ## 到 #### 收入目录 / Include H2 through H4
+  endLevel = 4
+  ordered = false                  # 编号目录 / Numbered list if true
+
+[markup.goldmark.extensions.passthrough]
+  enable = true                    # 公式分隔符交给主题渲染 / Pass math delimiters to the theme
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)'], ['$', '$']]

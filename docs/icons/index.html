@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script src="../appearance.js"></script>
+  <link rel="stylesheet" href="../keycaps.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图标查询 · Glitch_CT 主题手册</title>
+  <link rel="stylesheet" href="../manual.css">
+  <link rel="stylesheet" href="icons.css">
+  <script src="data.js" defer></script>
+  <script src="icons.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap">
+    <a class="brand" href="../index.html">Glitch<span>CT</span></a>
+    <a href="../index.html#examples">主题手册</a>
+    <button id="mode" type="button" aria-label="切换配色"></button>
+    <a href="../shortcodes/index.html#icons">行内用法 ↗</a>
+  </div></header>
+  <main class="wrap">
+    <a href="../keyboard/index.html" style="display:inline-block;margin-top:1em">交互键盘与街机指令 ↗</a>
+    <div class="intro">
+      <div>
+        <span class="eyebrow">GLITCH_CT &nbsp; / &nbsp; ICON LIBRARY</span>
+        <h1>图标查询</h1>
+        <p>点击图标复制 Markdown，连同反引号一起粘贴到文章里。</p>
+      </div>
+      <div class="sample" aria-label="图标预览">
+        <span id="sample-art"></span>
+        <div><span id="sample-label">Java</span><code id="sample-code">`\Java`</code></div>
+      </div>
+    </div>
+    <div class="tools">
+      <label class="search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+        <input id="query" type="search" aria-label="搜索图标" placeholder="搜索名称、缩写或语法，例如 LaTeX、JS、微信" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+        <kbd>/</kbd>
+      </label>
+      <div class="bar">
+        <div class="filters-row" aria-label="显示范围">
+          <button type="button" data-scope="all" aria-pressed="true">全部</button>
+          <button type="button" data-scope="recent" aria-pressed="false">最近复制</button>
+        </div>
+        <output id="count" aria-live="polite">读取图标中…</output>
+      </div>
+    </div>
+    <div id="results" aria-label="匹配的图标"></div>
+    <p id="empty" hidden></p>
+    <button id="more" type="button" hidden>加载更多 ↓</button>
+    <noscript>请启用 JavaScript 以搜索和复制图标。</noscript>
+  </main>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <footer class="wrap"><span>Simple Icons · Devicon</span><a href="../index.html">返回手册 ↑</a></footer>
+</body>
+</html>

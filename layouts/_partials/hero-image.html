@@ -1,0 +1,11 @@
+{{- $src := .src -}}
+{{- with resources.Get .src -}}
+  {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
+    {{- $src = (.Process "webp q90").RelPermalink -}}
+  {{- else -}}
+    {{- $src = .RelPermalink -}}
+  {{- end -}}
+{{- else -}}
+  {{- $src = $src | relURL -}}
+{{- end -}}
+<img class="panorama {{ .mode }}-only" src="{{ $src }}" alt="" loading="lazy" fetchpriority="high" decoding="async">

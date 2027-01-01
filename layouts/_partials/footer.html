@@ -1,0 +1,36 @@
+{{ if site.Params.enableJukebox | default true }}
+<div class="wrap radio-anchor">{{ partial "radio.html" . }}</div>
+{{ end }}
+<footer class="wrap site-footer">
+  {{ $config := partialCached "config/site.html" site site.Language.Lang }}
+  {{ $author := $config.author }}
+  <span>© {{ now.Year }} {{ with site.GetPage "/about" }}<a href="{{ .RelPermalink }}">{{ $author }}</a>{{ else }}{{ $author }}{{ end }}
+    {{ with site.Home.Param "licenseName" }} · {{ with site.Home.Param "licenseURL" }}<a href="{{ . }}" rel="license">{{ site.Home.Param "licenseName" }}</a>{{ else }}{{ . }}{{ end }}{{ end }}
+  </span>
+  <div class="footer-center">
+    {{ with site.Home.Param "footerQuote" }}<span class="footer-quote">{{ . }}</span>{{ end }}
+    {{- $icp := strings.TrimSpace (string (site.Params.icp | default "")) -}}
+    {{- $moe := strings.TrimSpace (string (site.Params.moeICP | default "")) -}}
+    {{- $number := index (findRE "[0-9]+" $moe 1) 0 -}}
+    {{- if or $icp $number }}
+      <div class="footer-registrations">
+        {{- with $icp }}
+          <a class="footer-icp" href="{{ site.Params.icpURL | default "https://beian.miit.gov.cn/" }}" rel="noopener noreferrer" target="_blank">{{ . }}</a>
+        {{- end }}
+        {{- with $number }}
+          <a class="footer-moe" href="{{ site.Params.moeICPURL | default (printf "https://icp.gov.moe/%s.html" .) }}" rel="noopener noreferrer" target="_blank">萌ICP备{{ . }}号</a>
+        {{- end }}
+      </div>
+    {{- end }}
+  </div>
+  <div class="social-links">
+    {{- range $config.social -}}
+      <a href="{{ .url }}" aria-label="{{ .label }}"{{ if ne .icon "email" }} rel="me"{{ end }}>{{ partialCached "mark.html" .icon .icon }}</a>
+    {{- end -}}
+    {{- $rss := site.Home.Param "rss" -}}
+    {{- with site.Home.OutputFormats.Get "RSS" }}{{ $rss = .RelPermalink }}{{ end -}}
+    {{- with $rss -}}
+      <a href="{{ . }}" aria-label="RSS">{{ partialCached "mark.html" "rss" "rss" }}</a>
+    {{- end -}}
+  </div>
+</footer>

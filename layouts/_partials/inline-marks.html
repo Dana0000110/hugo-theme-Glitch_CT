@@ -1,0 +1,23 @@
+{{- /* Render inline icons and plain keyboard shortcuts. Protect code blocks, math and raw examples. */ -}}
+{{- $html := string . -}}
+{{- if or (strings.Contains $html "<code>\\") (strings.Contains $html "<kbd>") -}}
+  {{- $pattern := `(?is)(<pre\b[^>]*>.*?</pre>|<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>|<textarea\b[^>]*>.*?</textarea>|<math\b[^>]*>.*?</math>|<samp\b[^>]*>.*?</samp>|<!--.*?-->|<code\b[^>]*>.*?</code>|<kbd>[^<>]+</kbd>)` -}}
+  {{- $parts := split (replaceRE $pattern "\x00$1\x00" $html) "\x00" -}}
+  {{- range $i, $part := $parts -}}
+    {{- if and (eq (mod $i 2) 1) (findRE `(?i)^<code>\\[a-z0-9._+#-]{1,64}</code>$` $part) -}}
+      {{- $key := $part | strings.TrimPrefix "<code>\\" | strings.TrimSuffix "</code>" | lower -}}
+      {{- with partialCached "mark.html" $key $key -}}
+        {{- . -}}
+      {{- else -}}
+        {{- $part | safeHTML -}}
+      {{- end -}}
+    {{- else if and (eq (mod $i 2) 1) (hasPrefix $part "<kbd>") -}}
+      {{- $label := $part | strings.TrimPrefix "<kbd>" | strings.TrimSuffix "</kbd>" | htmlUnescape -}}
+      {{- partial "keycaps.html" $label -}}
+    {{- else -}}
+      {{- $part | safeHTML -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- . -}}
+{{- end -}}

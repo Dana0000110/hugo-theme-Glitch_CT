@@ -1,0 +1,42 @@
+// The active serving controls only the illustration, independent of the page palette.
+.drink-art > g { display: none; }
+
+@mixin serving($name, $shape, $liquid, $depth, $fizz) {
+  #drinkPopup[data-drink="#{$name}"] .drink-art > .#{$shape} {
+    display: inline;
+    color: $liquid;
+    --depth: #{$depth};
+    --fizz: #{$fizz};
+  }
+}
+
+@include serving("Bad Touch", bad-touch, #68de71, #239d6c, #cbff77);
+@include serving("Beer", beer, #ffb725, #dc681b, #fff3b4);
+@include serving("Bleeding Jane", bleeding-jane, #ed3856, #a91546, #ff7749);
+@include serving("Bloom Light", bloom-light, #f89845, #dd3e58, #ffe58e);
+@include serving("Blue Fairy", blue-fairy, #4fcfff, #5661ec, #b3fff9);
+@include serving("Brandtini", brandtini, #f2c05d, #dc643b, #fff4b6);
+@include serving("Cobalt Velvet", cobalt-velvet, #439bff, #4540d9, #71fbff);
+@include serving("Crevice Spike", crevice-spike, #b8e842, #40a761, #fcff92);
+@include serving("Fluffy Dream", fluffy-dream, #ffa1d5, #aa6bea, #fff0d0);
+@include serving("Fringe Weaver", fringe-weaver, #ffd973, #ed884d, #fff497);
+@include serving("Frothy Water", frothy-water, #8eece7, #539de0, #edfff3);
+@include serving("Grizzly Temple", grizzly-temple, #cc6852, #732d3e, #ffc57d);
+@include serving("Gut Punch", gut-punch, #eb7832, #a13226, #ffc242);
+@include serving("Marsblast", marsblast, #ff6732, #d63041, #ffce44);
+@include serving("Mercuryblast", mercuryblast, #b0dbff, #657adc, #ebfff9);
+@include serving("Moonblast", moonblast, #e294ff, #8252dd, #ffd8f7);
+@include serving("Piano Man", piano-man, #8979e9, #493c9f, #ccc0fe);
+@include serving("Piano Woman", piano-woman, #fe6590, #ae376c, #ffdaad);
+@include serving("Pile Driver", pile-driver, #de833c, #9c3e36, #ffba5e);
+@include serving("Sparkle Star", sparkle-star, #fc87c8, #ac39b1, #ffcbeb);
+@include serving("Sugar Rush", sugar-rush, #ff558e, #c7266c, #ffafa0);
+@include serving("Sunshine Cloud", sunshine-cloud, #ffc138, #f38329, #ffed8c);
+@include serving("Suplex", suplex, #bd644b, #78343e, #efae69);
+@include serving("Zen Star", zen-star, #50dfc2, #257cc6, #c6fbe9);
+@include serving("Flaming Moai", flaming-moai, #f47a30, #e24721, #ffda3a);
+@include serving("A Fedora", fedora, #b14a6a, #5a2446, #ffca80);
+@include serving("Mulan Tea", mulan-tea, #d2853f, #cfa588, #ffd898);
+@include serving("Rum", rum, #bd642e, #682a35, #ffca65);
+@include serving("Absinthe", absinthe, #42ca78, #125d45, #e5ff8f);
+@include serving("A Mess", mess, #ad5aff, #542591, #bcff49);

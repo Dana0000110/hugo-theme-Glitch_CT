@@ -1,0 +1,131 @@
+.archive-modes, .view-switch:not([hidden]), .view-switch button, .article-link:not([hidden]), .reader-imprint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.view-switch {
+  &:not([hidden]) { gap: 2px; }
+  padding: 3px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 5px;
+  button {
+    padding: 7px 10px;
+    gap: 6px;
+    border-radius: 3px;
+    color: var(--muted);
+    font: 600 13px/1.4 var(--sans);
+    svg { width: 14px; height: 14px; fill: currentColor; }
+    &:hover { color: var(--text); }
+    &[aria-pressed=true] { background: var(--cyan); color: var(--bg); }
+  }
+}
+[data-log-layout=cards] > .year-list,
+[data-log-layout=years] > .archive-cards { display: none; }
+.year-list {
+  .log-year {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font: 32px/1 var(--pixel);
+    color: var(--pink);
+    letter-spacing: .04em;
+    margin: 28px 0 12px;
+    &:first-child { margin-top: 6px; }
+    &::after {
+      content: "";
+      height: 4px;
+      flex: 1;
+      background: repeating-linear-gradient(90deg, var(--border) 0 3px, transparent 3px 7px);
+    }
+  }
+  .year-entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5ch minmax(0,1fr) auto;
+    align-items: center;
+    padding: 12px 18px;
+    gap: 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    overflow-wrap: anywhere;
+    & + .year-entry { border-top: 0; }
+    &:hover, &:focus-within {
+      box-shadow: inset 3px 0 var(--pink);
+      h3 { color: var(--pink); }
+    }
+  }
+  .log-year + .year-entry { border-top-left-radius: 5px; border-top-right-radius: 5px; }
+  .year-entry:last-child, .year-entry:has(+ .log-year) { border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; }
+  .log-stamp { font: 14px/1.5 var(--mono); color: var(--cyan); }
+  h3 {
+    font: 600 16px/1.65 var(--sans);
+    a::after { content: ""; position: absolute; inset: 0; }
+  }
+  .year-category {
+    position: relative;
+    max-width: 14em;
+    color: var(--cyan);
+    font: 13px/1.5 var(--mono);
+    &:hover { color: var(--pink); }
+  }
+}
+@media (max-width: 620px) {
+  .year-list .year-entry { grid-template-columns: 5ch minmax(0,1fr); gap: 10px; padding: 12px; }
+  .year-list .year-category { display: none; }
+  .view-switch button { padding: 8px; }
+  .view-switch button svg { display: none; }
+  .archive-modes { gap: 6px; }
+}
+.reader-imprint {
+  flex-wrap: wrap;
+  padding-top: 15px;
+  margin-top: 34px;
+  border-top: 1px dashed var(--border);
+  font: 13px/1.7 var(--mono);
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  .imprint-author { color: var(--text); font-weight: 600; }
+  .imprint-author::before { content: "@"; color: var(--pink); }
+  a, button { color: var(--cyan); &:hover { color: var(--pink); } }
+}
+.article-link {
+  margin-left: auto;
+  padding: 4px 0;
+  svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+}
+.cyber-prose .heading-link {
+  opacity: 0;
+  margin-left: .38em;
+  color: var(--cyan);
+  font: 600 .8em var(--mono);
+  min-width: 1.3em;
+  &:hover { color: var(--pink); }
+}
+.cyber-prose :is(h2,h3,h4,h5,h6):hover .heading-link,
+.cyber-prose .heading-link:focus-visible { opacity: 1; }
+@media (hover:none) { .cyber-prose .heading-link { opacity: .8; min-width: 28px; } }
+.search-results {
+  .search-count { padding: 0 10px 8px; color: var(--muted); font: 12px/1.6 var(--mono); }
+  mark { color: var(--pink); background: none; font-weight: 700; }
+  .search-more { width: 100%; padding: 10px; color: var(--cyan); border-top: 1px solid var(--border); &:hover { background: var(--bg); } }
+}
+.cyber-prose .code-tools .code-name {
+  text-transform: none;
+  letter-spacing: normal;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.gc-diagram {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--panel);
+  margin: 1.4em 0;
+  padding: 12px;
+  .gc-plot { text-align: center; min-width: 260px; }
+  .gc-plot svg { vertical-align: middle; }
+  summary { color: var(--cyan); cursor: pointer; font: 13px/1.8 var(--mono); }
+  details .highlight { margin-block: 10px 0; }
+}

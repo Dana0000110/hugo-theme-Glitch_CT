@@ -1,0 +1,32 @@
+{{- $config := site.Params.giscus -}}
+{{- if and $config $config.repo $config.repoid $config.category $config.categoryid (ne .Params.comments false) (ne $config.enabled false) -}}
+  {{- $skin := resources.Get "giscus/theme.css" -}}
+  {{- $day := $skin | resources.ExecuteAsTemplate "giscus/day.css" "day" | minify | fingerprint -}}
+  {{- $night := $skin | resources.ExecuteAsTemplate "giscus/night.css" "night" | minify | fingerprint -}}
+  <section id="comments" class="calicomp-window gc-comments" aria-labelledby="discussion-title"
+    data-repo="{{ $config.repo }}" data-repo-id="{{ $config.repoid }}"
+    data-category="{{ $config.category }}" data-category-id="{{ $config.categoryid }}"
+    data-day="{{ $day.RelPermalink }}" data-night="{{ $night.RelPermalink }}">
+    <header class="panel-header">
+      <h2 id="discussion-title">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="currentColor">
+          <path fill-rule="evenodd" d="M1 3h20v13H9l-5 4v-4H1zm2 2v9h3v2l2-2h11V5z"/>
+          <path d="M6 9h2v2H6zm4 0h2v2h-2zm4 0h2v2h-2z"/>
+        </svg>
+        <span data-zh="评论区" data-en="Comments">评论区</span><small>// GISCUS</small>
+      </h2>
+      <a href="https://github.com/{{ $config.repo }}/discussions" target="_blank" rel="noopener">
+        {{ partialCached "mark.html" "github" "github" }}<span data-zh="讨论区 ↗" data-en="Discussions ↗">讨论区 ↗</span>
+      </a>
+    </header>
+    <div class="gc-comments-body">
+      <noscript>请启用 JavaScript 加载 Giscus，或使用上方链接查看 GitHub 讨论区。</noscript>
+      <div class="gc-comment-status" role="status" hidden>
+        <span class="gc-connecting" data-zh="正在加载评论…" data-en="Loading comments…">正在加载评论…</span>
+        <span class="gc-offline" data-zh="暂时无法连接评论区。" data-en="Comments unavailable.">暂时无法连接评论区。</span>
+        <button type="button" data-zh="重新加载" data-en="Retry">重新加载</button>
+      </div>
+      <div id="giscus" class="giscus"></div>
+    </div>
+  </section>
+{{- end -}}

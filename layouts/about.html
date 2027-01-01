@@ -1,0 +1,21 @@
+{{ define "main" }}
+  {{- $about := partial "about/options.html" . -}}
+  <main id="logs" class="bio-grid wrap" data-view="{{ $about.view }}" data-motion="{{ $about.motion }}" data-reading-light="{{ ne $about.readinglight false }}"{{ with $about.profilelayout }} data-profile="{{ . }}"{{ end }}>
+    <h1 class="sr-only">{{ .Title }} · {{ $about.name }}</h1>
+    {{ partial "about/profile.html" $about }}
+    <div class="bio-story">
+      {{- if and (in $about.widgets "toc") (ne (.Param "toc") false) (gt (len .TableOfContents) 35) }}
+        <div class="bio-map" aria-label="{{ $about.toctitle | default "目录" }}">
+          {{ .TableOfContents }}
+        </div>
+      {{ end -}}
+      {{ partial "custom/content-before.html" . }}
+      <div class="bio-pages">
+        <div class="cyber-prose" data-no-anchors>{{ partial "inline-marks.html" .Content }}</div>
+      </div>
+      {{ partial "custom/content-after.html" . }}
+      {{ partial "about/widgets.html" $about }}
+      {{ partial "comments.html" . }}
+    </div>
+  </main>
+{{ end }}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script src="../appearance.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>交互键盘与街机指令 · GlitchCT</title>
+  <link rel="stylesheet" href="../manual.css">
+  <link rel="stylesheet" href="../keycaps.css">
+  <link rel="stylesheet" href="ftg.css">
+  <link rel="stylesheet" href="deck.css">
+  <script src="ftg.js" defer></script>
+  <script src="deck.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap">
+    <a class="brand" href="../index.html">Glitch<span>CT</span></a>
+    <a href="../index.html#examples">主题手册</a>
+    <a href="../icons/index.html">图标查询</a>
+    <button id="mode" type="button"></button>
+  </div></header>
+  <main class="wrap">
+    <div class="headline">
+      <div><div class="eyebrow">GLITCH_CT &nbsp; / &nbsp; INPUT STUDIO</div><h1>交互键盘</h1></div>
+      <div class="switch" role="group" aria-label="输入方式">
+        <button id="keyboard" aria-pressed="true">键盘 <b>KBD</b></button>
+        <button id="arcade" aria-pressed="false">街机 <b>FTG</b></button>
+      </div>
+    </div>
+    <div class="instructions">
+      <p id="hint"></p>
+      <button id="record" aria-pressed="false"></button>
+    </div>
+    <div id="computer">
+      <div class="jump"><button data-zone="0">主键区</button><button data-zone="1">方向键</button><button data-zone="2">数字区</button></div>
+      <div id="scroll">
+        <div id="case">
+          <div id="board" role="group" aria-label="美式 104 键键盘">
+            <div class="plate"><b>GC<span>104</span></b><i id="NumLock">NUM</i><i id="CapsLock">CAP</i><i id="ScrollLock">SCR</i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="fighter" hidden>
+      <div class="cabinet">
+        <div id="pad" role="group" aria-label="摇杆方向"></div>
+        <div class="center">
+          <span class="logo">GC<span>·</span>06</span>
+          <div id="stick" aria-hidden="true"><i></i></div>
+          <span>1P ►</span>
+        </div>
+        <div id="hits" role="group" aria-label="拳与脚"></div>
+      </div>
+      <div class="legend">每招从圆心 5 起步。623 向右下，421 向左下。上排是拳，下排是脚，从左到右分别为轻、中、重。轨迹按从左到右的顺序重放。</div>
+    </div>
+    <div class="editor">
+      <div class="actions">
+        <strong id="status"></strong>
+        <button id="join" hidden>同时按 +</button>
+        <button id="next">下一组</button>
+        <button id="undo">撤销</button>
+        <button id="clear">清空</button>
+      </div>
+      <div id="preview"></div>
+      <div class="syntax"><code id="source"></code><button id="copy">复制短代码</button></div>
+      <span id="feedback" role="status"></span>
+    </div>
+    <div class="examples"><span>试一试</span><div id="examples"></div><a id="help" href="../shortcodes/index.html#kbd">语法与示例 ↗</a></div>
+    <p class="foot">只在本页处理按键，切换窗口会停止录入。系统和浏览器保留的快捷键可能无法捕获，可点击屏幕键帽补录。</p>
+  </main>
+  <template id="legends">
+<svg id="icon-Shift" class="key-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 1.5 2.5 9H7v5h6V9h4.5Z"/></svg>
+<svg id="icon-Tab" class="key-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 1.5v6M5 4.5h13M8 1.5l-3 3 3 3M18 8.5v6M2 11.5h13m-3-3 3 3-3 3"/></svg>
+<svg id="icon-Enter" class="key-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.5V10H2.5m4.5-4.5L2.5 10 7 14.5"/></svg>
+<svg id="icon-Backspace" class="key-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2.5H18V13.5H7L1.5 8Z M9.5 5.5l5 5m0-5-5 5"/></svg>
+<svg id="icon-Caps-Lock" class="key-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 1 3 8h4v3h6V8h4ZM7 14h6"/></svg>
+<svg id="icon-Space" class="key-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7v4h16V7"/></svg>
+<svg id="icon-Win" class="key-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M3 1h6.3v6.3H3zM10.7 1H17v6.3h-6.3zM3 8.7h6.3V15H3zM10.7 8.7H17V15h-6.3z"/></svg>
+  </template>
+</body>
+</html>

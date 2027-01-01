@@ -1,0 +1,7 @@
+{{ if gt .TotalPages 1 }}
+<nav class="pagers" aria-label="Pagination">
+  {{ range .Pagers }}
+    <a href="{{ .URL }}" {{ if eq .PageNumber $.PageNumber }}aria-current="page"{{ end }}>{{ .PageNumber }}</a>
+  {{ end }}
+</nav>
+{{ end }}

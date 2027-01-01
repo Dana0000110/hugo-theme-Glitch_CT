@@ -1,0 +1,80 @@
+/* This file also runs as plain CSS on the standalone Wiki. */
+gc-ftg {
+  --gate: #151328;
+  --deck: #27233f;
+  --line: #554d70;
+  --legend: #faf4ff;
+  --trail: var(--cyan, var(--aqua, #70e9df));
+  --ball: var(--pink, var(--accent, #ff78ac));
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+  margin: .22em .12em;
+  font: 700 .9em/1.1 var(--mono, monospace);
+  overflow-wrap: anywhere;
+}
+[data-mode=day] gc-ftg {
+  --gate: #f3dfc6;
+  --deck: #fff7e6;
+  --line: #b69a78;
+  --legend: #513e39;
+}
+gc-ftg .ftg-replay {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .48em;
+  padding: .42em .62em;
+  max-width: 100%;
+  font: inherit;
+  color: var(--legend);
+  border: 1px solid var(--line);
+  border-radius: .58em;
+  background: linear-gradient(170deg, #ffffff0c, transparent), var(--deck);
+  box-shadow: inset 0 1px #fff2, 0 2px var(--line), 0 4px 6px #14062533;
+  cursor: pointer;
+}
+gc-ftg .ftg-replay:hover, gc-ftg .ftg-replay:focus-visible { border-color: var(--trail); }
+.ftg-beat { display: inline-flex; flex-wrap: wrap; align-items: center; max-width: 100%; gap: .24em; }
+.ftg-chord { display: inline-flex; align-items: center; gap: .2em; max-width: 100%; }
+.ftg-chord:has(.ftg-hit:nth-of-type(10)) { font-size: .82em; }
+.ftg-paren { color: var(--legend); font: 400 2.35em/1 sans-serif; padding-bottom: .08em; }
+gc-ftg .ftg-pad {
+  width: 3.55em;
+  height: 3.55em;
+  flex: none;
+  background: var(--gate);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  box-shadow: inset 0 2px 5px #0004, 0 1px #fff3;
+}
+.ftg-track { fill: none; stroke: var(--line); stroke-width: 1.4; }
+.ftg-trail { fill: none; stroke: var(--trail); stroke-width: 4.25; stroke-linecap: round; stroke-linejoin: round; }
+.ftg-arrow { fill: var(--trail); stroke: var(--trail); stroke-width: 1.5; stroke-linejoin: round; }
+.ftg-start { fill: var(--gate); stroke: var(--ball); stroke-width: 2.6; }
+gc-ftg .ftg-pad.is-pending { opacity: .28; }
+gc-ftg .ftg-pad.is-hit { border-color: var(--ball); }
+.ftg-hit {
+  --cap: #77eedf;
+  --side: #287b85;
+  display: inline-grid;
+  place-items: center;
+  width: 2.32em;
+  height: 2.32em;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 44% 8%, #fff9, transparent 48%), var(--cap);
+  color: #221934;
+  font: 800 .92em/1 var(--mono, monospace);
+  text-shadow: 0 1px #fff5;
+  border: 1px solid #20153299;
+  box-shadow: inset 0 2px #fffa, inset 0 -2px #2603342b, 0 3px var(--side), 0 4px 0 #1a142b;
+}
+.ftg-hit[data-power=M] { --cap: #ffcd68; --side: #aa5e28; }
+.ftg-hit[data-power=H] { --cap: #ff7e9f; --side: #a73256; }
+.ftg-plus, .ftg-next { color: var(--legend); opacity: .72; }
+.ftg-next { font: 1.6em/1 var(--mono); }
+.ftg-play { color: var(--ball); font-size: .76em; margin-left: .35em; }
+.ftg-hit.is-hit { transform: translateY(2px); box-shadow: 0 1px var(--side), 0 0 .55em var(--cap); }
+@media (prefers-reduced-motion: reduce) {
+  .ftg-hit.is-hit { transform: none; }
+}

@@ -1,0 +1,20 @@
+{{- $href := "" -}}
+{{- $content := "" -}}
+{{- $title := "" -}}
+{{- $rel := "" -}}
+{{- $class := "" -}}
+{{- if .IsNamedParams -}}
+  {{- $href = .Get "href" | default (.Get "herf") -}}
+  {{- $content = .Get "content" -}}
+  {{- $title = .Get "title" -}}
+  {{- $rel = .Get "rel" -}}
+  {{- $class = .Get "class" -}}
+{{- else -}}
+  {{- $href = .Get 0 -}}
+  {{- $content = .Get 1 -}}
+  {{- $title = .Get 2 -}}
+{{- end -}}
+{{- if not $href }}{{ errorf "link: missing href at %s" .Position }}{{ end -}}
+<a href="{{ $href }}"{{ with $title }} title="{{ . }}"{{ end }}{{ with $rel }} rel="{{ . }}"{{ end }}{{ with $class }} class="{{ . }}"{{ end }}>
+  {{- if $content }}{{ partial "inline-label.html" (string $content) }}{{ else }}{{ $href }}{{ end -}}
+</a>

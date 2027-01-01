@@ -1,0 +1,62 @@
+{{ define "masthead" }}
+  {{ $hero := site.Params.hero | default dict }}
+  {{ if $hero.enabled | default true }}
+    {{ $config := partialCached "config/site.html" site site.Language.Lang }}
+    {{ $title := $hero.title | default site.Params.masthead | default site.Title }}
+    {{ $intro := .Param "nightIntro" | default (.Plain | strings.TrimSpace) | default .Description | default site.Params.description | default site.Params.subtitle }}
+    {{ $nightEn := .Param "nightIntroEn" | default .Params.introEn }}
+    {{ $day := .Param "dayIntro" | default $intro }}
+    {{ $dayEn := .Param "dayIntroEn" }}
+    {{ if not (.Param "dayIntro") }}{{ $dayEn = $dayEn | default $nightEn }}{{ end }}
+    <section class="night" aria-label="{{ $title }}">
+      {{ partial "hero-image.html" (dict "mode" "night" "src" $config.nightimage) }}
+      {{ partial "hero-image.html" (dict "mode" "day" "src" $config.dayimage) }}
+      <div class="wrap night-inner">
+        {{ with .Param "nightLabel" | default site.Params.barId }}
+          <div class="station night-only"><i></i>{{ . }}</div>
+        {{ end }}
+        {{ with .Param "dayLabel" }}
+          <div class="station day-only"><i></i>{{ . }}</div>
+        {{ end }}
+        <h1 class="site-heading{{ if not ($hero.showTitle | default true) }} sr-only{{ end }}">{{ $title }}</h1>
+        {{ with $day }}
+          <div class="intro day-only" {{ if $dayEn }}data-zh="{{ . }}" data-en="{{ $dayEn }}"{{ end }}>{{ . }}</div>
+        {{ end }}
+        {{ with $intro }}
+          <div class="intro night-only" {{ if $nightEn }}data-zh="{{ . }}" data-en="{{ $nightEn }}"{{ end }}>{{ . }}</div>
+        {{ end }}
+        {{ if $hero.showActions | default true }}
+          <div class="night-actions">
+            <a class="explore" href="#logs">{{ partial "icon.html" "terminal" }}<span data-zh="浏览日志" data-en="Read logs">浏览日志</span></a>
+            {{ if site.Params.enableJukebox | default true }}
+              <button id="listen" aria-pressed="false">
+                {{ partial "icon.html" "play" }}{{ partial "icon.html" "pause" }}
+                <span class="night-only" data-zh="深夜电台" data-en="Night radio">深夜电台</span><span class="day-only" data-zh="午后电台" data-en="Day radio">午后电台</span>
+              </button>
+            {{ end }}
+          </div>
+        {{ end }}
+        {{ if $hero.showClock | default true }}
+          <div class="weather"><span class="night-only">{{ partial "icon.html" "moon" }}</span><span class="day-only">{{ partial "icon.html" "sun" }}</span><time id="osClock"></time></div>
+        {{ end }}
+      </div>
+    </section>
+  {{ else }}
+    <h1 class="sr-only">{{ site.Title }}</h1>
+  {{ end }}
+{{ end }}
+
+{{ define "main" }}
+  <header class="feed-heading">
+    <h2>{{ partial "icon.html" "posts" }}<span data-zh="最新日志" data-en="Latest logs">最新日志</span></h2>
+    <span class="heading-code" aria-hidden="true">// LATEST LOGS</span>
+    {{ if eq (len site.MainSections) 1 }}
+      {{ with site.GetPage (printf "/%s" (index site.MainSections 0)) }}
+        <a href="{{ .RelPermalink }}"><span data-zh="查看全部" data-en="All logs">查看全部</span>{{ partial "icon.html" "arrow" }}</a>
+      {{ end }}
+    {{ end }}
+  </header>
+  {{ $pager := .Paginator }}
+  {{ partial "log-feed.html" $pager.Pages }}
+  {{ partial "pagination.html" $pager }}
+{{ end }}

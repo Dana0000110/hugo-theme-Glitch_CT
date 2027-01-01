@@ -1,0 +1,24 @@
+<div class="log-feed">
+  {{ range . }}
+    {{ $cover := partial "cover.html" (dict "page" . "src" (or .Params.cover .Params.featuredImagePreview .Params.featuredImage)) }}
+    <article class="log-card">
+      <div class="log-cover"><img loading="lazy" src="{{ $cover }}" alt="" width="480" height="480"></div>
+      <div class="log-info">
+        <div class="log-meta">
+          {{ with .Date }}<time datetime="{{ . | time.Format "2006-01-02" }}">{{ partial "icon.html" "calendar" }}{{ . | time.Format "2006.01.02" }}</time><i></i>{{ end }}
+          <span>{{ partial "icon.html" "clock" }}{{ .ReadingTime | default 1 }} <span data-zh="分钟阅读" data-en="min read">分钟阅读</span></span>
+          {{ with .GetTerms "categories" }}<i></i><a class="category-link" href="{{ (index . 0).RelPermalink }}">{{ (index . 0).LinkTitle }}</a>{{ end }}
+        </div>
+        <h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
+        <p>{{ .Description | default (index (split (.Summary | plainify) "\n") 0) | truncate 145 }}</p>
+        {{ with .GetTerms "tags" }}
+          <div class="flavor-tags">
+            {{ range . }}<a class="flavor-chip" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+          </div>
+        {{ end }}
+      </div>
+    </article>
+  {{ else }}
+    <p data-zh="还没有日志。" data-en="No logs yet.">还没有日志。</p>
+  {{ end }}
+</div>

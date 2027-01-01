@@ -1,0 +1,50 @@
+// Each palette changes the bar lighting, surfaces and type accents together.
+// Keep older saved preferences working until the next drink.
+[data-cocktail-theme=sweet], [data-cocktail-theme=sugar-rush] {
+  --bg: #190e20;
+  --panel: #29152d;
+  --border: #583051;
+  --pink: #ff8bc3;
+  --cyan: #ffe293;
+  --hue: 52deg;
+}
+[data-cocktail-theme=sour], [data-cocktail-theme=piano-man] {
+  --bg: #090e20;
+  --panel: #111e38;
+  --border: #2c466f;
+  --pink: #82b5ff;
+  --cyan: #d5fa88;
+  --hue: -28deg;
+}
+[data-cocktail-theme=spicy], [data-cocktail-theme=flaming-moai] {
+  --bg: #1e0e16;
+  --panel: #301522;
+  --border: #66303b;
+  --pink: #ff796b;
+  --cyan: #ffcd6d;
+  --hue: 119deg;
+}
+[data-cocktail-theme=bitter] {
+  --bg: #181115;
+  --panel: #281c20;
+  --border: #584034;
+  --pink: #f9b462;
+  --cyan: #fed79e;
+  --hue: 162deg;
+}
+[data-cocktail-theme=bubbly] {
+  --bg: #06151b;
+  --panel: #0c242d;
+  --border: #24515c;
+  --pink: #53eacd;
+  --cyan: #92dfff;
+  --hue: -63deg;
+}
+[data-cocktail-theme=bottled] {
+  --bg: #110f22;
+  --panel: #211936;
+  --border: #453861;
+  --pink: #c394ff;
+  --cyan: #ffbdd0;
+  --hue: 25deg;
+}

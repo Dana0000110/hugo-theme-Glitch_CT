@@ -1,0 +1,111 @@
+/* The lower lip stays inside the line box, including in the compact toolbar. */
+:root {
+  --key-rim: #090719;
+  --key-shell: #9087ae;
+  --key-edge: #453a63;
+  --key-glint: #c1b6db;
+  --key-dish: #2b2844;
+  --key-base: #524c70;
+  --key-lip: 5px;
+  --key-wall: linear-gradient(100deg, #fff3, transparent 14%, transparent 84%, #09062777),
+              linear-gradient(var(--key-shell), var(--key-edge) 78%, #241e39 95%, #544c72);
+  --key-ink: var(--cyan, var(--aqua, #72efe8));
+  --key-engrave: #0c0920;
+  --key-shadow: rgba(3, 1, 12, .85);
+}
+:root[data-mode=day] {
+  --key-rim: #95765b;
+  --key-shell: #efd9b5;
+  --key-edge: #c3a47d;
+  --key-glint: #fffef7;
+  --key-dish: #f6e5cc;
+  --key-base: #fff9ea;
+  --key-lip: 3px;
+  --key-wall: linear-gradient(var(--key-shell), var(--key-edge));
+  --key-ink: var(--cyan, var(--aqua, #365954));
+  --key-engrave: #fff;
+  --key-shadow: rgba(88, 58, 31, .24);
+}
+kbd:not(:has(kbd)) {
+  --key-depth: var(--key-lip);
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-width: 1.95em;
+  margin: 0 .16em;
+  padding: .17em .54em calc(.17em + var(--key-depth));
+  vertical-align: .04em;
+  text-align: center;
+  font: 700 .82em/1.24 var(--mono, monospace);
+  letter-spacing: .01em;
+  color: var(--key-ink);
+  text-shadow: 0 1px var(--key-engrave);
+  border: 1px solid var(--key-rim);
+  border-radius: .37em;
+  background: var(--key-wall);
+  box-shadow: inset 0 1px var(--key-glint), inset 0 -1px #0002,
+              0 1px 0 var(--key-rim), 0 3px 3px var(--key-shadow);
+  transition: transform 75ms ease-out, box-shadow 75ms ease-out;
+}
+kbd:not(:has(kbd))::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px 2px var(--key-depth);
+  border-radius: .25em;
+  background: radial-gradient(ellipse at 50% 28%, var(--key-dish) 18%, var(--key-base) 100%);
+  box-shadow: inset 0 1px var(--key-glint), inset 0 -1px #ffffff40, 0 1px 1px #0006;
+}
+/* Widths suggest the physical keys without stretching inline shortcuts. */
+kbd.keycap[data-key] { min-width: 2.55em; }
+kbd.keycap[data-key=win] { min-width: 2.12em; }
+kbd.keycap[data-key=shift], kbd.keycap[data-key=enter],
+kbd.keycap[data-key=caps-lock] { min-width: 3em; }
+kbd.keycap[data-key=backspace] { min-width: 3.35em; }
+kbd.keycap[data-key=space] { min-width: 4.5em; }
+kbd .key-name {
+  display: inline-block;
+  width: 1px;
+  overflow: hidden;
+  vertical-align: top;
+  opacity: 0;
+  white-space: nowrap;
+}
+kbd .key-icon {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - var(--key-depth) / 2 + .5px);
+  transform: translate(-50%, -50%);
+  width: 1.4em;
+  height: 1.12em;
+  filter: drop-shadow(0 1px var(--key-engrave));
+  pointer-events: none;
+}
+kbd:has(kbd) { font: inherit; }
+kbd.key-combo { display: inline-block; max-width: 100%; vertical-align: baseline; line-height: 2; }
+@supports (color: color-mix(in srgb, red, blue)) {
+  :root[data-mode=night] {
+    --key-shell: color-mix(in srgb, var(--panel, #171525) 36%, #cbc2ed);
+    --key-dish: color-mix(in srgb, var(--panel, #171525) 88%, #bcb8d8);
+    --key-base: color-mix(in srgb, var(--panel, #171525) 65%, #c6bfdf);
+    --key-edge: color-mix(in srgb, var(--panel, #171525) 76%, #c6b7ed);
+    --key-glint: color-mix(in srgb, var(--pink, #a59bc7) 20%, #cec6ec);
+  }
+}
+kbd.key-modifier { --key-ink: var(--pink, var(--accent, #ff9cc3)); }
+kbd.key-combo > span { color: var(--muted, var(--soft)); font: .8em var(--mono); }
+kbd:not(:has(kbd)):active, button:active kbd:not(:has(kbd)) {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 2px #0004, 0 1px var(--key-shadow);
+}
+kbd:not(:has(kbd)):active::before, button:active kbd:not(:has(kbd))::before {
+  bottom: calc(var(--key-depth) - 2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  kbd:not(:has(kbd)) { transition: none; }
+}
+@media (forced-colors: active) {
+  kbd:not(:has(kbd)) { border: 1px solid ButtonText; border-bottom-width: 3px; text-shadow: none; }
+  kbd .key-icon { filter: none; }
+}

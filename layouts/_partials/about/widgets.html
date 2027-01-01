@@ -1,0 +1,3 @@
+{{- if and .drink.enabled (in .widgets "drink") -}}
+  <div class="bio-shelf">{{ partial "about/drink.html" . }}</div>
+{{- end -}}

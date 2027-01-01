@@ -1,0 +1,17 @@
+{{- /* Only expose supported settings. Hugo may lowercase site and shortcode parameters differently. */ -}}
+{{- $keys := split "speed deletespeed pause startdelay breaklines loop loopdelay cursor cursorchar cursorspeed cursorpersist duration typorate typodelay typochars lifelike waituntilvisible" " " -}}
+{{- $options := dict -}}
+{{- range slice site.Params.typeit .Params -}}
+  {{- if reflect.IsMap . -}}
+    {{- range $k, $v := . -}}
+      {{- $key := lower $k -}}
+      {{- if in $keys $key }}{{ $options = merge $options (dict $key $v) }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $body := .Inner | markdownify -}}
+{{- /* Keep explicit line breaks even in minified pages. Rich Markdown retains its original markup. */ -}}
+{{- $plain := $body | strings.TrimSpace | replaceRE "</p>\\s*<p>" "\n\n" | replaceRE "^<p>|</p>$" "" | replaceRE "<br */?>\n?" "\n" -}}
+<div class="typeit-wrapper{{ with .Get "class" }} {{ . }}{{ end }}" data-typeit="{{ $options | jsonify }}">
+  <div class="gc-type-source">{{ if findRE "<[A-Za-z/!]" $plain }}{{ $body }}{{ else }}{{ $plain | replaceRE "\n" "<br>" | safeHTML }}{{ end }}</div>
+</div>

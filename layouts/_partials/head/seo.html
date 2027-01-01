@@ -1,0 +1,49 @@
+{{- $pager := partial "pager.html" . -}}
+{{- $url := .Permalink -}}
+{{- $later := false -}}
+{{- with $pager -}}
+  {{- $later = gt .PageNumber 1 -}}
+  {{- if $later }}{{ $url = .URL | absURL }}{{ end -}}
+  {{- with .Prev }}<link rel="prev" href="{{ .URL | absURL }}">{{ end }}
+  {{- with .Next }}<link rel="next" href="{{ .URL | absURL }}">{{ end }}
+{{- end }}
+{{ if .Params.hidden }}<meta name="robots" content="noindex, nofollow">{{ else if or .Params.hiddenFromSearchEngines (eq .Kind "404") }}<meta name="robots" content="noindex">{{ end }}
+<link rel="canonical" href="{{ $url }}">
+{{ with site.Home.OutputFormats.Get "RSS" }}<link rel="alternate" type="{{ .MediaType.Type }}" title="{{ site.Title }}" href="{{ .Permalink }}">{{ end }}
+{{ if and .IsTranslated (not $later) (not .Params.hidden) }}
+  {{ range partial "public-pages.html" .AllTranslations }}
+    {{ if not .Params.hiddenFromSearchEngines }}<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">{{ end }}
+  {{ end }}
+{{ end }}
+{{ if and (not .Params.hidden) (ne .Kind "404") }}
+  {{ $title := cond .IsHome site.Title .Title }}
+  {{ $description := .Description }}
+  {{ if and .IsPage (not $description) }}{{ $description = .Summary | plainify | truncate 140 }}{{ end }}
+  {{ $description = $description | default site.Home.Description | default site.Params.description | default "" | plainify | htmlUnescape }}
+  {{ with $description }}<meta name="description" content="{{ . }}">
+  <meta property="og:description" content="{{ . }}">
+  <meta name="twitter:description" content="{{ . }}">{{ end }}
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:url" content="{{ $url }}">
+  <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+  <meta name="twitter:title" content="{{ $title }}">
+  {{ $src := or .Params.shareImage .Params.cover .Params.featuredImage .Params.featuredImagePreview site.Params.shareImage }}
+  {{ $image := "" }}
+  {{ if or $src .IsPage }}
+    {{ $image = partial "cover.html" (dict "page" . "src" $src) }}
+  {{ end }}
+  <meta name="twitter:card" content="{{ cond (ne $image "") "summary_large_image" "summary" }}">
+  {{ $schema := dict "@context" "https://schema.org" "@type" (cond .IsPage "Article" "WebPage") "url" $url "headline" $title "description" $description "inLanguage" site.Language.Locale }}
+  {{ with $image }}
+    <meta property="og:image" content="{{ . | absURL }}">
+    <meta name="twitter:image" content="{{ . | absURL }}">
+    {{ $schema = merge $schema (dict "image" (absURL .)) }}
+  {{ end }}
+  {{ if .IsPage }}
+    {{ with .Date }}{{ $schema = merge $schema (dict "datePublished" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
+    {{ with .Lastmod }}{{ $schema = merge $schema (dict "dateModified" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
+    {{ with partial "byline.html" . }}{{ $schema = merge $schema (dict "author" (dict "@type" "Person" "name" .)) }}{{ end }}
+  {{ end }}
+  <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{ end }}

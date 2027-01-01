@@ -1,0 +1,410 @@
+// The 3:1 scenes share a focal point near the left third.
+.lost-route {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - var(--bar) - 1px);
+  min-height: calc(100dvh - var(--bar) - 1px);
+  display: grid;
+  grid-template-columns: 44% 56%;
+  place-items: center;
+  padding-block: 24px;
+  background: #210826;
+  .lost-scene {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    img { width: 100%; height: 100%; object-fit: cover; object-position: 35% center; }
+    img.night-only { image-rendering: pixelated; object-position: 49% center; }
+  }
+  .lost-device {
+    grid-column: 2;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .lost-status > div, .lost-inbox, .lost-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .lost-status { font: 21px/1 var(--pixel); }
+  .lost-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  h1 {
+    font: 400 clamp(76px, 8.4vw, 124px)/.82 var(--pixel);
+    text-align: center;
+    span {
+      display: block;
+      font: 400 19px/1 var(--pixel);
+      letter-spacing: .06em;
+      margin-top: 8px;
+    }
+  }
+  strong {
+    display: block;
+    font: 400 28px/1.1 var(--pixel),var(--sans);
+  }
+  .lost-actions {
+    gap: 10px;
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 14px;
+      min-height: 45px;
+      font: 700 15px/1.2 var(--sans);
+      &:hover { filter: brightness(1.1); }
+      &:active { transform: translateY(2px); }
+      &:focus-visible { outline-offset: 2px; }
+    }
+    .icon-arrow { transform: rotate(180deg); }
+  }
+  [data-lang=en] & .lost-actions a { font: 23px/1 var(--pixel); }
+}
+
+// After hours: metal rails, recessed slots and split dialogue, as on the mixer.
+[data-mode=night] .lost-route {
+  .lost-scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,transparent 33%,#16052155 66%,#10041d85);
+  }
+  .lost-device {
+    width: 90%; max-width: 670px;
+    margin-right: 2%;
+    padding: 9px;
+    background: #30243e;
+    color: #fffbff;
+    border: 3px solid #0f091a;
+    box-shadow: inset 3px 3px #715477, inset -3px -3px #21172b, 0 10px 0 #13081c85, 0 20px 46px #0e05177a;
+  }
+  .lost-screen { display: grid; gap: 5px; }
+  .lost-status {
+    padding: 10px 15px;
+    background: #110a1e;
+    color: #ff76a3;
+    small { font-size: .8em; color: #b2a0c2; }
+    span:first-child { color: #8ae9f1; }
+    span:first-child::before {
+      content: "";
+      display: inline-block;
+      width: 16px;
+      height: 13px;
+      margin-right: 9px;
+      background: linear-gradient(90deg, #ff6494 25%,transparent 25% 37%,#ffbf61 37% 62%,transparent 62% 75%,#66dff3 75%);
+      transform: skewX(-18deg);
+    }
+  }
+  .lost-display {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    gap: 5px;
+  }
+  .lost-art, .lost-dialogue {
+    background: #06050b;
+    border: 2px solid #130e1e;
+    box-shadow: inset 0 0 0 1px #4b3557;
+  }
+  .lost-art {
+    flex-direction: column;
+    padding: 24px 0;
+    background: repeating-linear-gradient(transparent 0 3px,#0003 3px 4px), #100b1c;
+  }
+  h1 {
+    color: #ff6898;
+    text-shadow: -2px 2px #60e4ee, 2px -2px #93265b;
+    span { color: #fff0fc; text-shadow: none; }
+  }
+  .lost-cans {
+    display: flex;
+    gap: clamp(4px,.55vw,9px);
+    margin-top: 24px;
+    svg { display: block; width: clamp(12px,1.35vw,19px); shape-rendering: crispEdges; }
+  }
+  .lost-dialogue {
+    min-width: 0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    padding: 18px clamp(16px,1.6vw,26px) 13px;
+    &:hover, &:focus-visible { border-color: #9a6b99; }
+  }
+  strong {
+    color: #ff7aa5;
+    margin-bottom: 12px;
+    &::after { content: " ›"; }
+  }
+  .lost-lines {
+    display: grid;
+    width: 100%;
+    flex: 1;
+    font: 16px/1.8 var(--sans);
+    letter-spacing: .025em;
+    text-wrap: pretty;
+  }
+  // Reserve both pages' space so the controls do not jump when advancing.
+  .lost-line {
+    grid-area: 1 / 1;
+    &[hidden] { display: block; visibility: hidden; }
+  }
+  .lost-next {
+    align-self: flex-end;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    color: #c9b6d7;
+    font: 18px/1 var(--pixel);
+    &::after {
+      content: "";
+      width: 14px;
+      height: 8px;
+      background: #fff5f9;
+      clip-path: polygon(0 0,100% 0,100% 25%,85% 25%,85% 50%,71% 50%,71% 75%,57% 75%,57% 100%,43% 100%,43% 75%,29% 75%,29% 50%,15% 50%,15% 25%,0 25%);
+      animation: continueLine 1s steps(2) infinite;
+    }
+  }
+  .lost-actions {
+    gap: 7px;
+    background: #161123;
+    padding: 8px;
+    > span {
+      flex: 1;
+      color: #c5b6d9;
+      padding-inline: 6px;
+      font-size: 14px;
+      &::before { content: "> "; color: #88e8f3; font-family: var(--mono); }
+    }
+    a {
+      background: #ffb75f;
+      color: #190d21;
+      border: 2px solid #080610;
+      box-shadow: inset 0 0 0 2px #fff7, inset 0 -5px #3f102337, 0 0 0 1px #60475e;
+    }
+    .lost-home { background: #ff658c; }
+  }
+}
+[data-lang=en][data-mode=night] .lost-route .lost-lines { font: 16px/1.5 var(--mono); letter-spacing: 0; }
+
+// Apartment: a short message on a plum handset with stepped pixel corners.
+[data-mode=day] .lost-route {
+  background: #f9d2ab;
+  .lost-device {
+    --cut: polygon(0 16px,6px 16px,6px 6px,16px 6px,16px 0,calc(100% - 16px) 0,calc(100% - 16px) 6px,calc(100% - 6px) 6px,calc(100% - 6px) 16px,100% 16px,100% calc(100% - 16px),calc(100% - 6px) calc(100% - 16px),calc(100% - 6px) calc(100% - 6px),calc(100% - 16px) calc(100% - 6px),calc(100% - 16px) 100%,16px 100%,16px calc(100% - 6px),6px calc(100% - 6px),6px calc(100% - 16px),0 calc(100% - 16px));
+    width: 82%; max-width: 372px; margin-left: 5%;
+    color: #42293c;
+    background: #372639;
+    padding: 33px 14px 27px;
+    position: relative;
+    clip-path: var(--cut);
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 4px 4px 6px;
+      clip-path: var(--cut);
+      background: #735069;
+      box-shadow: inset 4px 4px #a57888, inset -4px -4px #553951;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      width: 80px;
+      height: 6px;
+      transform: translateX(-50%);
+      background: #39283e;
+      box-shadow: 0 2px #aa8090;
+    }
+  }
+  .lost-screen {
+    position: relative;
+    border: 4px solid #342438;
+    background: #fff1d4;
+    &::after {
+      content: "";
+      position: absolute;
+      top: -22px;
+      right: 15px;
+      width: 6px;
+      height: 6px;
+      background: #98efd7;
+      box-shadow: 0 0 0 2px #402a40;
+    }
+  }
+  .lost-status {
+    background: #35243d;
+    padding: 4px 12px 7px;
+    color: #fff4e2;
+    svg { height: 12px; fill: currentColor; }
+  }
+  .lost-inbox {
+    gap: 10px;
+    padding: 10px 17px;
+    color: #fff8de;
+    background: #ab4259;
+    border-block: 2px solid #722f4b;
+    box-shadow: inset 0 2px #d8727e;
+    font-weight: 700;
+    letter-spacing: .08em;
+    svg { width: 22px; }
+    small { margin-left: auto; font: 20px/1 var(--pixel); letter-spacing: 0; }
+  }
+  .lost-art {
+    gap: 20px;
+    min-height: 146px;
+    padding: 16px 0;
+    background: radial-gradient(#d7866836 1px,transparent 1px) 0 0/5px 5px,#ffe1ba;
+    border-bottom: 2px dashed #ce967a;
+  }
+  .lost-mail { display: block; width: 104px; }
+  h1 {
+    color: #75344e;
+    font-size: 88px;
+    text-shadow: -2px 3px #fff6d4, 2px -1px #f5a283;
+    span { font-size: 17px; text-shadow: none; }
+  }
+  .lost-message {
+    padding: 20px 21px 23px;
+    font-size: 16px;
+    line-height: 1.75;
+    text-wrap: pretty;
+    strong {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: #9e3452;
+      &::after { content: ""; flex: 1; height: 2px; background: #ebc69d; }
+    }
+  }
+  .lost-actions {
+    background: #e8b796;
+    border-top: 2px solid #c48476;
+    padding: 10px;
+    a {
+      flex: 1;
+      padding: 0 5px;
+      border: 2px solid #5b3748;
+      background: #fff5d8;
+      box-shadow: inset 0 -3px #e4ba98, 0 2px #8a5255;
+    }
+    .lost-home { background: #aa3956; box-shadow: inset 0 -3px #812746, 0 2px #8a5255; color: white; }
+  }
+}
+
+[data-mode=night] .lost-route .day-only, [data-mode=day] .lost-route .night-only { display: none; }
+
+@media (max-width: 1040px) {
+  [data-mode=night] .lost-route {
+    .lost-device { margin: 0; width: 96%; }
+    .lost-actions { padding: 6px; a { padding-inline: 10px; } }
+    .lost-lines { font-size: 15px; }
+    .lost-dialogue { padding: 14px; }
+  }
+}
+@media (min-width: 761px) and (max-height: 630px) {
+  [data-mode=day] .lost-route {
+    .lost-art { min-height: 0; padding-block: 10px; }
+    .lost-message { padding: 12px 18px; font-size: 15px; line-height: 1.55; }
+    .lost-inbox { padding-block: 4px; }
+    .lost-actions { padding: 6px; }
+    .lost-mail { width: 82px; }
+    h1 { font-size: 68px; }
+  }
+}
+
+// Stack the scene above the device on portrait screens so the face stays clear.
+@media (max-width: 760px), (max-aspect-ratio: 11/10) {
+  .lost-route {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(135px, 1fr) auto;
+    padding: 0 0 clamp(18px,4vh,42px);
+    .lost-scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      img { position: absolute; inset: 0; object-position: 24% center; }
+      img.night-only { object-position: 32% center; }
+    }
+    .lost-device { grid-column: 1; }
+  }
+  [data-mode=day] .lost-route {
+    background: repeating-linear-gradient(to bottom,#ce876e 0 3px,transparent 3px 53px),linear-gradient(#f2bd8e,#d18a71 50%,#e4a379);
+    .lost-scene::after { content: ""; position: absolute; inset: 90% 0 0; background: linear-gradient(transparent,#d18a71); }
+    .lost-device { margin: -6px 0 0; width: 94%; max-width: 372px; }
+  }
+  [data-mode=night] .lost-route {
+    .lost-device { width: 94%; max-width: 570px; margin: -8px 0 0; }
+    .lost-scene::after { background: linear-gradient(transparent 70%, #210826); }
+  }
+}
+@media (max-width: 760px), (max-height: 865px) and (max-aspect-ratio: 11/10) {
+  .lost-route { padding-bottom: 16px; }
+  [data-mode=day] .lost-route {
+    .lost-device { padding: 25px 11px 16px; &::after { top: 11px; height: 5px; } }
+    .lost-screen::after { top: -17px; }
+    .lost-status { padding-block: 2px 5px; font-size: 18px; }
+    .lost-inbox { padding: 5px 13px; font-size: 14px; }
+    .lost-art { min-height: 0; padding-block: 11px; }
+    h1 { font-size: 63px; span { font-size: 15px; margin-top: 3px; } }
+    .lost-mail { width: 82px; }
+    .lost-message { padding: 11px 17px 14px; font-size: 15px; line-height: 1.55; strong { margin-bottom: 6px; font-size: 24px; } }
+    .lost-actions { padding: 7px; }
+  }
+}
+@media (max-width: 520px) {
+  [data-mode=night] .lost-route {
+    .lost-device { padding: 6px; }
+    .lost-status { font-size: 17px; padding: 9px; }
+    .lost-status small { font-size: 13px; }
+    .lost-display { grid-template-columns: 1fr; gap: 4px; }
+    .lost-art { padding: 12px; flex-direction: row; gap: 28px; }
+    h1 { font-size: 60px; span { font-size: 15px; margin-top: 4px; } }
+    .lost-cans { margin-top: 0; gap: 6px; svg { width: 16px; } }
+    .lost-dialogue { padding: 12px 15px 9px; }
+    .lost-lines { font-size: 15px; line-height: 1.55; }
+    .lost-next { margin-top: 4px; }
+    strong { font-size: 24px; margin-bottom: 7px; }
+    .lost-actions { display: grid; grid-template-columns: 1fr 1fr; }
+    .lost-actions > span { grid-column: 1/-1; text-align: center; font-size: 13px; }
+  }
+}
+
+@media (max-width: 520px) and (max-height: 745px) {
+  .lost-route { padding-bottom: 8px; }
+  [data-mode=night] .lost-route {
+    .lost-status { padding-block: 5px; }
+    .lost-art { padding: 6px; }
+    h1 { font-size: 48px; }
+    .lost-dialogue { padding: 8px 12px; }
+    .lost-actions > span { display: none; }
+    .lost-actions { padding: 4px; }
+  }
+  [data-mode=night][data-lang=en] .lost-route .lost-lines { font-size: 14px; line-height: 1.4; }
+  [data-mode=day] .lost-route {
+    .lost-art { padding-block: 5px; }
+    .lost-mail { width: 72px; }
+  }
+}
+@media (min-width: 761px) and (max-height: 520px) {
+  .lost-route { padding-block: 8px; }
+  [data-mode=day] .lost-route {
+    .lost-device { padding: 9px; &::after { display: none; } }
+    .lost-status { padding-block: 2px; font-size: 17px; }
+    .lost-inbox { display: none; }
+    .lost-art { padding-block: 4px; }
+    .lost-message { padding-block: 8px; }
+  }
+  [data-mode=night] .lost-route {
+    .lost-status { padding-block: 6px; }
+    .lost-dialogue { padding-block: 10px; }
+    .lost-next { margin-top: 4px; }
+    .lost-actions > span { font-size: 12px; }
+  }
+}

@@ -1,0 +1,114 @@
+// Plain article disclosures use a folded slip. Keep widget disclosures independent.
+.cyber-prose > details:not(.admonition):not([data-plain]),
+.cyber-prose details.gc-note {
+  --paper: #302a46;
+  --note-ink: #f0eaf9;
+  --note-rule: #c8b2ff29;
+  --note-margin: #ff94bd66;
+  --tape: #d195bc93;
+  --fold: #8d7fa9;
+  --crease: #211c34;
+  --gutter: 2.9rem;
+  --inset: 1.05rem;
+  --corner: 20px;
+  --depth: rgba(4, 1, 18, .42);
+  [data-mode=day] & {
+    --paper: #ffefc8;
+    --note-ink: #483327;
+    --note-rule: #98724242;
+    --note-margin: #c55b4e77;
+    --tape: #ddab5aa6;
+    --fold: #e4bc81;
+    --crease: #ae8959;
+    --depth: rgba(86, 54, 24, .19);
+  }
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 36rem;
+  margin: 2.15em 0 1.8em;
+  padding: 0 calc(var(--corner) + 5px) 0 calc(var(--gutter) + var(--inset));
+  color: var(--note-ink);
+  background:
+    linear-gradient(var(--note-margin),var(--note-margin)) var(--gutter) 0 / 1px 100% no-repeat,
+    linear-gradient(-45deg, transparent 14px, var(--paper) 14.5px);
+  filter: drop-shadow(0 1px 0 var(--crease)) drop-shadow(1px 4px 4px var(--depth));
+  border-radius: 2px 2px 0 2px;
+  // A torn piece of translucent, ribbed tape straddles the paper edge.
+  &::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    top: -9px;
+    left: 13%;
+    width: 5.2rem;
+    height: 19px;
+    transform: rotate(-4deg);
+    background: repeating-linear-gradient(90deg,transparent 0 3px,#fff1 3px 4px),var(--tape);
+    clip-path: polygon(0 0,100% 0,98% 18%,100% 40%,98% 61%,100% 80%,98% 100%,0 100%,2% 78%,0 58%,2% 39%,0 20%,2% 9%);
+  }
+  &::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: var(--corner);
+    height: var(--corner);
+    background: linear-gradient(135deg,var(--fold) 48%,transparent 51%);
+    filter: drop-shadow(-1px -1px 1px var(--depth));
+  }
+  > summary {
+    display: block;
+    position: relative;
+    list-style: none;
+    margin: 0 calc(-1 * (var(--corner) + 5px)) 0 calc(-1 * (var(--gutter) + var(--inset)));
+    padding: 1.08rem 3.25rem .92rem calc(var(--gutter) + var(--inset));
+    cursor: pointer;
+    font-weight: 600;
+    line-height: 1.6;
+    &::-webkit-details-marker { display: none; }
+    &:focus-visible { outline: 2px dashed var(--cyan); outline-offset: -5px; }
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--pink);
+    }
+    &::before {
+      left: calc(var(--gutter) / 2 - 10px);
+      width: 20px;
+      height: 18px;
+      clip-path: polygon(0 17%,100% 17%,100% 94%,0 94%,0 17%,10% 39%,10% 83%,90% 83%,90% 39%,50% 72%,10% 39%,0 17%,19% 28%,50% 55%,81% 28%,19% 28%);
+    }
+    &::after {
+      right: 1.55rem;
+      width: 12px;
+      height: 8px;
+      background: var(--cyan);
+      clip-path: polygon(0 0,25% 0,25% 25%,42% 25%,42% 50%,58% 50%,58% 25%,75% 25%,75% 0,100% 0,100% 38%,83% 38%,83% 63%,67% 63%,67% 100%,33% 100%,33% 63%,17% 63%,17% 38%,0 38%);
+    }
+    &:hover { color: var(--cyan); }
+  }
+  &[open] {
+    padding-bottom: 1.1rem;
+    > summary {
+      border-bottom: 1px dashed var(--note-rule);
+      margin-bottom: .55em;
+      &::after { transform: translateY(-50%) rotate(180deg); }
+    }
+  }
+  > p {
+    margin: 0;
+    line-height: 2.25;
+    background: repeating-linear-gradient(to bottom, transparent 0 calc(2.25em - 1px), var(--note-rule) calc(2.25em - 1px) 2.25em);
+  }
+  @media(max-width: 540px) {
+    --gutter: 2.15rem;
+    --inset: .7rem;
+    > summary { padding-right: 2.4rem; }
+    > summary::after { right: 1.2rem; }
+    &::before { width: 4rem; left: 19%; }
+  }
+}

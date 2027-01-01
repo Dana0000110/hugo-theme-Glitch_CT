@@ -1,0 +1,35 @@
+.gc-comments {
+  margin-top: 24px;
+  overflow: hidden;
+  .panel-header {
+    min-height: 58px;
+    background: linear-gradient(90deg, var(--tint, transparent), transparent);
+    box-shadow: inset 3px 0 var(--pink);
+    h2,a { display:flex; align-items:center; gap:9px; }
+    h2 { font:700 17px var(--sans); }
+    h2 svg { color:var(--cyan); }
+    small, a { color: var(--muted); font: 12px var(--mono); }
+    a { font-size:13px; gap:5px; min-height:40px; }
+    a:hover, a:focus-visible { color:var(--cyan); }
+  }
+  .gc-comments-body { padding: clamp(14px, 2.5vw, 30px); min-height:120px; }
+  .giscus-frame { width:100%; border:0; display:block; }
+  .gc-comment-status:not([hidden]) {
+    display:flex; align-items:center; justify-content:center;
+    gap:12px; color:var(--muted); font-size:14px;
+    min-height:60px; flex-wrap:wrap;
+    button { color:var(--cyan); text-decoration:underline; text-underline-offset:4px; }
+    &:not(.failed) { button,.gc-offline {display:none;} }
+    &.failed .gc-connecting {display:none;}
+  }
+  .gc-comment-status.failed + .giscus iframe.giscus-frame--loading { display:none; }
+  @media(max-width:440px) { .panel-header { padding:0 14px; small { display:none; } } }
+}
+.gc-comments:target { min-height: calc(100dvh - var(--bar) - 36px); }
+.reader-title-line { display:flex; align-items:baseline; gap:10px; justify-content:space-between; flex-wrap:wrap; }
+.jump-comments {
+  display:inline-flex; align-items:center; gap:6px; color:var(--muted);
+  font:13px var(--mono); min-height:30px;
+  svg { color:var(--pink); }
+  &:hover, &:focus-visible { color:var(--cyan); }
+}

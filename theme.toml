@@ -1,0 +1,8 @@
+name = 'GlitchCT'
+homepage = 'https://github.com/Dana0000110/hugo-theme-Glitch_CT'
+license = 'LicenseRef-MITNC-1.0'
+licenselink = 'https://github.com/Dana0000110/hugo-theme-Glitch_CT/blob/main/LICENSE'
+description = '带有昼夜场景、文章检索、调酒台和点唱机的 Hugo 博客主题'
+tags = ['blog', 'responsive', 'dark mode', 'light mode', 'pixel art']
+features = ['search', 'syntax highlighting', 'table of contents', 'pagination', 'math', 'rss']
+min_version = '0.158.0'

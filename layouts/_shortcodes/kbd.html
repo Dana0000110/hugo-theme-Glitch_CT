@@ -1,0 +1,4 @@
+{{- if .Params -}}
+  {{- $keys := delimit .Params "+" | string -}}
+  {{- partial "keycaps.html" $keys -}}
+{{- end -}}

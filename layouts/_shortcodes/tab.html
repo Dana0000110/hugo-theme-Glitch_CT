@@ -1,0 +1,7 @@
+{{- if or (not .Parent) (ne .Parent.Name "tabs") }}{{ errorf "tab requires a tabs parent at %s" .Position }}{{ end -}}
+{{- $title := cond .IsNamedParams (.Get "title") (.Get 0) -}}
+{{- if not $title }}{{ errorf "tab requires a title at %s" .Position }}{{ end -}}
+<section class="gc-tab">
+  <div class="gc-tab-label">{{ $title }}</div>
+  <div class="gc-tab-content">{{ .Page.RenderString (dict "display" "block") .InnerDeindent }}</div>
+</section>

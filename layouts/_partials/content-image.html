@@ -1,0 +1,33 @@
+{{- $params := .params -}}
+{{- $w := $params.width -}}
+{{- $h := $params.height -}}
+{{- $source := .source -}}
+{{- $sizes := slice -}}
+{{- $resource := $source.resource -}}
+{{- if and $resource (eq $resource.ResourceType "image") (in (slice "png" "jpeg" "webp" "gif") $resource.MediaType.SubType) -}}
+  {{- if not (or $w $h) }}{{ $w = $resource.Width }}{{ $h = $resource.Height }}{{ end -}}
+  {{- /* Explicit thumbnails and animated GIFs stay as authored. The full original remains the fallback. */ -}}
+  {{- if and (ne site.Params.responsiveImages false) (not .thumbnail) (ne $resource.MediaType.SubType "gif") -}}
+    {{- range slice 480 768 1200 -}}
+      {{- if lt . $resource.Width -}}
+        {{- $copy := $resource.Resize (printf "%dx webp q86" .) -}}
+        {{- $sizes = $sizes | append (printf "%s %dw" $copy.RelPermalink .) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if $sizes }}{{ $sizes = $sizes | append (printf "%s %dw" $resource.RelPermalink $resource.Width) }}{{ end -}}
+  {{- end -}}
+{{- else if and $source.static (not (or $w $h)) (findRE "(?i)[.](png|jpe?g|gif|webp)$" $source.static) -}}
+  {{- with try (images.Config $source.static) -}}
+    {{- with .Value }}{{ $w = .Width }}{{ $h = .Height }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ $source.url }}" alt="{{ .alt }}"
+  {{- if .preview }} data-gc-preview{{ end }}
+  {{- with .original }} data-original="{{ . }}"{{ end }}
+  {{- with .title }} title="{{ . }}"{{ end }}
+  {{- with .class }} class="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }}
+  {{- with $w }} width="{{ . }}"{{ end }}
+  {{- with $h }} height="{{ . }}"{{ end }}
+  {{- with $sizes }} srcset="{{ delimit . ", " }}" sizes="{{ $params.sizes | default "(max-width: 900px) 92vw, (max-width: 1280px) 55vw, 720px" }}"{{ end }}
+  loading="{{ if eq $params.loading "eager" }}eager{{ else }}lazy{{ end }}" decoding="async">

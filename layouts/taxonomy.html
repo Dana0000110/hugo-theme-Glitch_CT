@@ -1,0 +1,22 @@
+{{ define "main" }}
+  {{ $terms := partial "public-terms.html" .Data.Terms }}
+  <section>
+    <header class="archive-heading">
+      <h1 {{ if eq .Title "Tags" }}data-i18n="nav_tags"{{ else if eq .Title "Categories" }}data-i18n="nav_categories"{{ end }}>{{ .Title }}</h1>
+      <span class="archive-count">{{ printf "%02d" (len $terms) }}</span>
+    </header>
+    {{- with .Content }}
+      <div class="cyber-prose archive-note">{{ . }}</div>
+    {{- end }}
+    <div class="flavor-index">
+      {{- range $terms }}
+        <a href="{{ .Page.RelPermalink }}">
+          <span>{{ .Page.LinkTitle }}</span>
+          <span class="flavor-count">{{ printf "%02d" .Count }}</span>
+        </a>
+      {{- else }}
+        <p data-zh="暂无条目" data-en="No entries yet">暂无条目</p>
+      {{- end }}
+    </div>
+  </section>
+{{ end }}

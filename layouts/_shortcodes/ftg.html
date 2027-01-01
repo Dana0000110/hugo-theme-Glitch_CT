@@ -1,0 +1,4 @@
+{{- /* Keep notation readable in feeds, print and script-free readers. */ -}}
+{{- with .Params -}}
+  <gc-ftg>{{ delimit . " " | string }}</gc-ftg>
+{{- end -}}

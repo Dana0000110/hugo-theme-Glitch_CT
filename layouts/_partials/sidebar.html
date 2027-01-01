@@ -1,0 +1,148 @@
+{{ if and .IsPage (ne (.Param "toc") false) (gt (len .TableOfContents) 35) }}
+<section class="calicomp-window toc-widget">
+  <div class="panel-header">
+    <h2 class="widget-title">
+      <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M1 2h2v2H1zm4 0h10v2H5zM1 7h2v2H1zm4 0h10v2H5zM1 12h2v2H1zm4 0h7v2H5z"/></svg>
+      <span data-zh="文章目录" data-en="Contents">文章目录</span><small>// TOC</small>
+    </h2>
+  </div>
+  <div class="panel-body">{{ .TableOfContents }}</div>
+</section>
+{{ end }}
+
+{{ if site.Params.enableCat | default (site.Params.enableMixer | default true) }}
+  {{ partial "kotatsu.html" . }}
+{{ end }}
+
+{{ if site.Params.enableMixer | default true }}
+<section class="calicomp-window mixer-widget night-only" id="btcMixer">
+  <header class="panel-header">
+    <h2 class="widget-title">
+      {{ partial "icon.html" "glass" }}
+      <span data-zh="调酒台" data-en="Mixer">调酒台</span><small>// MIXER</small>
+    </h2>
+    <button type="button" id="recipeToggle" aria-expanded="false" aria-controls="recipeList">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h6v1h2V2h6v11H9v1H7v-1H1zm1 2v7h4v1h1V5H6V4zm7 1v7h1v-1h4V4h-4v1z"/></svg>
+      <span data-zh="配方" data-en="Recipes">配方</span>
+    </button>
+  </header>
+  <div class="panel-body">
+    <div class="mixer-desk">
+      <div class="mixer-prep">
+        <button type="button" data-prep="ice" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path fill="#80ceff" d="M1 4h2V2h9v2h2v10H3v-2H1z"/>
+            <path fill="#4277be" d="M1 7h9v7H3v-2H1z"/>
+            <path fill="#e3ffff" d="M2 4h2V3h7v1H5v1H3v4H2z"/>
+            <path fill="#8fbaf7" d="M8 10h2V7h7v2h2v8h-2v2H8v-2H6v-7z"/>
+            <path fill="#3353a2" d="M7 11h8v7H9v-1H7z"/><path fill="#bdf8ff" d="M7 10h2V9h7v1h-6v2H9v4H8v-4H7zm10 0h1v5h-1z"/>
+          </svg>
+          <span data-zh="加冰" data-en="Ice">加冰</span>
+        </button>
+        <button type="button" data-prep="aged" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path fill="#e99751" d="M6 1h8v2h3v3h2v8h-2v3h-3v2H6v-2H3v-3H1V6h2V3h3z"/>
+            <path fill="#72334c" d="M6 3h8v2h2v2h1v6h-1v2h-2v2H6v-2H4v-2H3V7h1V5h2z"/>
+            <path fill="#ffda8b" d="M6 1h7v1H6zM3 3h3v1H3zM9 5h2v5h3v2H9z"/>
+          </svg>
+          <span data-zh="陈化" data-en="Age">陈化</span>
+        </button>
+        <button type="button" data-prep="blend" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#ffa8d9" d="M10 1h7v2h-2v2h-2v2h-2v1h6v2h-2v2h-2v2h-2v2H9v2H7v1H5v-2h1v-3h1v-3H3V9h2V7h1V5h2V3h2z"/></svg>
+          <span data-zh="烈摇" data-en="Blend">烈摇</span>
+        </button>
+      </div>
+      {{ $ingredients := slice
+        (slice "ade" "Adelhyde" "甜味" "Adelhyde")
+        (slice "bro" "Bronson Extract" "苦味" "Bronson Ext")
+        (slice "del" "Powdered Delta" "酸味" "Pwd Delta")
+        (slice "fla" "Flanergide" "辛辣" "Flanergide")
+        (slice "kar" "Karmotrine" "酒精" "Karmotrine")
+      }}
+      <div class="chem-grid">
+        {{ range $ingredients }}
+        <div class="chem-slot">
+          <button type="button" class="chem-tank" data-chem="{{ index . 0 }}" data-name="{{ index . 1 }}" data-flavor="{{ index . 2 }}" title="{{ index . 1 }}">
+            <span class="chem-name">{{ index . 3 }}</span>
+            {{ partial "chem-can.html" . }}
+            <span class="chem-meter" aria-hidden="true">{{ range seq 10 }}<i></i>{{ end }}</span>
+            <span class="chem-cnt">0</span>
+          </button>
+          <button type="button" class="chem-minus" data-remove="{{ index . 0 }}" aria-label="减少 {{ index . 1 }}" disabled>−</button>
+        </div>
+        {{ end }}
+        <div class="shaker" aria-hidden="true">
+          <svg viewBox="0 0 32 54">
+            <path fill="#8395c8" d="M11 0h10v1h1v6h2v2h3v2h2v2h2v4h-2v10h-1v11h-1v11h-1v3h-2v1H8v-1H6v-3H5V38H4V27H3V17H1v-4h2v-2h2V9h3V7h2V1h1z"/>
+            <path fill="#fbffff" d="M12 1h8v1h1v5h2v2h3v2h2v3h2v2h-2v10h-1v11h-1v11h-1v3H7v-3H6V37H5V26H4V16H2v-2h2v-3h2V9h3V7h2V2h1z"/>
+            <path fill="#29365b" d="M13 2h6v5h1v2h3v2h2v2H7v-2h2V9h3V7h1zM3 16h26v1H3zm6 2h14v2h-2v4h-1v10h-1v16h-6V34h-1V24h-1v-4H9z"/>
+            <path fill="#a6b9e0" d="M12 3h8v1h-8zm0 2h8v1h-8zM5 18h2v9h1v11h1v10H8V38H7V27H6zM24 18h2v8h-1v10h-1v11h-1V36h1zM7 50h18v1H7z"/>
+            <path fill="#6373a5" d="M2 14h28v1H2zm12 5h2v29h-1V29h-1z"/>
+          </svg>
+          <span class="shaker-level"></span>
+        </div>
+      </div>
+      <div class="mixer-actions">
+        <button type="button" id="mixerResetBtn"><span data-zh="重置" data-en="Reset">重置</span></button>
+        <span class="capacity" aria-hidden="true"><b id="mixTotal">00</b> / 20</span>
+        <button type="button" id="mixerMixBtn"><span data-zh="调制" data-en="Mix">调制</span></button>
+      </div>
+      <div id="drinkPopup" role="dialog" aria-labelledby="drinkName" hidden>
+        <button type="button" id="drinkAdvance">
+          <span class="drink-stage">
+            {{ with resources.Get "images/bar-interior.png" }}
+              <img src="{{ (.Fill "710x312 right webp q87").RelPermalink }}" alt="" loading="lazy">
+            {{ end }}
+            {{ partial "drink-art.html" . }}
+            <span class="drink-order"><strong id="drinkName"></strong><span id="drinkFlavor"></span></span>
+          </span>
+          <span class="drink-dialogue">
+            <span class="drink-speaker">{{ site.Home.Param "bartender" | default "Bartender" }}</span>
+            <span id="drinkLine" aria-hidden="true"><span></span></span>
+          </span>
+        </button>
+        <button type="button" id="drinkClose" aria-label="关闭"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3l1-1 5 5 5-5 1 1-5 5 5 5-1 1-5-5-5 5-1-1 5-5z"/></svg></button>
+      </div>
+    </div>
+    <div class="mixer-screen" role="status">
+      <span class="advance-hint" data-zh="点击对白继续 · Esc 关闭" data-en="Tap to continue · Esc to close">点击对白继续 · Esc 关闭</span>
+      <strong id="mixerDrinkTitle"></strong>
+      <span id="mixerJillComment">点选原料，调制一杯特调</span>
+    </div>
+    <div id="recipeList" hidden>
+      <div class="recipe-tools">
+        <label>
+          <span class="sr-only" data-zh="按风味筛选" data-en="Filter by flavor">按风味筛选</span>
+          <select id="recipeFlavor"></select>
+        </label>
+        <button type="button" id="recipeDouble" aria-pressed="false" data-zh="双份 ×2" data-en="Double ×2">双份 ×2</button>
+      </div>
+      <div class="recipe-guide">
+        <span data-zh="＊酒精可选" data-en="＊Optional KAR">＊酒精可选</span>
+        <span class="recipe-ratio"><span>ADE</span><span>BRO</span><span>DEL</span><span>FLA</span><span>KAR</span></span>
+      </div>
+      <div id="recipeItems"></div>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ with site.Taxonomies.tags }}
+{{ with partialCached "public-terms.html" . "sidebar-tags" }}
+<section class="calicomp-window tags-widget">
+  <div class="panel-header">
+    <h2 class="widget-title">
+      <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 1h2v14H5zm5 0h2v14h-2zM1 5h14v2H1zm0 5h14v2H1z"/></svg>
+      <span data-zh="文章标签" data-en="Tags">文章标签</span><small>// TAGS</small>
+    </h2>
+  </div>
+  <div class="panel-body">
+    <div class="flavor-tags">
+      {{ range . }}
+        <a href="{{ .Page.RelPermalink }}" class="flavor-chip">{{ .Page.LinkTitle }} <span>{{ .Count }}</span></a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ end }}

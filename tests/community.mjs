@@ -1,0 +1,81 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+const { JSDOM } = createRequire(import.meta.url)('jsdom');
+const read = path => readFileSync(path, 'utf8');
+
+test('icon index searches names, aliases, Chinese and full commands and copies a literal code span', async t => {
+  const dom = new JSDOM(read('docs/icons/index.html'), { url:'https://example.org/wiki/icons/', runScripts:'outside-only' });
+  const { window:w } = dom;
+  t.after(()=>w.close());
+  w.scrollTo=()=>{};
+  let copied;
+  w.navigator.clipboard = { writeText: async text => {copied=text;} };
+  w.matchMedia = () => Object.assign(new w.EventTarget(), {matches:true});
+  w.eval(read('docs/appearance.js'));
+  w.eval(read('docs/icons/data.js'));
+  w.eval(read('docs/icons/icons.js'));
+  const get = sel => w.document.querySelector(sel);
+  const find = text => {
+    get('#query').value=text;
+    get('#query').dispatchEvent(new w.Event('input'));
+    return get('#results button');
+  };
+  const catalog = JSON.parse(read('assets/marks/catalog.json'));
+  assert.equal(w.glitchMarks.length,Object.keys(catalog).length);
+  const aliases = JSON.parse(read('assets/marks/aliases.json'));
+  for(const [id,,token] of w.glitchMarks) assert.equal(aliases[token.toLowerCase()] || token.toLowerCase(),id);
+  assert.equal(find('微信').dataset.icon,'wechat');
+  assert.equal(find('JS').dataset.icon,'javascript');
+  assert.equal(find('C#').dataset.icon,'csharp');
+  assert.equal(find('NoMatch987654'),null);
+  find('\x60\\LaTeX\x60').click();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(copied,'\x60\\LaTeX\x60');
+  find('');
+  get('[data-scope="recent"]').click();
+  assert.equal(get('#results button').dataset.icon,'latex');
+  get('#mode').click();
+  assert.equal(w.document.documentElement.dataset.mode,'day');
+});
+
+test('Giscus uses the page path, skips opted-out posts, serves two CSS files and switches without replacing the frame', async t => {
+  const tmp=mkdtempSync(join(tmpdir(),'gc-discuss-'));
+  t.after(()=>rmSync(tmp,{recursive:true,force:true}));
+  const src=join(tmp,'content'), out=join(tmp,'out'),cfg=join(tmp,'config.toml');
+  mkdirSync(join(src,'posts'),{recursive:true});
+  writeFileSync(cfg,'title="Test"\n[params.giscus]\nrepo="sample/forum"\nrepoId="R_example"\ncategory="Announcements"\ncategoryId="C_example"\n');
+  for (const slug of ['yes','no']) writeFileSync(join(src,'posts',slug+'.md'),'+++\ntitle="'+slug+'"\n'+(slug==='no'?'comments=false\n':'')+'+++\n\nText\n');
+  execFileSync('hugo',['--config',cfg,'--contentDir',src,'--destination',out,'--noBuildLock','--minify','--baseURL','https://example.org/notes/'],{env:{...process.env,HUGO_RESOURCEDIR:join(tmp,'cache')}});
+  const page=slug=>read(join(out,'posts',slug,'index.html'));
+  assert.ok(!page('no').includes('gc-comments') && !page('no').includes('jump-comments'));
+  const dom = new JSDOM(page('yes'),{url:'https://example.org/notes/posts/yes/',runScripts:'outside-only'});
+  const {window:w}=dom, doc=w.document;
+  t.after(()=>w.close());
+  const panel=doc.querySelector('.gc-comments');
+  assert.ok(doc.querySelector('a.jump-comments[href="#comments"]'));
+  for(const mode of ['night','day']){
+    const href=panel.dataset[mode];
+    assert.ok(href.startsWith('/notes/giscus/'));
+    assert.ok(read(join(out,href.slice(7))).includes('color-scheme:'+(mode==='night'?'dark':'light')));
+  }
+  w.fetch=async()=>({ok:true,headers:{get:key=>key==='content-type'?'text/css':'*'}});
+  w.eval(read('assets/js/comments.js').replace('export function','function')+'\ninitComments();');
+  const script=panel.querySelector('script');
+  assert.equal(script.dataset.repo,'sample/forum');
+  assert.equal(script.dataset.mapping,'pathname');
+  const frame=doc.createElement('iframe');
+  panel.querySelector('.giscus').append(frame);
+  const changes=[];
+  frame.contentWindow.postMessage=(msg,origin)=>changes.push([msg.giscus.setConfig,origin]);
+  await new Promise(resolve=>setImmediate(resolve));
+  doc.documentElement.dataset.mode='day';
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.ok(changes.at(-1)[0].theme.endsWith(panel.dataset.day));
+  assert.equal(changes.at(-1)[1],'https://giscus.app');
+  assert.equal(panel.querySelector('iframe'),frame);
+});

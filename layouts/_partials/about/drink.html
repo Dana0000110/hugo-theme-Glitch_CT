@@ -1,0 +1,80 @@
+{{- $name := .name -}}
+{{- $d := .drink -}}
+{{- $title := $d.title | default "请我喝一杯" -}}
+<section id="bar-stool" class="pour" data-placement="{{ $d.placement | default "auto" }}" data-author="{{ .name }}" data-coaster="{{ ne $d.coaster false }}" data-colors="{{ $d.colors | default slice | jsonify }}" data-recipes="{{ $d.recipes | default slice | jsonify }}" hidden aria-labelledby="pour-title">
+  <div class="pour-heading">
+    <h2 id="pour-title" data-zh="{{ $title }}" data-en="{{ $d.titleen | default "Mix me a drink" }}">{{ $title }}</h2>
+    <span aria-hidden="true">{{ $d.label | default "FRUIT MIX" }}</span>
+  </div>
+  <div class="pour-desk">
+    <div class="pour-stage" aria-hidden="true">
+      <svg aria-hidden="true" viewBox="0 0 74 84" shape-rendering="crispEdges">
+        <path fill="#18122d" d="M9 75h6v-2h43v2h6v5h-6v2H15v-2H9z"/>
+        <path fill="#85529e" d="M10 75h7v-2h39v2h7v3h-7v2H17v-2h-7z"/>
+        <path fill="#ff9b90" d="M15 75h44v2H15z"/>
+        <g class="pour-glass">
+          <path fill="#ff707f" d="M34 34h2v-7h2v-6h2v-6h2V9h2V4h16v3H46v4h-2v6h-2v6h-2v6h-2v6h-4z"/>
+          <path fill="#ffefd0" d="M42 10h4v2h-4zm-2 6h4v2h-4zm-2 6h4v2h-4zM49 4h2v3h-2zm6 0h2v3h-2z"/>
+          <path fill="#93d3ff" d="M16 24h41v17h-1v15h-1v17h-2v3H20v-3h-2V56h-1V41h-1z"/>
+          <path fill="#23203c" d="M18 26h37v15h-1v15h-1v15H20V56h-1V41h-1z"/>
+          <path fill="#393264" d="M21 28h30v42H21z"/>
+          <path class="layer" d="M20 57h33v14H20z"/>
+          <path class="layer" d="M19 43h35v14H19z"/>
+          <path class="layer" d="M18 29h37v12h-1v2H19v-2h-1z"/>
+          <path fill="#fff" opacity=".35" d="M21 30h7v39h-6V55h-1zm26 0h4v24h-1v15h-3zM31 48h10v11H31zm6-15h11v10H37z"/>
+          <path fill="#fff" d="M16 24h41v2H16zm3 3h2v14h-2zm1 17h2v10h-2zm1 14h2v9h-2zm2 14h13v2H23zm11-21h2v2h-2zm9 12h2v2h-2zM29 38h2v2h-2z"/>
+            <g class="garnish" transform="translate(7 10)"></g>
+        </g>
+        <path class="pour-spark" fill="#ffeca0" d="M63 17h2v4h3v2h-3v4h-2v-4h-3v-2h3zM7 45h2v3h3v2H9v3H7v-3H4v-2h3zm54 14h3v3h-3zM31 8h2v2h-2z"/>
+      </svg>
+    </div>
+    <div class="pour-panel">
+      <div class="guest" hidden>
+        {{ with .avatar }}<img src="{{ . | relURL }}" alt="{{ $name }}" width="96" height="96">{{ else }}<span aria-hidden="true">♥</span>{{ end }}
+      </div>
+      <div class="pour-speaker" hidden>{{ $name }} <span aria-hidden="true">♥</span></div>
+      <div role="status" aria-atomic="true" class="pour-line" data-prompt="{{ $d.prompt }}" data-prompt-en="{{ $d.prompten }}"></div>
+      <div class="pour-fruit">
+        <button type="button" data-taste="berry">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path fill="#7bd883" d="M9 1h3v2h2v2h2v3h-2V6h-2V4h-2v3H8v4H6V7h2V4H4V2h5z"/>
+            <path fill="#b41b52" d="M3 10h6v2h2v5H9v2H3v-2H1v-5h2zm10-3h4v2h2v6h-2v1h-4v-2h-2V9h2z"/>
+            <path fill="#ff526b" d="M3 10h5v2h1v4H3v-1H1v-3h2zm10-2h4v1h1v4h-5v-1h-2V9h2z"/>
+            <path fill="#ffebe1" d="M3 12h2v2H3zm10-3h2v2h-2z"/>
+          </svg><span data-zh="{{ $d.berry | default "樱桃" }}" data-en="{{ $d.berryen | default "Cherry" }}">{{ $d.berry | default "樱桃" }}</span>
+        </button>
+        <button type="button" data-taste="lemon">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path fill="#e38431" d="M5 2h10v2h2v2h2v9h-2v2h-3v2H6v-2H3v-3H1V6h2V4h2z"/>
+            <path fill="#fff5b5" d="M6 3h8v2h2v2h2v6h-2v2h-2v2H6v-2H4v-2H2V7h2V5h2z"/>
+            <path fill="#ffbc24" d="M6 5h3v4H4V7h2zm5 0h3v2h2v2h-5zm0 6h5v2h-2v2h-3zm-7 0h5v4H6v-2H4z"/>
+          </svg><span data-zh="{{ $d.lemon | default "柠檬" }}" data-en="{{ $d.lemonen | default "Lemon" }}">{{ $d.lemon | default "柠檬" }}</span>
+        </button>
+        <button type="button" data-taste="mint">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path fill="#178a6a" d="M2 7h5v2h3V5h2V3h3V1h4v8h-2v3h-4v2h-2v5H9v-3H5v-2H2z"/>
+            <path fill="#68df90" d="M1 6h5v1h2v2h1v4H5v-2H3v-1H1zm10 0h2V4h3V2h2v5h-2v2h-2v1h-3z"/>
+            <path fill="#cbff9e" d="M2 7h3v1H2zm10-1h2v2h-2zm2-2h2v2h-2z"/>
+          </svg><span data-zh="{{ $d.mint | default "薄荷" }}" data-en="{{ $d.minten | default "Mint" }}">{{ $d.mint | default "薄荷" }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="pour-actions">
+    <button type="button" class="pour-undo"></button>
+    <span class="pour-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+    <button type="button" class="pour-print" hidden aria-haspopup="dialog">
+      <svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 1h12v3h3v12h-3v3H4v-3H1V4h3zm1 2v2H3v10h2v2h10v-2h2V5h-2V3zm4 3h2v3h3v2h-3v3H9v-3H6V9h3z"/></svg>
+      <span data-zh="收下杯垫" data-en="Coaster">收下杯垫</span>
+    </button>
+    <button type="button" class="pour-go"></button>
+  </div>
+  <dialog class="coaster" aria-labelledby="coaster-title">
+    <div class="pour-heading">
+      <h2 id="coaster-title" data-zh="这张杯垫送给你" data-en="A coaster for you">这张杯垫送给你</h2>
+      <form method="dialog"><button type="submit" autofocus aria-label="关闭">×</button></form>
+    </div>
+    <canvas width="960" height="960" role="img"></canvas>
+    <button class="coaster-save" type="button" data-zh="保存为 PNG" data-en="Save PNG">保存为 PNG</button>
+  </dialog>
+</section>

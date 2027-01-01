@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 配置问答与体验反馈
+    url: https://github.com/Dana0000110/hugo-theme-Glitch_CT/discussions
+    about: 一起来讨论设置、改进建议与测试发现。
+  - name: 主题手册 / Wiki
+    url: https://dana0000110.github.io/GlitchCT-Wiki/
+    about: 安装、短代码、图标查询、交互键盘和调酒配方。

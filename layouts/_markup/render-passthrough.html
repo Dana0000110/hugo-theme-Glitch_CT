@@ -1,0 +1,9 @@
+{{- $options := dict "displayMode" (eq .Type "block") "output" "mathml" -}}
+{{- with try (transform.ToMath .Inner $options) -}}
+  {{- with .Err -}}
+    {{- warnf "Formula in %s: %s" $.Page.RelPermalink . -}}
+    <code>{{ $.Inner }}</code>
+  {{- else -}}
+    {{- .Value -}}
+  {{- end -}}
+{{- end -}}

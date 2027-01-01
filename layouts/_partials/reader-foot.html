@@ -1,0 +1,14 @@
+{{- $updated := and (not .Date.IsZero) (gt (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) -}}
+{{- $by := partial "byline.html" . -}}
+{{- $license := .Param "license" -}}
+{{- $translations := partial "public-pages.html" .Translations -}}
+{{- $copy := ne (.Param "copyLink") false -}}
+{{- if or $by $license $updated $translations $copy }}
+<footer class="reader-imprint">
+  {{ with $by }}<span class="imprint-author">{{ . }}</span>{{ end }}
+  {{ if $updated }}<span><span data-zh="更新于" data-en="Updated">更新于</span> <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006.01.02" }}</time></span>{{ end }}
+  {{ with $license }}{{ with $.Param "licenseURL" }}<a href="{{ . }}" rel="license">{{ $license }}</a>{{ else }}<span>{{ . }}</span>{{ end }}{{ end }}
+  {{ range $translations }}<a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">{{ .Language.Lang | upper }}</a>{{ end }}
+  {{ if $copy }}<button class="article-link" type="button" hidden aria-live="polite"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 12 4-4m-2-2 2-2a3 3 0 0 1 4 4l-2 2m-8 0-2 2a3 3 0 0 0 4 4l2-2"/></svg><span data-zh="复制链接" data-en="Copy link">复制链接</span></button>{{ end }}
+</footer>
+{{ end }}

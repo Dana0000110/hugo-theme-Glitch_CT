@@ -1,0 +1,21 @@
+{{- /* Only layout=about opts in. Keep personal data in the consuming site. */ -}}
+{{- $a := site.Params.about | default dict -}}
+{{- $views := slice
+  (dict "key" "pixels" "number" 26 "label" "像素徽章")
+  (dict "key" "ticks" "number" 39 "label" "刻度尺")
+  (dict "key" "focus" "number" 46 "label" "光圈")
+  (dict "key" "joinery" "number" 57 "label" "榫合") -}}
+{{- $view := $a.view | default "joinery" -}}
+{{- if not (where $views "key" $view) }}{{ $view = "joinery" }}{{ end -}}
+{{- $config := partialCached "config/site.html" site site.Language.Lang -}}
+{{- $name := $a.name | default $config.author -}}
+{{- $links := $config.social -}}
+{{- if isset $a "social" }}{{ $links = $a.social }}{{ end -}}
+{{- $defaults := dict "avatar" "" "role" "" "intro" (site.Home.Param "dayIntro" | default "") "introen" (site.Home.Param "dayIntroEn" | default "")
+  "dayimage" $config.dayimage "nightimage" $config.nightimage
+  "motion" true "scene" true "showprofile" true "showtitle" true "showintro" true
+  "widgets" (slice "toc" "drink") -}}
+{{- $profile := cond (eq $a.profile "letter") "letter" "portrait" -}}
+{{- $result := merge $defaults $a (dict "quietview" (eq $view "joinery") "animatedview" (in (slice "focus" "joinery") $view)
+  "name" $name "view" $view "views" $views "profilelayout" $profile "social" $links) -}}
+{{- return $result -}}

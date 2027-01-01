@@ -1,0 +1,25 @@
+{{- /* Resolve local resources without fetching external images or changing existing static paths. */ -}}
+{{- $url := .src -}}
+{{- $resource := false -}}
+{{- $static := "" -}}
+{{- if and $url (not (findRE "^([a-zA-Z][a-zA-Z0-9+.-]*:|//|#)" $url)) -}}
+  {{- $raw := index (findRE "^[^?#]+" $url) 0 -}}
+  {{- with $raw -}}
+    {{- $decoded := try (urls.PathUnescape .) -}}
+    {{- with $decoded.Value -}}
+      {{- if not (findRE `(^|/)\.\.(/|$)|[\\:]` .) -}}
+        {{- $file := strings.TrimPrefix "/" . -}}
+        {{- if not (strings.HasPrefix $raw "/") -}}
+          {{- $resource = or ($.page.Resources.Get $file) (resources.Get $file) -}}
+        {{- end -}}
+        {{- if $resource -}}
+          {{- $url = printf "%s%s" $resource.RelPermalink (strings.TrimPrefix $raw $url) -}}
+        {{- else if fileExists (path.Join "static" $file) -}}
+          {{- $static = path.Join "static" $file -}}
+          {{- $url = strings.TrimPrefix "/" $url | relURL -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "url" $url "resource" $resource "static" $static) -}}

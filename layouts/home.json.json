@@ -1,0 +1,27 @@
+{{- $items := slice -}}
+{{- /* Exclude generated markup from both the Hugo summary and the optional body text.
+      Matching each tag separately also removes headings containing inline code. */ -}}
+{{- $skip := `(?is)<h[1-6]\b[^>]*>.*?</h[1-6]>|<pre\b[^>]*>.*?</pre>|<code\b[^>]*>.*?</code>|<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>|<math\b[^>]*>.*?</math>|<template\b[^>]*>.*?</template>|<svg\b[^>]*>.*?</svg>|<iframe\b[^>]*>.*?</iframe>|<button\b[^>]*>.*?</button>` -}}
+{{- $limit := (partialCached "config/site.html" site site.Language.Lang).limits.searchexcerptlength -}}
+{{- range where (partial "posts.html" .) "Params.hiddenFromSearch" "ne" true -}}
+  {{- $tags := slice -}}
+  {{- range (append (.GetTerms "categories") (.GetTerms "tags")) -}}
+    {{- $tags = $tags | append .LinkTitle -}}
+  {{- end -}}
+  {{- $summary := .Summary -}}
+  {{- if not .Params.summary -}}
+    {{- $summary = $summary | replaceRE $skip " " | plainify | truncate 140 -}}
+  {{- else -}}
+    {{- $summary = $summary | plainify -}}
+  {{- end -}}
+  {{- $summary = $summary | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+  {{- $item := dict "title" .Title "permalink" .RelPermalink "date" (cond .Date.IsZero "" (.Date | time.Format "2006.01.02")) "summary" $summary "tags" $tags -}}
+  {{- if gt $limit 0 -}}
+    {{- $body := .Content | replaceRE $skip " " -}}
+    {{- $text := delimit (findRE "(?is)<p\\b[^>]*>.*?</p>" $body) " " | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace -}}
+    {{- $excerpt := substr $text 0 $limit -}}
+    {{- if and $excerpt (not (in $summary $excerpt)) }}{{ $item = merge $item (dict "excerpt" $excerpt) }}{{ end -}}
+  {{- end -}}
+  {{- $items = $items | append $item -}}
+{{- end -}}
+{{- $items | jsonify -}}

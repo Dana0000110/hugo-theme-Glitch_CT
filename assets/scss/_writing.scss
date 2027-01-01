@@ -1,0 +1,104 @@
+.cyber-prose {
+  .gc-tabs {
+    margin: 1.4em 0;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--panel);
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--border) 60%, transparent);
+    [role=tablist] {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      border-radius: 5px 5px 0 0;
+      padding: 5px 5px 0;
+    }
+    [role=tab] {
+      padding: 7px 14px 8px;
+      max-width: 100%;
+      line-height: 1.6;
+      font: 600 .9em/1.6 var(--mono);
+      overflow-wrap: anywhere;
+      color: var(--muted);
+      border-bottom: 3px solid transparent;
+      border-radius: 3px 3px 0 0;
+      &:hover { color: var(--text); }
+      &[aria-selected=true] {
+        color: var(--cyan);
+        background: var(--panel);
+        border-color: currentColor;
+      }
+      &:focus-visible { outline-offset: -2px; }
+    }
+  }
+  .gc-tab {
+    padding: clamp(12px, 3vw, 20px);
+    &[hidden], &[role=tabpanel] > .gc-tab-label { display: none; }
+    &:focus-visible { outline-offset: -3px; }
+    &:not([role]) + .gc-tab { border-top: 1px dashed var(--border); }
+  }
+  .gc-tab-label, .gc-step-label {
+    color: var(--cyan);
+    font-weight: 700;
+    margin-bottom: .35em;
+    overflow-wrap: anywhere;
+  }
+  .gc-step-content, .gc-tab-content {
+    > :first-child { margin-top: 0; }
+    > :last-child { margin-bottom: 0; }
+  }
+  ol.gc-steps {
+    padding: 0;
+    margin-block: 1.6em;
+    counter-reset: gc-step;
+    list-style: none;
+    > .gc-step {
+      counter-increment: gc-step;
+      margin: 0;
+      padding-left: 46px;
+      position: relative;
+      min-height: 32px;
+      &::before {
+        content: counter(gc-step, decimal-leading-zero);
+        position: absolute;
+        left: 0;
+        top: 0;
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 30px;
+        font: 21px/1 var(--pixel);
+        color: var(--pink);
+        background: var(--bg);
+        border: 1px solid currentColor;
+        border-radius: 3px;
+      }
+      &:not(:last-child) {
+        padding-bottom: 1.6em;
+        &::after {
+          content: "";
+          position: absolute;
+          top: 36px;
+          bottom: 5px;
+          left: 16px;
+          border-left: 2px dotted var(--border);
+        }
+      }
+    }
+  }
+}
+[data-mode=night] .gc-tabs [role=tab][aria-selected=true] {
+  box-shadow: inset 0 -6px 16px -12px var(--cyan);
+}
+[data-mode=day] .cyber-prose {
+  .gc-tabs { box-shadow: 0 3px 0 var(--bg); }
+  .gc-tabs [role=tab][aria-selected=true] { border-color: var(--pink); }
+  .gc-steps > .gc-step::before { border-radius: 50%; }
+}
+@media print {
+  .cyber-prose .gc-tabs {
+    [role=tablist] { display: none; }
+    .gc-tab[hidden], .gc-tab[role=tabpanel] > .gc-tab-label { display: block; }
+  }
+}

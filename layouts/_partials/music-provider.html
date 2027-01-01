@@ -1,0 +1,68 @@
+{{- /* Translate share links into player URLs. Never resolve audio streams at build time. */ -}}
+{{- $url := .url -}}
+{{- $server := .server -}}
+{{- $kind := .kind -}}
+{{- $id := .id -}}
+{{- $embed := "" -}}
+{{- $height := 380 -}}
+{{- $label := "" -}}
+{{- $link := "" -}}
+{{- if findRE "^https?://[^/?#[:space:]]+" $url -}}
+  {{- $link = $url -}}
+  {{- $u := replace $url "/#/" "/" -}}
+  {{- if findRE "^https?://(?:y\\.)?music\\.163\\.com/" $u -}}
+    {{- with findRESubmatch "/(song|album|playlist)(?:/|\\?(?:[^#]*&)?id=)([0-9]+)(?:[/?&#]|$)" $u -}}
+      {{- $server = "netease" }}{{ $kind = index . 0 1 }}{{ $id = index . 0 2 -}}
+    {{- end -}}
+  {{- else if findRE "^https://open\\.spotify\\.com/" $u -}}
+    {{- with findRESubmatch "/(track|album|playlist|episode|show|artist)/([A-Za-z0-9]+)" $u -}}
+      {{- $server = "spotify" }}{{ $kind = index . 0 1 }}{{ $id = index . 0 2 -}}
+    {{- end -}}
+  {{- else if findRE "^https://music\\.apple\\.com/[a-z]{2}/(playlist|album|song|artist)/" $u -}}
+    {{- $label = "Apple Music" -}}
+    {{- $embed = replace $u "https://music.apple.com/" "https://embed.music.apple.com/" -}}
+    {{- $height = 450 -}}
+  {{- else if findRE "^https://(?:www\\.)?soundcloud\\.com/[^/]+/.+" $u -}}
+    {{- $label = "SoundCloud" -}}
+    {{- $embed = printf "https://w.soundcloud.com/player/?url=%s&auto_play=false" (urlquery $u) -}}
+  {{- else if findRE "^https?://(?:y|i)\\.qq\\.com/" $u -}}
+    {{- with findRESubmatch "/(?:playlist|playsquare|taoge)/([0-9]+)" $u -}}
+      {{- $server = "tencent" }}{{ $kind = "playlist" }}{{ $id = index . 0 1 -}}
+    {{- end -}}
+  {{- else if findRE "^https://(?:www\\.|music\\.)?youtube\\.com/" $u -}}
+    {{- with findRESubmatch "[?&]list=([A-Za-z0-9_-]+)" $u -}}
+      {{- $server = "youtube" }}{{ $kind = "playlist" }}{{ $id = index . 0 1 -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if eq $server "qq" }}{{ $server = "tencent" }}{{ end -}}
+{{- if and (findRE "^[a-z0-9_-]+$" $server) (findRE "^[a-z]+$" $kind) (findRE "^[A-Za-z0-9_-]+$" $id) -}}
+  {{- $label = index (dict "netease" "网易云音乐" "spotify" "Spotify" "tencent" "QQ 音乐" "kugou" "酷狗音乐" "kuwo" "酷我音乐" "youtube" "YouTube Music") $server | default $server -}}
+  {{- if and (eq $server "netease") (in (slice "playlist" "song" "album") $kind) (findRE "^[0-9]+$" $id) -}}
+    {{- $type := index (dict "playlist" 0 "album" 1 "song" 2) $kind -}}
+    {{- $height = cond (eq $kind "song") 86 450 -}}
+    {{- $link = printf "https://music.163.com/%s?id=%s" $kind $id -}}
+    {{- $embed = printf "https://music.163.com/outchain/player?type=%d&id=%s&auto=0&height=%d" $type $id (sub $height 20) -}}
+  {{- else if and (eq $server "spotify") (in (slice "song" "track" "artist" "album" "playlist" "episode" "show") $kind) -}}
+    {{- if eq $kind "song" }}{{ $kind = "track" }}{{ end -}}
+    {{- $link = printf "https://open.spotify.com/%s/%s" $kind $id -}}
+    {{- $embed = printf "https://open.spotify.com/embed/%s/%s" $kind $id -}}
+    {{- $height = cond (in (slice "track" "episode") $kind) 152 352 -}}
+  {{- else if and (eq $server "youtube") (eq $kind "playlist") -}}
+    {{- $link = print "https://www.youtube.com/playlist?list=" $id -}}
+    {{- $embed = print "https://www.youtube-nocookie.com/embed/videoseries?list=" $id -}}
+  {{- else if and (eq $server "tencent") (in (slice "song" "album" "playlist") $kind) -}}
+    {{- $path := index (dict "song" "songDetail" "album" "albumDetail" "playlist" "playlist") $kind -}}
+    {{- $link = printf "https://y.qq.com/n/ryqq/%s/%s" $path $id -}}
+  {{- end -}}
+  {{- /* Optional site-owned player endpoint, never supplied by article authors. */ -}}
+  {{- with site.Params.music.players -}}
+    {{- with index . $server -}}
+      {{- if findRE "^https://[^?#]+$" . -}}
+        {{- $embed = printf "%s?server=%s&type=%s&id=%s" . $server $kind $id -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $kindLabel := index (dict "playlist" "歌单" "album" "专辑" "song" "单曲" "track" "单曲" "artist" "艺人") $kind | default "" -}}
+{{- return (dict "label" $label "url" $link "embed" $embed "height" $height "kind" $kindLabel "id" $id) -}}

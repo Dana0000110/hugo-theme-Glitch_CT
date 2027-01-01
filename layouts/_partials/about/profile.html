@@ -1,0 +1,58 @@
+{{- if and hugo.IsDevelopment .chooser -}}
+  <nav class="bio-picker" aria-label="本地选版" hidden>
+    <button type="button" data-step="-1" aria-label="上一版">‹</button>
+    <select aria-label="About 版式">
+      {{- range .views }}
+        <option value="{{ .key }}" data-number="{{ .number }}"{{ if eq .key $.view }} selected{{ end }}>{{ .number }}　{{ .label }}</option>
+      {{- end -}}
+    </select>
+    <button type="button" data-step="1" aria-label="下一版">›</button>
+    <select aria-label="介绍与互动布局" class="profile-picker" hidden>
+      <option value="auto">默认布局</option>
+      <option value="letter"{{ if eq .profile "letter" }} selected{{ end }}>长信式介绍</option>
+      <option value="portrait"{{ if eq .profile "portrait" }} selected{{ end }}>肖像式介绍</option>
+    </select>
+    <button type="button" class="fold" aria-expanded="true" aria-label="收起或展开选版栏">−</button>
+  </nav>
+{{- end -}}
+{{ if .showprofile }}
+<header class="bio-cover" aria-label="{{ .name }}">
+  {{ if .scene }}
+    <div class="bio-backdrop" aria-hidden="true">
+      {{ partial "hero-image.html" (dict "mode" "day" "src" .dayimage) }}
+      {{ partial "hero-image.html" (dict "mode" "night" "src" .nightimage) }}
+    </div>
+  {{ end }}
+  <div class="bio-identity">
+    {{ with .avatar }}
+      <div class="bio-face"><img src="{{ . | relURL }}" alt="{{ $.name }}" width="256" height="256" fetchpriority="high"></div>
+    {{ end }}
+    <div class="bio-signature">
+      {{ if or .showtitle .role }}
+        <div class="bio-label">
+          {{ if .showtitle }}<a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>{{ end }}
+          {{ with .role }}<span{{ with $.roleen }} data-zh="{{ $.role }}" data-en="{{ . }}"{{ end }}>{{ . }}</span>{{ end }}
+        </div>
+      {{ end }}
+      <strong class="bio-name">{{ .name }}</strong>
+      {{ if .showintro }}{{ with .intro }}
+        <p{{ if $.introen }} data-zh="{{ . }}" data-en="{{ $.introen }}"{{ end }}>{{ . }}</p>
+      {{ end }}{{ end }}
+    </div>
+    {{ if and .drink.enabled (in .widgets "drink") }}
+      <button class="bio-invite" type="button" aria-controls="bar-stool" aria-expanded="false" hidden>
+        {{ partial "icon.html" "glass" }}
+        <span data-zh="{{ .drink.title | default "请我喝一杯" }}" data-en="{{ .drink.titleen | default "Mix me a drink" }}">{{ .drink.title | default "请我喝一杯" }}</span>
+        <b aria-hidden="true">＋</b>
+      </button>
+    {{ end }}
+    {{ with .social }}
+      <nav class="bio-social" aria-label="联系方式">
+        {{ range . }}{{ if and .label .url }}
+          <a href="{{ .url }}" rel="me">{{ with .icon }}<span aria-hidden="true">{{ partialCached "mark.html" (lower .) (lower .) }}</span>{{ end }}{{ .label }}</a>
+        {{ end }}{{ end }}
+      </nav>
+    {{ end }}
+  </div>
+</header>
+{{ end }}

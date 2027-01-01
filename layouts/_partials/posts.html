@@ -1,0 +1,5 @@
+{{- $pages := partial "public-pages.html" site.RegularPages -}}
+{{- with site.MainSections -}}
+  {{- $pages = where $pages "Section" "in" . -}}
+{{- end -}}
+{{- return $pages -}}

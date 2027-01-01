@@ -1,0 +1,34 @@
+{{- $src := "" -}}
+{{- $alt := "" -}}
+{{- $caption := "" -}}
+{{- $params := dict -}}
+{{- $linked := true -}}
+{{- if .IsNamedParams -}}
+  {{- $params = .Params -}}
+  {{- $src = .Get "src" -}}
+  {{- $alt = .Get "alt" -}}
+  {{- $caption = .Get "caption" -}}
+  {{- if isset .Params "linked" }}{{ $linked = not (in (slice "false" "0" "off" "no") (lower (string (.Get "linked")))) }}{{ end -}}
+{{- else -}}
+  {{- $src = .Get 0 -}}
+  {{- $alt = .Get 1 -}}
+  {{- $caption = .Get 2 -}}
+{{- end -}}
+{{- if not $src }}{{ errorf "image: missing src at %s" .Position }}{{ end -}}
+{{- $source := partial "image-source.html" (dict "page" .Page "src" $src) -}}
+{{- $normal := $source.url -}}
+{{- $large := $normal -}}
+{{- if $linked -}}
+  {{- with $params.src_s }}{{ $source = partial "image-source.html" (dict "page" $.Page "src" .) }}{{ end -}}
+  {{- with $params.src_l }}{{ $large = partial "image-url.html" (dict "page" $.Page "src" .) }}{{ end -}}
+{{- end -}}
+{{- if $alt }}{{ $alt = partial "inline-label.html" (string $alt) | plainify | htmlUnescape }}{{ else }}{{ $alt = $src }}{{ end -}}
+{{- $original := cond (ne $source.url $normal) $normal "" -}}
+<figure class="gc-picture{{ with $params.class }} {{ . }}{{ end }}">
+  {{- if $linked }}
+    <a href="{{ $params.href | default $large }}"{{ if not $params.href }} data-gallery-image aria-haspopup="dialog"{{ end }} rel="noopener{{ with $params.rel }} {{ . }}{{ end }}" target="_blank">
+  {{- end }}
+  {{ partial "content-image.html" (dict "source" $source "original" $original "thumbnail" (and $linked $params.src_s) "params" $params "alt" $alt "title" $params.title) }}
+  {{- if $linked }}</a>{{ end -}}
+  {{- with $caption }}<figcaption>{{ partial "inline-label.html" (string .) }}</figcaption>{{ end }}
+</figure>

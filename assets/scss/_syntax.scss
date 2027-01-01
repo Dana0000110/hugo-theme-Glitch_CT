@@ -1,0 +1,64 @@
+// Chroma groups from hugo gen chromastyles --style monokai.
+// Keep syntax independent of the six cocktail accents.
+:root {
+  --code-bg: #272822;
+  --code-fg: #f8f8f2;
+  --code-heading: #31322c;
+  --code-rule: #47483e;
+  --code-ln: #aaa99b;
+  --code-hl: #3c3d38;
+  --keyword: #66d9ef;
+  --operator: #f92672;
+  --function: #a6e22e;
+  --literal: #ae81ff;
+  --string: #e6db74;
+  --comment: #75715e;
+}
+:root[data-mode=day] {
+  --code-bg: #fbf3e6;
+  --code-fg: #403734;
+  --code-heading: #f2e5d1;
+  --code-rule: #dbcbb4;
+  --code-ln: #776a60;
+  --code-hl: #f4dfba;
+  --keyword: #006769;
+  --operator: #a83224;
+  --function: #804a14;
+  --literal: #77488b;
+  --string: #506627;
+  --comment: #786a5c;
+}
+.cyber-prose .chroma {
+  .k, .kc, .kd, .kp, .kr, .kt, .no { color: var(--keyword); }
+  .kn, .nt, .o, .ow, .or, .gd, .err { color: var(--operator); }
+  .na, .nc, .nd, .ne, .nx, .nf, .fm, .gi { color: var(--function); }
+  .l, .m, .mb, .mf, .mh, .mi, .il, .mo, .se { color: var(--literal); }
+  .ld, .s, .sa, .sb, .sc, .dl, .sd, .s2, .sh, .si, .sx, .sr, .s1, .ss { color: var(--string); }
+  .c, .ch, .cm, .c1, .cs, .cp, .cpf, .gu { color: var(--comment); }
+  .ge { font-style: italic; }
+  .gs { font-weight: bold; }
+  .hl { background-color: var(--code-hl); }
+  .lnt, .ln { color: var(--code-ln); user-select: none; }
+  .line { display: flex; }
+}
+.cyber-prose {
+  math[display=block] {
+    padding: .7em;
+    overflow-x: auto;
+    font-size: 1.12em;
+  }
+  figure { margin-inline: 0; text-align: center; }
+}
+.pagers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  a {
+    padding: 4px 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    &:hover, &[aria-current] { color: var(--pink); border-color: currentColor; }
+  }
+}

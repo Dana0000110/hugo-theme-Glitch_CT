@@ -1,0 +1,51 @@
+<header class="os-topbar">
+  <div class="wrap topbar-inner">
+    <a href="{{ site.Home.RelPermalink }}" class="os-brand" aria-label="{{ site.Title }}">
+      {{ with site.Home.Param "logo" }}
+        <img class="brand-glass" src="{{ . | relURL }}" alt="" width="36" height="36">
+      {{ else }}
+        {{ partial "icon.html" "brand" }}
+      {{ end }}
+      <span>{{ site.Home.Param "brand" | default site.Title }}</span>
+    </a>
+    <nav aria-label="Main">
+      {{ range site.Menus.main }}
+        {{ if and .Page .Page.Params.hidden }}{{ continue }}{{ end }}
+        {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) (eq .URL $.RelPermalink) (and .Page (not .Page.IsHome) (.Page.IsAncestor $)) }}
+        <a href="{{ .URL }}" {{ if $active }}aria-current="page"{{ end }}>
+          {{ if in (slice "home" "posts" "tags" "categories" "about" "friends") .Identifier }}{{ partial "icon.html" .Identifier }}{{ end }}
+          <span{{ if .Params.en }} data-zh="{{ .Name }}" data-en="{{ .Params.en }}"{{ end }}>{{ .Name }}</span>
+        </a>
+      {{ else }}
+        {{ range site.Sections }}
+          <a href="{{ .RelPermalink }}" {{ if or (eq .RelPermalink $.RelPermalink) (.IsAncestor $) }}aria-current="page"{{ end }}>
+            {{ partial "icon.html" "posts" }}<span{{ if .Params.en }} data-zh="{{ .LinkTitle }}" data-en="{{ .Params.en }}"{{ end }}>{{ .LinkTitle }}</span>
+          </a>
+        {{ end }}
+      {{ end }}
+      {{ $shortcut := cond (or (eq .Kind "404") (eq .Layout "about")) site.Home.RelPermalink "" }}
+      {{ if site.Params.enableMixer | default true }}
+        <a class="mixer-shortcut night-only" href="{{ $shortcut }}#btcMixer">
+          {{ partial "icon.html" "glass" }}<span data-zh="调酒台" data-en="Mixer">调酒台</span>
+        </a>
+      {{ end }}
+      {{ if site.Params.enableCat | default (site.Params.enableMixer | default true) }}
+        <a class="mixer-shortcut day-only" href="{{ $shortcut }}#kotatsu">
+          {{ partial "icon.html" "paw" }}<span data-zh="被炉" data-en="Cat nap">被炉</span>
+        </a>
+      {{ end }}
+    </nav>
+    <div class="os-controls">
+      {{ with site.Home.OutputFormats.Get "JSON" }}
+      <button id="openSearchBtn" aria-label="Search" aria-keyshortcuts="Control+k Meta+k">
+        {{ partial "icon.html" "search" }}<span data-zh="搜索" data-en="Search">搜索</span><span class="search-keys" aria-hidden="true"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+      </button>
+      {{ end }}
+      <button id="modeToggle" aria-label="切换日间和夜间模式">
+        {{ partial "icon.html" "sun" }}{{ partial "icon.html" "moon" }}
+      </button>
+      <button id="crtToggleBtn" title="CRT" aria-label="CRT" aria-pressed="false">{{ partial "icon.html" "screen" }}<span>CRT</span></button>
+      <button id="langToggleBtn" aria-label="Switch language">{{ partial "icon.html" "globe" }}<span data-zh="EN" data-en="中文">EN</span></button>
+    </div>
+  </div>
+</header>

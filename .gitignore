@@ -1,0 +1,25 @@
+# Local build products
+/public/
+/resources/
+/.hugo_build.lock
+/exampleSite/public/
+/exampleSite/resources/
+/exampleSite/.hugo_build.lock
+node_modules/
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Personal site and local credentials
+/content/
+/config/_default/params.local.*
+/config/development/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.local.toml

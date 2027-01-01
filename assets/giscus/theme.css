@@ -1,0 +1,86 @@
+/* Standalone theme loaded by the Giscus frame. */
+main {
+  {{ if eq . "day" }}
+  color-scheme: light;
+  --paper:#fffaf1; --base:#f6eddf; --raised:#fffdf8; --ink:#493639; --dim:#745c51;
+  --rule:#ddcab5; --signal:#216167; --action:#a83e37; --inverse:#fffaf1;
+  --green:#346d44; --gold:#87531c; --red:#a82634; --violet:#77386b; --number:#2b5a94;
+  {{ else }}
+  color-scheme: dark;
+  --paper:#151426; --base:#0f0d1d; --raised:#24203a; --ink:#eee8ff; --dim:#b6add0;
+  --rule:#443a5a; --signal:#55e3ed; --action:#ff78ae; --inverse:#160e22;
+  --green:#a6e22e; --gold:#e6db74; --red:#ff6990; --violet:#d9acff; --number:#ae81ff;
+  {{ end }}
+  --color-fg-default:var(--ink);
+  --color-fg-muted:var(--dim);
+  --color-fg-subtle:var(--dim);
+  --color-canvas-default:var(--paper);
+  --color-canvas-overlay:var(--raised);
+  --color-canvas-inset:var(--base);
+  --color-canvas-subtle:var(--base);
+  --color-border-default:var(--rule);
+  --color-border-muted:var(--rule);
+  --color-neutral-muted:var(--base);
+  --color-accent-fg:var(--signal);
+  --color-accent-emphasis:var(--signal);
+  --color-accent-muted:color-mix(in srgb,var(--signal) 40%,var(--paper));
+  --color-accent-subtle:color-mix(in srgb,var(--signal) 10%,var(--paper));
+  --color-btn-bg:var(--base);
+  --color-btn-text:var(--ink);
+  --color-btn-border:var(--rule);
+  --color-btn-shadow:none;
+  --color-btn-inset-shadow:none;
+  --color-btn-hover-bg:var(--color-accent-subtle);
+  --color-btn-hover-border:var(--signal);
+  --color-btn-active-bg:var(--raised);
+  --color-btn-active-border:var(--signal);
+  --color-btn-selected-bg:var(--color-accent-subtle);
+  --color-btn-primary-text:var(--inverse);
+  --color-btn-primary-bg:var(--action);
+  --color-btn-primary-border:var(--action);
+  --color-btn-primary-shadow:none;
+  --color-btn-primary-inset-shadow:none;
+  --color-btn-primary-hover-bg:var(--signal);
+  --color-btn-primary-hover-border:var(--signal);
+  --color-btn-primary-selected-bg:var(--signal);
+  --color-btn-primary-selected-shadow:none;
+  --color-btn-primary-disabled-text:var(--dim);
+  --color-btn-primary-disabled-bg:var(--base);
+  --color-btn-primary-disabled-border:var(--rule);
+  --color-action-list-item-default-hover-bg:var(--color-accent-subtle);
+  --color-segmented-control-bg:var(--base);
+  --color-segmented-control-button-bg:var(--raised);
+  --color-segmented-control-button-selected-border:var(--rule);
+  --color-social-reaction-bg-hover:var(--color-accent-subtle);
+  --color-social-reaction-bg-reacted-hover:var(--color-accent-muted);
+  --color-success-fg:var(--green);
+  --color-attention-fg:var(--gold);
+  --color-attention-muted:var(--gold);
+  --color-attention-subtle:color-mix(in srgb,var(--gold) 10%,var(--paper));
+  --color-danger-fg:var(--red);
+  --color-danger-muted:var(--red);
+  --color-danger-subtle:color-mix(in srgb,var(--red) 10%,var(--paper));
+  --color-primer-shadow-inset:none;
+  --color-scale-gray-7:var(--rule);
+  --color-scale-blue-8:var(--color-accent-muted);
+  --color-prettylights-syntax-comment:var(--dim);
+  --color-prettylights-syntax-constant:var(--number);
+  --color-prettylights-syntax-entity:var(--green);
+  --color-prettylights-syntax-storage-modifier-import:var(--signal);
+  --color-prettylights-syntax-entity-tag:var(--action);
+  --color-prettylights-syntax-keyword:var(--action);
+  --color-prettylights-syntax-string:var(--gold);
+  --color-prettylights-syntax-variable:var(--violet);
+  --color-prettylights-syntax-markup-heading:var(--signal);
+  --color-prettylights-syntax-markup-bold:var(--ink);
+  --color-prettylights-syntax-markup-italic:var(--ink);
+  --color-prettylights-syntax-string-regexp:var(--green);
+  --color-prettylights-syntax-markup-deleted-text:var(--red);
+  --color-prettylights-syntax-markup-deleted-bg:var(--color-danger-subtle);
+  --color-prettylights-syntax-markup-inserted-text:var(--green);
+  --color-prettylights-syntax-markup-inserted-bg:var(--color-accent-subtle);
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+main .gsc-comment,main .gsc-comment-box { border-radius:4px }
+main .gsc-comment-box-textarea,main code { font-family:"Cascadia Mono",Consolas,monospace }
+main ::selection { background:var(--action);color:var(--inverse) }

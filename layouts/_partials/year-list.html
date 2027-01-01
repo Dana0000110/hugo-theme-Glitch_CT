@@ -1,0 +1,19 @@
+{{- /* Full public chronology. Do not build the other card pages or their images. */ -}}
+<div class="year-list">
+  {{- $last := "" -}}
+  {{- range .ByDate.Reverse }}
+    {{- $year := cond .Date.IsZero "—" (.Date.Format "2006") -}}
+    {{- if ne $year $last }}<h2 class="log-year">{{ $year }}</h2>{{ end }}
+    {{- $last = $year }}
+    <article class="year-entry">
+      {{- if .Date.IsZero }}<span class="log-stamp">—</span>
+      {{- else }}<time class="log-stamp" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time>{{ end }}
+      <h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
+      {{- with .GetTerms "categories" }}{{ with index . 0 }}
+        <a class="year-category" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      {{- end }}{{ end }}
+    </article>
+  {{ else }}
+    <p data-zh="还没有日志。" data-en="No logs yet.">还没有日志。</p>
+  {{ end }}
+</div>

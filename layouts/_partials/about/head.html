@@ -1,0 +1,32 @@
+{{ with resources.Get "css/about.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{ end }}
+{{ with site.Params.about }}
+  {{/* Bound numeric overrides to the section where they apply. */}}
+  {{ if or .maxwidth .namesize .avatarsize }}
+    <style>
+      @media(min-width:901px) {
+        {{ with .maxwidth }}#logs.bio-grid {max-width:{{ math.Max 900 (math.Min 1600 (int .)) }}px;}{{ end }}
+        {{ with .namesize }}#logs .bio-name {font-size:{{ math.Max 36 (math.Min 144 (int .)) }}px;}{{ end }}
+        {{ with .avatarsize }}#logs .bio-face img {width:{{ math.Max 64 (math.Min 224 (int .)) }}px;}{{ end }}
+      }
+    </style>
+  {{ end }}
+{{ end }}
+{{ with resources.Get "js/about.js" | js.Build (dict "minify" hugo.IsProduction) | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}
+{{- $options := partial "about/options.html" . -}}
+{{- if or $options.animatedview (and hugo.IsDevelopment $options.chooser) }}
+  {{ with resources.Get "css/about-motion.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
+  {{ if or $options.quietview (and hugo.IsDevelopment $options.chooser) }}
+    {{ with resources.Get "css/about-quiet.css" | minify | fingerprint }}
+      <link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{ end }}
+  {{ end }}
+  {{ with resources.Get "js/about-motion.js" | js.Build (dict "minify" hugo.IsProduction) | fingerprint }}
+    <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{ end }}
+{{- end }}

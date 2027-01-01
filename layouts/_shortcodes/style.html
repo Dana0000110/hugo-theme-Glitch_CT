@@ -1,0 +1,19 @@
+{{- $rules := "" -}}
+{{- $tag := "div" -}}
+{{- if .IsNamedParams -}}
+  {{- $rules = .Get "style" | default (.Get "css") | default "" -}}
+  {{- $tag = .Get "tag" | default $tag -}}
+{{- else -}}
+  {{- $rules = .Get 0 | default "" -}}
+  {{- $tag = .Get 1 | default $tag -}}
+{{- end -}}
+{{- $tag = lower $tag -}}
+{{- if not (findRE "^[a-z][a-z0-9-]*$" $tag) }}{{ errorf "style: invalid tag at %s" .Position }}{{ end -}}
+{{- $inline := in (slice "span" "em" "strong" "b" "i" "mark" "small" "p" "label" "code" "figcaption" "h1" "h2" "h3" "h4" "h5" "h6") $tag -}}
+{{- $scope := printf "gc-style-%s" (hash.FNV32a $rules | string) -}}
+{{- $source := printf ".cyber-prose .%s { %s\n}" $scope $rules -}}
+{{- $css := resources.FromString (printf "scss/%s.scss" $scope) $source | css.Sass (dict "outputStyle" "compressed") -}}
+<style>{{ $css.Content | strings.TrimPrefix "\ufeff" | safeCSS }}</style>
+{{- printf "<%s class=\"%s\">" $tag $scope | safeHTML -}}
+{{- .Page.RenderString (dict "display" (cond $inline "inline" "block")) .Inner -}}
+{{- printf "</%s>" $tag | safeHTML -}}

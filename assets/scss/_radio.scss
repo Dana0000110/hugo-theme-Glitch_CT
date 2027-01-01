@@ -1,0 +1,206 @@
+// The sticky anchor stops above the footer even with the deck open.
+.radio-anchor {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  height: calc(42px + env(safe-area-inset-bottom));
+  pointer-events: none;
+  &:has(.radio-dock[hidden]) { height: 0; }
+}
+.radio-dock {
+  position: absolute;
+  pointer-events: auto;
+  right: 0;
+  bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--pink);
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+  box-shadow: 0 -4px 20px rgba(10, 4, 29, .13);
+  font: 13px/1.4 var(--mono);
+  &.expanded { width: Min(354px, 100%); }
+  button { display: flex; align-items: center; justify-content: center; }
+  button:hover { color: var(--cyan); }
+  button:focus-visible { outline-offset: -3px; }
+  svg { fill: currentColor; shape-rendering: crispEdges; }
+  [aria-pressed=false] { .pause-icon, .icon-pause, .speaker-off { display: none; } }
+  [aria-pressed=true] { .play-icon, .icon-play, .speaker-on { display: none; } }
+  input { width: 100%; min-width: 0; height: 24px; accent-color: var(--pink); cursor: pointer; }
+  input:disabled { cursor: default; opacity: .4; }
+  @media(min-width: 901px) and (max-width: 1080px) { &.expanded { width: 320px; } }
+}
+.radio-bar { display: flex; align-items: center; height: 40px; }
+#radioToggle {
+  flex: 1;
+  height: 100%;
+  gap: 12px;
+  padding-inline: 15px;
+  font: 700 14px var(--sans);
+  .radio-chevron { width: 14px; margin-left: auto; color: var(--muted); }
+  &[aria-expanded=true] .radio-chevron { transform: rotate(180deg); }
+}
+#radioQuick, #radioEject { width: 44px; height: 100%; border-left: 1px solid var(--border); color: var(--pink); &:hover { background: var(--bg); } }
+#radioEject svg { width: 16px; }
+#radioEject[hidden], .radio-embedded #radioQuick, .radio-embedded .radio-time, .radio-embedded .jukebox-btns { display: none; }
+.radio-meter {
+  display: flex;
+  align-items: end;
+  gap: 2px;
+  height: 16px;
+  i {
+    background: var(--cyan);
+    width: 2px;
+    height: 35%;
+    &:nth-child(2n) { height: 65%; }
+    &:nth-child(3n) { height: 95%; }
+    &:nth-child(n+5) { background: var(--pink); }
+  }
+}
+#radioDeck {
+  border-top: 1px solid var(--border);
+  max-height: calc(100dvh - 46px - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  padding: 14px 16px 16px;
+  animation: radio-in .16s ease-out;
+}
+.radio-screen {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 3px;
+  .tape-art { width: 76px; flex: none; }
+}
+.radio-track {
+  min-width: 0;
+  flex: 1;
+  color: var(--muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  strong { display: block; color: var(--text); margin: 4px 0; font-size: 14px; }
+}
+.radio-label { display: flex; flex-wrap: wrap; justify-content: space-between; color: var(--cyan); }
+#radioStatus { color: var(--pink); }
+.radio-time span { white-space: nowrap; }
+#radioPlayer:not(:empty) {
+  margin-top: 10px;
+  border-radius: 4px;
+  background: white;
+  box-shadow: 0 0 0 1px var(--border);
+  iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: inherit;
+    color-scheme: light;
+  }
+}
+#radioQueue:not([hidden]) {
+  margin-top: 10px;
+  max-height: Min(32dvh, 216px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  button {
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 8px;
+    min-height: 38px;
+    width: 100%;
+    text-align: left;
+    font: 12px/1.45 var(--mono);
+    overflow-wrap: anywhere;
+    border-left: 2px solid transparent;
+    &::before { content: attr(data-number); color: var(--muted); }
+    + button { border-top: 1px solid var(--border); }
+    &:hover, &:focus-visible { background: var(--bg); }
+    &[aria-pressed=true] {
+      color: var(--cyan);
+      background: var(--bg);
+      border-left-color: var(--pink);
+      &::before { color: var(--pink); }
+    }
+  }
+}
+@media (max-width: 380px) {
+  .radio-embedded #radioDeck { padding: 10px; }
+  .radio-embedded .radio-screen { gap: 10px; padding: 9px; }
+  .radio-embedded .tape-art { width: 58px; }
+}
+.radio-time, .radio-volume:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.jukebox-btns {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 8px;
+  button {
+    height: 38px;
+    gap: 8px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font: bold 14px var(--mono);
+    letter-spacing: .08em;
+    &:hover { border-color: currentColor; }
+  }
+  svg { width: 16px; }
+}
+#jukeboxPlayBtn { background: var(--cyan); color: var(--bg); &:hover { background: var(--pink); } }
+.radio-volume:not([hidden]) { margin-bottom: -4px; input { accent-color: var(--cyan); } }
+#radioMute { width: 32px; height: 32px; flex: none; svg { width: 18px; } }
+#radioLevel { min-width: 4ch; text-align: right; }
+[data-mode=day] .tape-art { filter: sepia(.66) saturate(1.5); }
+.radio-dock.playing {
+  .tape-reel { animation: tape-spin 2s steps(12) infinite; }
+  .radio-meter i {
+    height: 100%;
+    transform-origin: bottom;
+    animation: tape-eq .54s steps(5) infinite alternate;
+    @for $i from 1 through 6 {
+      &:nth-child(#{$i}) { animation-delay: -.38s * $i; }
+    }
+    &:nth-child(3n) { animation-duration: .39s; }
+  }
+}
+@keyframes tape-spin { to { transform: rotate(360deg); } }
+@keyframes tape-eq { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+@keyframes radio-in { from { transform: translateY(6px); opacity: .5; } }
+
+// On phones the closed bar lives in the footer. Only the topbar shortcut
+// stays visible during reading. Leave the desktop sticky anchor untouched.
+@media (max-width: 900px) {
+  .radio-anchor.has-radio-pocket {
+    position: relative;
+    .radio-dock.expanded {
+      position: fixed;
+      right: Max(12px, env(safe-area-inset-right));
+      width: Min(354px, calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    }
+    #radioDeck {
+      max-height: calc(100dvh - var(--bar) - 48px - env(safe-area-inset-bottom));
+      overscroll-behavior: contain;
+    }
+  }
+  #radioPocket {
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    &:hover, &[aria-expanded=true] {
+      background: var(--panel);
+      border-color: var(--border);
+    }
+    &[aria-expanded=true] { border-bottom-color: var(--pink); }
+  }
+}

@@ -1,0 +1,39 @@
+.typeit-wrapper {
+  position: relative;
+  overflow-wrap: anywhere;
+  .gc-type-source, .gc-type-display, .gc-type-measure { white-space: pre-wrap; }
+  &.gc-type-running, .gc-type-measure {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gc-type-source, .gc-type-display, .gc-type-measure, .gc-type-measure > span {
+    grid-area: 1 / 1;
+  }
+  &.gc-type-running .gc-type-source {
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+  &.gc-type-replace .gc-type-source { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+  .gc-type-measure { visibility: hidden; }
+  .gc-type-display[data-cursor]::after {
+    content: attr(data-cursor);
+    color: var(--cyan);
+    animation: gc-type-blink var(--type-blink) steps(1, end) infinite;
+  }
+  .gc-type-display.gc-type-steady::after { animation: none; }
+  .gc-type-skip {
+    justify-self: end;
+    font: 500 12px/2 var(--mono);
+    color: var(--muted);
+    &:hover, &:focus-visible { color: var(--pink); text-decoration: underline; }
+  }
+}
+@keyframes gc-type-blink { 55% { opacity: 0; } }
+@media print, (prefers-reduced-motion: reduce) {
+  .typeit-wrapper.gc-type-running {
+    display: block;
+    .gc-type-source { position: static; width: auto; height: auto; opacity: 1; }
+    .gc-type-display, .gc-type-measure, .gc-type-skip { display: none; }
+  }
+}

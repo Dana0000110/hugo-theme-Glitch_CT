@@ -1,0 +1,26 @@
+{{- $post := .page -}}
+{{- $src := .src -}}
+{{- $url := "" -}}
+{{- with $src -}}
+  {{- $base := urls.Parse site.BaseURL -}}
+  {{- if strings.HasPrefix . "//" -}}
+    {{- $url = printf "%s:%s" ($base.Scheme | default "https") . -}}
+  {{- else if or (findRE "(?i)^https?://" .) (and (ne $base.Path "/") $base.Path (strings.HasPrefix . $base.Path)) -}}
+    {{- /* Already includes this site's base path. Applying relURL again would repeat it. */ -}}
+    {{- $url = . -}}
+  {{- else -}}
+    {{- with or ($post.Resources.GetMatch .) (resources.Get .) -}}
+      {{- $url = .RelPermalink -}}
+    {{- else -}}
+      {{- $url = strings.TrimPrefix "/" . | relURL -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- with resources.Get "images/log-covers.png" -}}
+    {{- $slot := mod (hash.FNV32a $post.RelPermalink) 4 -}}
+    {{- with $post.Params.coverSlot }}{{ $slot = mod (sub (int .) 1) 4 }}{{ end -}}
+    {{- $tile := .Crop (printf "620x620 %s" (index (slice "topleft" "topright" "bottomleft" "bottomright") $slot)) -}}
+    {{- $url = ($tile.Resize "480x webp q88").RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

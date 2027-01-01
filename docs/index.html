@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script src="appearance.js"></script>
+  <link rel="stylesheet" href="keycaps.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GlitchCT · 主题手册</title>
+  <meta name="description" content="Hugo 主题 GlitchCT 的安装、个性化、文章写作与调酒配方图鉴。">
+  <link rel="stylesheet" href="manual.css">
+  <script src="manual.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap">
+    <a class="brand" href="#top">Glitch<span>CT</span></a>
+    <a href="icons/index.html">图标查询 ↗</a>
+    <a href="keyboard/index.html">交互键盘 ↗</a>
+    <a href="shortcodes/index.html">短代码 ↗</a>
+  </div></header>
+  <main class="wrap" id="top">
+    <div class="hero">
+      <span>HUGO THEME &nbsp;/&nbsp; FIELD GUIDE</span>
+      <h1>从一间小酒馆开始</h1>
+      <p>搭好博客，换上自己的招牌，再调一杯酒。</p>
+      <a href="#install">安装主题</a><a href="#catalog">配方图鉴 ↓</a>
+    </div>
+    <div class="layout">
+      <nav aria-label="手册目录">
+        <a href="#install">01　安装与预览</a>
+        <a href="#custom">02　站名与场景</a>
+        <a href="#about">03　关于页</a>
+        <a href="#writing">04　文章与代码</a>
+        <a href="#examples">05　短代码实作</a>
+        <a href="#bar">06　被炉与调酒台</a>
+        <a href="#radio">07　日夜电台</a>
+        <a href="#catalog">08　配方图鉴</a>
+        <a href="#faq">09　常见问题</a>
+      </nav>
+      <div class="pages">
+        <section id="install">
+          <h2>安装与预览</h2>
+          <p>除官方美术素材外，主题自带的默认美术素材均由 AI 生成。官方素材的权利归相应权利人所有。</p>
+          <p>GlitchCT 是 Hugo 主题。已有博客只需要把主题装进 <code>themes/GlitchCT/</code>，再在<strong>站点自己的配置文件</strong>里启用它。保留原有的域名、文章和站点设置。首次使用 Hugo 时，可先用 <code>hugo new site my-blog</code> 创建站点。</p>
+          <h3>1 · 放入主题目录</h3>
+          <p><a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT">GitHub 主题仓库</a> · <a href="https://dana0000110.github.io/GlitchCT-Wiki/">在线手册</a> · <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/discussions">参与讨论</a></p>
+          <p>使用 Hugo Extended 0.158.0 或更新版本。将解压出的主题文件夹命名为 <code>GlitchCT</code>，确认 <code>layouts/</code> 就在它下面。目录名大小写要与配置一致。</p>
+          <p>想先试用，在主题目录运行 <code>hugo server --source exampleSite --themesDir ../..</code>。完整配置注释见主题包内的 <code>exampleSite/hugo.toml</code>。</p>
+          <pre><code>my-blog/
+├── hugo.toml              # 你的站点配置
+├── content/               # 你的文章
+├── assets/                # 自定义图片和样式
+└── themes/
+    └── GlitchCT/          # 更新主题只更新这里
+        ├── layouts/
+        ├── assets/
+        ├── static/
+        └── exampleSite/   # 独立演示站</code></pre>
+          <h3>2 · 在站点启用 GlitchCT</h3>
+          <p>打开 <code>my-blog/hugo.toml</code>，在第一个 <code>[表名]</code> 之前添加下面这一行。已有 <code>theme</code> 时修改原值即可。若使用分目录配置，就在现有的主配置文件里设置它。</p>
+          <pre><code>theme = "GlitchCT"</code></pre>
+          <p>在 <code>my-blog/</code> 运行 <code>hugo server</code>，打开终端显示的地址。示例内容不会进入你的博客。以下步骤在 Hugo Extended 0.165.0 验证过。</p>
+          <details><summary>新建文章和 About 草稿</summary>
+            <pre><code>hugo new content posts/first/index.md
+hugo new content --kind about about.md
+hugo server -D</code></pre>
+            <p>已有同名文件时跳过对应命令。草稿确认后将文章头的 <code>draft</code> 改成 <code>false</code>。继续阅读<a href="#writing">文章设置</a>或<a href="#about">关于页设置</a>。</p>
+          </details>
+          <details><summary>可选 · 开启搜索、代码配色和主题组件</summary>
+            <p>在站点配置里按需合并以下选项。已有同名表时，只添加缺少的字段。搜索需要在首页现有输出格式中加入 <code>JSON</code>，保留已有格式。要让代码高亮随日夜切换，请设置 <code>noClasses = false</code>。</p>
+            <pre><code>[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+[markup.highlight]
+  noClasses = false
+  lineNos = true
+
+[params]
+  enableCRT = false
+  enableMixer = true
+  enableCat = true
+  enableJukebox = true</code></pre>
+          </details>
+          <h3>3 · 更新主题，保留站点设置</h3>
+          <p>更新时只替换 <code>themes/GlitchCT/</code>，使用 Git 子模块安装时只更新该子模块。请勿用主题或示例站的 <code>hugo.toml</code> 覆盖站点配置。自定义样式放在站点的 <code>assets/css/glitchct-custom.css</code>。如果以前直接改过主题文件，先备份并迁出这些改动。</p>
+          <details><summary>只想预览示例站？</summary>
+            <p>在 <code>themes/GlitchCT/</code> 目录中运行以下命令。演示站有自己的 <code>exampleSite/hugo.toml</code> 和 <code>exampleSite/content/</code>，无需修改博客。</p>
+            <pre><code>hugo server --source exampleSite --themesDir ../..</code></pre>
+          </details>
+        </section>
+        <section id="custom">
+          <h2>站名与场景</h2>
+          <p>导航栏与首图默认读站点的 <code>title</code>。在 <code>content/_index.md</code> 里写入两种模式的介绍和页脚信息。正文会成为夜间简介，日间没有单独填写时沿用这段文字。</p>
+          <pre><code>+++
+title = '星轨手记'
+description = '观星、写代码和野外记录。'
+[params]
+  brand = '星轨'
+  authorName = '阿星'
+  bartender = '店长'
+  dayLabel = '观测室'
+  nightLabel = '天台'
+  dayIntro = '白天在这里整理昨夜的观测记录。'
+  dayIntroEn = 'Sorting through last night’s observations.'
+  nightIntroEn = 'The telescope is ready.'
+  footerQuote = '今晚也记得抬头看看。'
++++
+
+望远镜已经架好了，一起看看今晚的星空。</code></pre>
+          <p>同一区域还接受 <code>github</code>、<code>steam</code>、<code>bilibili</code> 的完整网址、<code>email</code>、<code>licenseName</code> 和 <code>licenseURL</code>。不填的链接会隐藏。用 <code>nightIntro</code> 可以单独指定夜间简介。</p>
+          <h3>换图与隐藏控件</h3>
+          <p>把个人首图放进 <code>assets/images/</code>，建议用 3∶1 横图，主要内容靠右，左侧给标题留白。在站点的 <code>hugo.toml</code> 追加下表，改成自己的文件名。标题、按钮与时钟都能单独关闭。设置 <code>enabled = false</code> 可隐藏整个首图。</p>
+          <pre><code>[params.hero]
+  enabled = true
+  title = '星轨手记'
+  dayImage = 'images/kotatsu-jill.png'
+  nightImage = 'images/bar-interior.png'
+  showTitle = true
+  showActions = true
+  showClock = true</code></pre>
+          <p>图标放在 <code>static/images/</code> 下。在已有的 <code>[params]</code> 中设置 <code>logo = 'images/logo.svg'</code> 和 <code>favicon = 'images/favicon.ico'</code>。更换默认颜色可新建站点文件 <code>assets/css/glitchct-custom.css</code>，下面只改初始配色，仍允许调酒切换风味。</p>
+          <pre><code>:root[data-mode="day"][data-cocktail-theme="default"] {
+  --pink: #87354b;
+  --cyan: #216167;
+}
+:root[data-mode="night"][data-cocktail-theme="default"] {
+  --pink: #ff84a7;
+  --cyan: #75e6ce;
+}</code></pre>
+          <h3>独立 404 页</h3>
+          <p>导航下方整屏显示场景，保留搜索、语言和日夜切换。日间手机收件箱显示一条来自酒保的消息，夜间在 CALICOMP 操作窗中点对白或聚焦后按回车翻页。两种模式都可直接返回首页或上一页。没有历史记录时，后退键会跳到首页文章列表。</p>
+          <p>日夜场景图可以独立替换。把新图放在站点的 <code>assets/images/</code> 下，建议使用 3∶1 横图，人物放在左侧三分之一处，右侧给信息框留白。竖屏时画面会裁切两侧，信息框排在下方。下面的配置只替换日景，夜间沿用原图。要更换夜景，在同一节添加 <code>nightImage</code>。</p>
+          <pre><code>[params.notFound]
+  dayImage = 'images/room.png'</code></pre>
+          <h3>导航与翻译</h3>
+          <p>没有自定义菜单时，导航自动列出顶层栏目。可在站点配置末尾添加以下菜单，每一项都另起一组。<code>pageRef</code> 要指向已有页面。内置图标标识有 home、posts、categories、tags、about、friends。英文按钮仅切换界面及已提供译文的内容。</p>
+          <pre><code>[[menus.main]]
+  identifier = 'posts'
+  name = '观测笔记'
+  pageRef = '/posts'
+  weight = 10
+  [menus.main.params]
+    en = 'Journal'</code></pre>
+        </section>
+        <section id="about">
+          <h2>独立 About 页</h2>
+          <p>新建 <code>content/about.md</code>。已有关于页只需在文章头加入 <code>layout = "about"</code>，原来的正文可以保留。下面的菜单项按需添加。每个二级标题开启一章，图片、链接与短码的写法和文章相同。</p>
+          <pre><code>+++
+title = "关于"
+layout = "about"
+[menus.main]
+  identifier = "about"
+  weight = 40
++++
+
+## 关于我
+
+在这里写下自我介绍。
+
+## 关于本站
+
+这里会记录些什么？</code></pre>
+          <h3>站长资料与「请我喝一杯」</h3>
+          <p>把下面两节合并到站点的 <code>hugo.toml</code>。资料卡默认沿用首页的站长名与社交链接，设 <code>social = []</code> 可隐藏链接。要显示头像，把图片放进 <code>static/images/</code>，取消对应行的注释并核对文件名。</p>
+          <pre><code>[params.about]
+  view = "joinery"
+  # avatar = "images/avatar.webp"
+  widgets = ["toc", "drink"]
+  motion = true
+  readingLight = true
+
+[params.about.drink]
+  enabled = true
+  placement = "auto"
+  coaster = true
+  recipes = [{ mix = "111", name = "三色日落", reply = "干杯！" }]</code></pre>
+          <p>选满三份果味，调好后按按钮递出，或把杯子拖向头像。<code>mix</code> 的三位数字依次代表樱桃、柠檬、薄荷的份数。各放一份就能看到示例里的自定义回应。<code>placement = "toggle"</code> 让读者点击邀请后再展开，<code>"open"</code> 让操作区常驻。设 <code>enabled = false</code> 可关闭互动。</p>
+          <h3>阅读与动效</h3>
+          <p>默认的「榫合」随站点切换日夜配色。章题进入视野时动一次，点击头像旁的星星，或用 Tab 聚焦后按 Enter 可以重播。<code>readingLight = false</code> 单独关闭正文光带，<code>motion = false</code> 或系统的「减少动态效果」可切换为静态展示。关闭 JavaScript 仍能阅读正文和目录。</p>
+        </section>
+        <section id="writing">
+          <h2>文章与代码</h2>
+          <p>将下面的内容保存为 <code>content/posts/first/index.md</code>。二至四级标题组成文章目录。要换封面，把图片放到文章旁边，将 <code>coverSlot = 1</code> 改为 <code>cover = 'sky.jpg'</code>。内置封面可以选 1 至 4，也可以留空自动选取。</p>
+          <pre><code>+++
+title = '第一夜观测'
+date = 2025-08-08
+description = '从北斗七星开始。'
+categories = ['观测']
+tags = ['星空', '笔记']
+coverSlot = 1
++++
+
+## 记录温度
+
+```python
+print("18 °C")
+```
+
+## 天空状况
+
+云散了，木星刚好露出来。</code></pre>
+          <p>桌面目录会标出正在读的小节。在窄屏上点正文上方的目录展开，选好小节自动收起，也能按 Esc。代码块有「换行」和「复制」，夜间使用 Monokai，日间使用暖色背景。保留 <code>noClasses = false</code> 让高亮跟随模式切换。</p>
+          <details id="discovery">
+            <summary>按文章搜索与按年份归档</summary>
+            <p>保留首页的 JSON 输出，按 <kbd>Ctrl</kbd> 或 <kbd>⌘</kbd> 加 <kbd>K</kbd> 搜索。标题优先，其次匹配分类、标签、摘要和一小段正文。每篇文章只出现一次。将 <code>searchExcerptLength</code> 设为 <code>0</code> 可关闭正文匹配。</p>
+            <p>归档默认显示封面卡片，切到年表后，当前栏目、分类或标签下的全部公开文章按年份倒序排列，不分页。<code>archivePageSize</code> 只控制归档卡片的每页篇数。想先显示年表，把下面需要的选项合并到站点 <code>hugo.toml</code> 的 <code>[params]</code> 中。首页仍保留卡片。省略每页篇数时沿用 <code>[pagination]</code> 的 <code>pagerSize</code>。</p>
+            <pre><code>archiveView = 'years'  # 默认 'cards'
+homePageSize = 6
+archivePageSize = 24
+searchExcerptLength = 240</code></pre>
+          </details>
+          <details id="post-options">
+            <summary>分享预览、复制链接与配图</summary>
+            <p>将站点的 <code>baseURL</code> 设为正式地址。在文章头写 <code>shareImage = 'sky.jpg'</code> 指定分享图。省略时优先用文章封面，再用站点 <code>[params]</code> 的 <code>shareImage</code>。</p>
+            <p>点文末「复制链接」分享整篇，点小标题旁的 <code>#</code> 分享段落。文章头可用 <code>copyLink = false</code>、<code>headingLinks = false</code> 和 <code>toc = false</code> 分别关闭文末按钮、标题链接和目录。</p>
+            <p>普通 Markdown 图片与 <a href="shortcodes/index.html#image">image 短代码</a> 默认懒加载。页面包与 <code>assets/</code> 的本地位图可生成多种宽度，SVG 保持矢量。在站点 <code>[params]</code> 设置 <code>responsiveImages = false</code> 可关闭多尺寸生成。首屏插图可给 <code>image</code> 加 <code>loading="eager"</code>。</p>
+          </details>
+          <details><summary>使用公式与短代码</summary>
+            <p>如需数学公式，在站点配置末尾添加以下选项。行内公式用一对美元符号，独立公式用两对。Hugo 会输出 MathML。</p>
+            <pre><code>[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)'], ['$', '$']]</code></pre>
+            <p>在文章 Markdown 中可以加入折叠提示、配图、注音、链接和打字效果。</p>
+            <pre><code>{{&lt; admonition type="note" title="夜间观测" open=false &gt;}}
+带一件外套。
+{{&lt; /admonition &gt;}}
+
+{{&lt; image src="sky.jpg" caption="月升" &gt;}}
+{{&lt; ruby "星" "ほし" &gt;}}
+{{&lt; link href="https://example.org/" content="观测站" &gt;}}
+{{&lt; typeit &gt;}}今晚的天气很好。{{&lt; /typeit &gt;}}</code></pre>
+          </details>
+          <details id="shortcodes">
+            <summary>如何设置提示横幅、画廊和局部样式？</summary>
+            <p><a href="shortcodes/index.html#admonition-list">试用 12 种横幅</a> · <a href="shortcodes/index.html#gallery">打开画廊示例</a></p>
+            <p>横幅在夜间显示为吧台终端，在日间显示为纸质便签。每条都能独立展开。单条可直接使用，成组时用 <code>admonition-list</code> 包裹，窄屏自动排成一列。</p>
+            <pre><code>{{&lt; admonition-list &gt;}}
+{{&lt; admonition tip "调酒笔记" false &gt;}}
+加冰后再**摇匀**。
+{{&lt; /admonition &gt;}}
+{{&lt; admonition type="question" title="还有别的做法吗？" open=false &gt;}}
+试试把冰去掉。
+{{&lt; /admonition &gt;}}
+{{&lt; /admonition-list &gt;}}
+
+{{&lt; gallery &gt;}}
+{{&lt; image src="bar.jpg" src_s="bar-small.jpg" src_l="bar-full.jpg" alt="吧台" caption="**打烊前**" &gt;}}
+{{&lt; image "sky.jpg" "夜空" "回家路上" &gt;}}
+{{&lt; /gallery &gt;}}
+
+{{&lt; link href="https://example.org/" content="**查看原文**" title="来源" &gt;}}
+
+{{&lt; style "text-align:right; strong{color:var(--cyan);}" "div" &gt;}}
+今晚的**最后一杯**。
+{{&lt; /style &gt;}}</code></pre>
+            <p>横幅依次接受类型、标题和展开状态。默认使用 note 并展开，标题留空时随界面语言切换。支持 note、abstract、info、tip、success、question、warning、failure、danger、bug、example 和 quote。旧写法 skill 对应 tip，alarm 对应 warning。</p>
+            <p>图片可单独使用。src_s 用于缩略图，src_l 用于高清预览。按左右键切图，Esc 关闭。只想显示插图时设置 <code>linked=false</code>。也可使用 Hugo 内置的 figure。</p>
+            <p>style 支持嵌套样式，&amp; 代表外层元素。raw 原样输出 HTML，script 在页面中执行脚本。仅在可信稿件中使用自定义样式、HTML 和脚本。</p>
+          </details>
+          <details id="giscus">
+            <summary>如何让旧文章继续使用 Giscus 评论？</summary>
+            <p>从 <a href="https://giscus.app/zh-CN">Giscus 配置页</a> 取得讨论仓库、分类和它们的 ID，填入站点根目录的 hugo.toml。迁移时保留原仓库、分类和文章路径，包括末尾的斜杠。</p>
+            <pre><code>[params.giscus]
+  enabled = true
+  repo = "owner/repo"
+  repoId = "替换为仓库 ID"
+  category = "Announcements"
+  categoryId = "替换为分类 ID"</code></pre>
+            <p>文章和独立页面都能显示评论。单篇关闭时在文章头部写 <code>comments = false</code>。读者靠近评论区时才加载，切换配色会保留讨论。</p>
+            <p>要让评论框也使用主题专属配色，请通过 HTTPS 提供 <code>/giscus/*.css</code>，为这两份样式的 HEAD 和 GET 响应设置 <code>Content-Type: text/css</code> 和 <code>Access-Control-Allow-Origin: https://giscus.app</code> 或 <code>*</code>。子目录站点须加上站点前缀。未满足条件时自动使用透明夜色和米黄日间配色。</p>
+          </details>
+          <details id="media">
+            <summary>如何在文章里播放视频和歌单？</summary>
+            <p>分 P 从 1 开始计数。YouTube 使用视频 ID，时间以秒计。音乐卡片按需加载，在同一篇文章里可以单独关闭。</p>
+            <pre><code>{{&lt; bilibili BV1B7411m7LV 1 &gt;}}
+{{&lt; bilibili id="BV1B7411m7LV" p=1 t=30 &gt;}}
+{{&lt; youtube id="0RKpf3rK57I" start=30 loading="lazy" &gt;}}
+{{&lt; music "https://music.163.com/playlist?id=60198" &gt;}}
+{{&lt; music netease playlist 60198 &gt;}}
+{{&lt; music server="netease" type="playlist" id="60198" &gt;}}
+{{&lt; music url="music/demo.ogg" name="录音" artist="作者" &gt;}}</code></pre>
+            <p>音乐短代码也可直接使用 Spotify、Apple Music、SoundCloud 或带有 list 参数的 YouTube Music 歌单完整链接。本地音频可以放在文章同级页面包或站点 static 目录。</p>
+            <p>QQ 音乐歌单默认显示原站入口。QQ 音乐、酷狗和酷我可通过 <code>[params.music.players]</code> 指向已授权的播放器页面，参数与示例见 README。各平台决定曲目可用性。旧版浮窗、歌词等 APlayer 选项不生效。</p>
+          </details>
+          <details>
+            <summary>如何只让知道链接的人找到文章？</summary>
+            <p>在 Markdown 文件头的顶层加入 <code>hidden = true</code>。如果使用 YAML，写成 <code>hidden: true</code>。删除该行或改为 <code>false</code> 即可恢复展示。</p>
+            <p>正式构建仍会生成详情页，主题会将它从列表、分类、标签、搜索、Fore 推荐、前后篇、RSS 和站点地图中排除，并添加 <code>noindex, nofollow</code>。草稿参数 <code>draft</code> 独立生效。手写链接仍可访问，私密内容请另设访问权限。</p>
+            <p>只想从某一处移除文章？下面三项可以组合使用，<code>hidden = true</code> 始终优先。</p>
+            <ul>
+              <li><code>hiddenFromHomePage = true</code>　从首页移除，归档仍可见。</li>
+              <li><code>hiddenFromSearch = true</code>　从站内搜索移除。</li>
+              <li><code>hiddenFromSearchEngines = true</code>　添加 <code>noindex</code> 并移出站点地图，站内仍可搜索。</li>
+            </ul>
+          </details>
+        </section>
+        <section id="examples">
+          <h2>短代码实作</h2>
+          <p><strong><a href="icons/index.html">打开图标查询 ↗</a></strong>　输入名称或缩写，点击图标即可复制带反引号的 Markdown。</p>
+          <p>从一张吧台照片开始，让读者翻相册、展开提示，最后按响呼叫铃。每节都能直接试用，也能复制对应的 Markdown。示例页右上角可以切换日夜配色。</p>
+          <p><strong><a href="shortcodes/index.html">打开 Glitch_CT 短代码使用指南 ↗</a></strong></p>
+          <ul>
+            <li><a href="shortcodes/index.html#icons">行内图标</a>　Java、LaTeX、GitHub 等标志的写法与效果</li>
+            <li><a href="shortcodes/index.html#figure">图文排版</a>　figure、style、link、image、<a href="shortcodes/index.html#gallery">gallery</a></li>
+            <li><a href="shortcodes/index.html#admonition">提示与折叠</a>　admonition、<a href="shortcodes/index.html#admonition-list">admonition-list 的 12 种横幅</a></li>
+            <li><a href="shortcodes/index.html#music">音频与视频</a>　music、bilibili、youtube</li>
+            <li><a href="shortcodes/index.html#kbd">键盘快捷键</a>　<kbd>Ctrl</kbd>+<kbd class="keycap key-modifier" data-key="shift" title="Shift"><span class="key-name">Shift</span><svg class="key-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 1.5 2.5 9H7v5h6V9h4.5Z"/></svg></kbd>+<kbd>K</kbd></li>
+            <li><a href="keyboard/index.html">组合键录入</a>　<a href="keyboard/index.html#ftg">街机指令编辑器</a>　<a href="shortcodes/index.html#ftg">FTG</a></li>
+            <li><a href="shortcodes/index.html#ruby">文字与交互</a>　ruby、<a href="shortcodes/index.html#typeit">逐字打出、纠错与换句</a>、<a href="shortcodes/index.html#raw">折叠纸条</a>、<a href="shortcodes/index.html#script">用 script 插入 JavaScript</a>。点击代码栏可以折叠或展开。围栏语言名后加 <code>{collapsed=true}</code> 可让单段代码默认收起。</li>
+            <li><a href="shortcodes/index.html#tabs">选项卡</a>　用 <code>tabs</code> 和 <code>tab</code> 切换多种做法。<a href="shortcodes/index.html#steps">步骤</a> 用 <code>steps</code> 和 <code>step</code> 自动编号。</li>
+            <li><a href="shortcodes/index.html#alerts">引用提示</a>　用 <code>&gt; [!NOTE]</code> 写日夜横幅。<a href="shortcodes/index.html#mermaid">Mermaid 流程图</a> 按需加载，配色随日夜切换。设 <code>mermaid = false</code> 可只显示源码。</li>
+          </ul>
+        </section>
+        <section id="bar">
+          <h2>被炉与调酒台</h2>
+          <p>白天点一下「被炉一角」里的 Fore，它会从主栏目中挑一篇文章。点标题打开，再摸一次换一篇。推荐会跳过当前文章，一轮内不重复。切换日夜不会清掉当前页的推荐和配料。</p>
+          <p>用 <code>catName</code> 给猫改名，默认是 Fore。设 <code>enableCat = false</code> 隐藏被炉，省略时跟随 <code>enableMixer</code>。只想留下猫，可以显式启用 <code>enableCat</code> 并关闭 <code>enableMixer</code>。</p>
+          <h3>夜间调酒</h3>
+          <p>先试试 <strong>Sugar Rush</strong>。点两次红罐 Adelhyde，一次蓝罐 Pwd Delta，不开冰、陈化或烈摇，按「调制」。甜味配色生效，酒杯旁会显示酒名。点一下可以补全对白，再点一下或按 Esc 收起。</p>
+          <ul>
+            <li>点击原料罐加一份，用减号、右键或 Shift 加点击减一份。键盘聚焦罐子后可按 ↑ 和 ↓ 微调。</li>
+            <li>每格代表一份。单罐显示十格，超过十份时以数字为准。摇酒壶上限为 20 份。</li>
+            <li>「配方」可按风味筛选，选中后自动备料。基础用量不超过 10 份的调酒可选双份，选直饮立即上桌。</li>
+            <li>调制方式默认调和。点「烈摇」切换，冰与陈化分别设置。配方没对上时，酒保会端出「乱七八糟的饮品」。只有这杯酒的弹窗带故障色，收起对白就能接着调整原料。</li>
+            <li>点「重置」清空原料并还原默认配色。昼夜模式独立切换。读者的选择保存在当前浏览器。</li>
+          </ul>
+        </section>
+        <section id="radio">
+          <h2>午后电台与深夜电台</h2>
+          <p>桌面电台停靠在页脚上方。屏宽不超过 900 px 时，点导航栏的音柱图标展开。正文滚动 32 px 后电台自动收起，单独滚动歌单不会触发收起。按 Esc 或点击外部也能收起，播放不中断。</p>
+          <p>要隐藏电台和入口，在站点 <code>hugo.toml</code> 的 <code>[params]</code> 下设置 <code>enableJukebox = false</code>。</p>
+          <h3>页脚备案信息</h3>
+          <p>在站点 <code>hugo.toml</code> 已有的 <code>[params]</code> 下设置备案号。两项独立显示，可以只填一项，也可以同时填写。都留空就隐藏备案行。</p>
+          <pre><code>  icp = ""
+  icpURL = "https://beian.miit.gov.cn/"
+  moeICP = ""
+  moeICPURL = ""</code></pre>
+          <p><code>icp</code> 填完整的工信部备案号。<code>moeICP</code> 可以填带引号的数字或完整的「萌ICP备…号」。主题会自动生成<a href="https://icp.gov.moe/20190000.html">萌国备案详情页</a>链接，需要自定义地址时再填 <code>moeICPURL</code>。</p>
+          <h3>歌单与播放器</h3>
+          <p>没有音源时只有静音演示。在文件末尾添加下列歌单，每首歌重复一段。日夜分别优先用 <code>day</code> 和 <code>night</code>，缺少时用共用的 <code>tracks</code>。如要始终共用，只填最后一组。</p>
+          <pre><code>[[params.radio.night]]
+  title = "深夜选曲"
+  artist = "演奏者"
+  src = "https://example.org/night.mp3"
+[[params.radio.day]]
+  title = "午后选曲"
+  src = "https://example.org/day.mp3"
+[[params.radio.tracks]]
+  title = "日夜共用"
+  src = "https://example.org/shared.mp3"</code></pre>
+          <p>请换成你有权使用且浏览器支持的 HTTPS 音频直链、直播流或相对 <code>static/</code> 的音频路径。链接会公开，请勿嵌入密钥。音乐平台的分享页可用文章内的 <code>music</code> 短代码。使用 <code>src</code> 时，点击播放才请求音源，切换页面会停止播放。</p>
+          <p>使用网易云内嵌播放器时，把对应条目的 <code>src</code> 换成 <code>netease</code>，值填带引号的数字 ID。<code>type</code> 可填 <code>"song"</code>（默认）、<code>"playlist"</code> 或 <code>"album"</code>。展开电台后才加载播放器，在播放器内点播放，按电台的弹出键可停止并卸载。</p>
+          <p>站长可用 <code>enableMixer</code> 与 <code>enableJukebox</code> 分别控制调酒台和电台。电台需要读者主动播放。对白文案与配方数据在 <code>assets/js/quotes.js</code> 和 <code>assets/js/drinks.js</code>。</p>
+        </section>
+        <section id="catalog">
+          <h2>配方图鉴</h2>
+          <p>按红、黄、蓝、绿、浅青五罐的顺序读用量。KAR 旁的 ＊表示酒精可选，可以不放，也可以按剩余容量添加。</p>
+          <div class="filters">
+            <input type="search" id="query" aria-label="按酒名查找" placeholder="输入酒名，如 Piano">
+            <select id="flavor" aria-label="按风味筛选"><option value="">全部风味</option><option value="sweet">甜味</option><option value="sour">酸味</option><option value="spicy">辛辣</option><option value="bitter">苦味</option><option value="bubbly">气泡</option><option value="bottled">直饮</option></select>
+            <output id="count" aria-live="polite"></output>
+          </div>
+          <div class="catalog">
+            <!-- cocktails:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <g id="gc-foot">
+      <path fill="#9998df" d="M18 20h4v13h2v1h4v3H12v-3h4v-1h2z"/>
+      <path fill="#defaff" d="M19 21h2v13h3v1h3v1H13v-1h3v-1h3z"/>
+      <path fill="#fff" d="M19 26h1v7h-1zm-6 9h4v1h-4z"/>
+      <path fill="currentColor" opacity=".6" d="M20 23h1v5h-1zm-3 12h6v1h-6z"/>
+    </g>
+    <g id="gc-martini">
+      <use href="#gc-foot"/>
+      <path fill="#a3c1f5" d="M5 9h30v3h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-6v-2h-2v-2h-2v-2h-2v-2H9v-2H7v-2H5z"/>
+      <path fill="#373855" d="M7 10h26v2h-2v2h-2v2H11v-2H9v-2H7z"/>
+      <path fill="currentColor" d="M9 13h22v1h-2v2h-2v2h-2v2h-2v2h-2v1h-2v-1h-2v-2h-2v-2h-2v-2h-2v-2H9z"/>
+      <path fill="var(--depth)" d="M15 18h10v2h-2v2h-2v1h-2v-1h-2v-2h-2z"/>
+      <path fill="var(--fizz)" d="M9 13h22v1H9zm11 3h2v1h-2zm3-1h1v1h-1z"/>
+      <path fill="#fff" d="M5 9h28v1H5zm1 2h2v1H6zm2 2h2v1H8zm4 1h3v2h-3zm3 2h2v2h-2zm4 4h1v1h-1z"/>
+    </g>
+    <g id="gc-coupe">
+      <use href="#gc-foot"/>
+      <path fill="#accafa" d="M6 12h28v5h-1v2h-2v2h-3v2h-4v1h-8v-1h-4v-2H9v-2H7v-2H6z"/>
+      <path fill="#3e4162" d="M7 13h26v4H7z"/>
+      <path fill="currentColor" d="M8 15h24v3h-2v2h-3v2H13v-2h-3v-2H8z"/>
+      <path fill="var(--depth)" d="M11 19h16v-1h4v1h-1v1h-3v2H13v-2h-2z"/>
+      <path fill="var(--fizz)" d="M8 15h24v1H8zm13 2h2v1h-2zm3 2h1v1h-1z"/>
+      <path fill="#fff" d="M6 12h26v1H6zm1 2h1v3H7zm2 4h1v1H9zm2-2h3v2h-3zm3 3h2v1h-2z"/>
+    </g>
+    <g id="gc-wine">
+      <use href="#gc-foot"/>
+      <path fill="#a7bdf0" d="M12 7h16v5h1v4h1v5h-1v2h-2v2h-4v1h-6v-1h-4v-2h-2v-2h-1v-5h1v-4h1z"/>
+      <path fill="#333051" d="M13 8h14v5h1v5H12v-5h1z"/>
+      <path fill="currentColor" d="M12 14h16v3h1v3h-1v2h-2v2H14v-2h-2v-2h-1v-3h1z"/>
+      <path fill="var(--depth)" d="M13 21h7v-1h5v-2h3v4h-2v2H14v-2h-1z"/>
+      <path fill="var(--fizz)" d="M12 14h16v1H12zm10 2h2v1h-2zm-2 2h1v1h-1z"/>
+      <path fill="#fff" d="M12 7h15v1H12zm2 2h1v4h-1zm-1 6h2v5h-2zm2 6h2v1h-2zm11-9h1v6h-1z"/>
+    </g>
+    <g id="gc-flute">
+      <use href="#gc-foot"/>
+      <path fill="#b1c6fc" d="M14 5h12v13h-1v3h-2v2h-6v-2h-2v-3h-1z"/>
+      <path fill="#372e53" d="M15 6h10v5H15z"/>
+      <path fill="currentColor" d="M15 9h10v8h-1v3h-2v2h-4v-2h-2v-3h-1z"/>
+      <path fill="var(--depth)" d="M16 16h5v-1h3v5h-2v2h-4v-2h-2z"/>
+      <path fill="var(--fizz)" d="M15 9h10v1H15zm5 2h2v2h-2zm-1 3h1v1h-1zm2 3h1v1h-1z"/>
+      <path fill="#fff" d="M14 5h11v1H14zm2 2h1v9h-1zm1 10h1v2h-1zm6-5h1v3h-1z"/>
+    </g>
+    <g id="gc-tulip">
+      <use href="#gc-foot"/>
+      <path fill="#a6b9ed" d="M11 8h18v3h-2v4h1v3h2v7h-2v3h-3v2H15v-2h-3v-3h-2v-7h2v-3h1v-4h-2z"/>
+      <path fill="#302945" d="M12 9h16v1h-2v5H14v-5h-2z"/>
+      <path fill="currentColor" d="M14 12h12v4h1v3h2v5h-2v3h-3v2h-8v-2h-3v-3h-2v-5h2v-3h1z"/>
+      <path fill="var(--depth)" d="M11 22h5v1h7v-1h5v2h-1v3h-3v2h-8v-2h-3v-3h-2z"/>
+      <path fill="var(--fizz)" d="M14 12h12v2H14zm1 3h11v1H15zm4 5h2v2h-2zm2-3h2v1h-2z"/>
+      <path fill="#fff" d="M11 8h17v1H11zm4 2h2v5h-2zm-2 8h2v5h-2zm2 6h2v2h-2zm10-7h1v3h-1z"/>
+    </g>
+    <g id="gc-highball">
+      <path fill="#adc4f5" d="M11 9h18v25h-1v2H12v-2h-1z"/>
+      <path fill="#353259" d="M12 10h16v6H12z"/>
+      <path fill="currentColor" d="M12 14h16v18H12z"/>
+      <path fill="var(--depth)" d="M12 25h7v-1h4v-1h5v9H12z"/>
+      <path fill="var(--fizz)" d="M12 14h16v2H12zm7 5h2v1h-2zm4 3h1v1h-1zm-5 8h4v1h-4z"/>
+      <path fill="#fff" d="M11 9h17v1H11zm2 3h2v12h-2zm0 14h2v3h-2zm13-10h1v6h-1zM12 33h11v1H12z"/>
+    </g>
+    <g id="gc-rocks">
+      <path fill="#abb7ec" d="M8 16h24v5h-1v7h-1v6h-1v2H11v-2h-1v-6H9v-7H8z"/>
+      <path fill="#3b385b" d="M9 17h22v4H9z"/>
+      <path fill="currentColor" d="M10 20h20v7h-1v5H11v-5h-1z"/>
+      <path fill="var(--depth)" d="M11 27h10v-1h5v-1h3v7H11z"/>
+      <path fill="var(--fizz)" d="M10 20h20v1H10zm8 9h2v1h-2zm7-2h1v1h-1z"/>
+      <path fill="#fff" d="M8 16h22v1H8zm2 3h1v7h-1zm2 4h2v6h-2zm2 7h2v1h-2zm13-9h1v4h-1zm-16 12h15v1H11z"/>
+    </g>
+    <g id="gc-beer">
+      <path fill="#9da9dd" d="M24 14h9v2h2v12h-2v2h-9v-4h7v-8h-7z"/>
+      <path fill="#fff" d="M26 14h7v1h-7zm7 3h1v7h-1z"/>
+      <path fill="#cfe5fb" d="M7 11h21v23h-1v2H8v-2H7z"/>
+      <path fill="currentColor" d="M9 12h17v20H9z"/>
+      <path fill="var(--depth)" d="M9 20h2v11h2V20h2v10h4V19h1v12h3V18h3v14H9z"/>
+      <path fill="var(--fizz)" d="M16 18h2v2h-2zm6 7h1v2h-1zm-6 2h1v1h-1zm-4-5h1v1h-1z"/>
+      <path fill="#fff" d="M8 15h1v15H8zm2 2h2v10h-2zm4 0h1v4h-1zm8 3h1v5h-1zM8 33h17v1H8z"/>
+    </g>
+    <g id="gc-bottle">
+      <path fill="#adbaf3" d="M16 4h8v9h2v2h2v2h2v17h-2v2H12v-2h-2V17h2v-2h2v-2h2z"/>
+      <path fill="var(--depth)" d="M17 6h6v8h2v2h2v2h2v15h-2v2H13v-2h-2V18h2v-2h2v-2h2z"/>
+      <path fill="currentColor" d="M17 10h5v5h2v2h2v2h1v12h-2v2H13v-2h-1V19h2v-2h2v-2h1z"/>
+      <path fill="var(--fizz)" d="M15 3h10v4H15zm-1 17h12v9H14z"/>
+      <path fill="#f8ffff" d="M16 3h5v1h-5zm2 4h1v7h-1zm-4 10h2v2h-2zm-2 3h1v9h-1zm3 12h4v1h-4z"/>
+      <path fill="var(--depth)" d="M19 21h2v2h2v3h-2v2h-2v-2h-2v-3h2z"/>
+    </g>
+    <g id="gc-teacup">
+      <path fill="#d79550" d="M28 17h6v2h2v5h-2v2h-6v-2h4v-2h1v-3h-5zM5 32h30v2h-3v1h-4v1H12v-1H8v-1H5z"/>
+      <path fill="#f8dfbf" d="M7 15h24v8h-1v3h-2v2h-3v3H13v-3h-3v-2H8v-3H7zM5 32h29v1H5z"/>
+      <path fill="currentColor" d="M8 16h22v2H8zm1 5h20v2H9zm2 5h16v1H11zm2 4h12v2H13z"/>
+      <path fill="var(--depth)" d="M25 18h5v5h-1v3h-2v2h-4v-2h1v-3h1z"/>
+      <path fill="#fff" d="M9 18h3v6H9zm3 6h2v2h-2zm3-5h2v1h-2z"/>
+      <path fill="#ffe9dd" opacity=".82" d="M14 13v-3h-2V7h2V5h1v3h-1v1h2v4zm8 0v-3h-2V6h2V3h1v4h-1v2h2v4z"/>
+    </g>
+    <g id="gc-slice">
+      <path fill="currentColor" d="M3 0h6v1h2v2h1v6h-1v2H9v1H3v-1H1V9H0V3h1V1h2z"/>
+      <path fill="#fff4c1" d="M3 1h6v1h1v1h1v6h-1v1H9v1H3v-1H2V9H1V3h1V2h1z"/>
+      <path fill="currentColor" d="M4 2h2v3H5V4H4V3H3V2zm3 0h1v1h2v1H9v1H7zM2 4h1v1h1v1H2zm0 3h3v1H4v1H3V8H2zm4 0h1v3H5V9h1zm2-1h2v3H9V8H8z"/>
+    </g>
+    <g id="gc-cherry">
+      <path fill="#6df0ab" d="M3 7V3h2V1h4v1H6v2H5v3z"/>
+      <path fill="#ab235e" d="M2 5h4v1h1v5H6v1H1v-1H0V6h2z"/>
+      <path fill="#ff3763" d="M1 6h5v3H5v1H1z"/>
+      <path fill="#fff9ed" d="M1 7h2v1H1z"/>
+    </g>
+    <g id="gc-ice">
+      <path fill="#cefbff" opacity=".7" d="M0 1h5V0h2v5H6v2H1V6H0z"/>
+      <path fill="#948add" opacity=".5" d="M1 5h4V4h1V2h1v4H6v1H1z"/>
+      <path fill="#fff" d="M0 1h5v1H1v3H0z"/>
+    </g>
+    <g id="gc-foam">
+      <path fill="#ffe7bf" d="M0 4h2V2h4V1h3V0h5v1h4v2h4v1h2v5h-3v2h-3V9H7v4H4V9H0z"/>
+      <path fill="#fffdfa" d="M1 4h2V3h4V2h3V1h4v1h3v2h4v1h2v2h-5V6h-6v2H8V7H5v3H4V7H1z"/>
+    </g>
+    <g id="gc-straw">
+      <path fill="#fff5df" d="M0 0h6v2H4v2H2v12H0V3h2V2H0z"/>
+      <path fill="#ff486d" d="M4 0h2v2H4zM0 4h2v2H0zm0 4h2v2H0zm0 4h2v2H0z"/>
+    </g>
+    <path id="gc-star" fill="currentColor" d="M4 0h2v3h4v1H9v1H8v1H7v2h1v2H6V9H4v1H2V8h1V6H2V5H1V4H0V3h4z"/>
+    <path id="gc-mint" fill="#56eaae" d="M0 2h5v1h2v3h1V2h2V0h4v4h-2v2h-2v3H8V7H4V6H2V4H0z"/>
+    <path id="gc-key" fill="#fff" d="M0 0h16v6H0z"/>
+    <path id="gc-keys" fill="#292143" d="M2 0h2v4H3v2H2zm3 0h2v4H6v2H5zm5 0h2v4h-1v2h-1zm3 0h2v4h-1v2h-1z"/>
+    <path id="gc-bubbles" fill="#fffde6" d="M1 0h1v1H1zm3 3h2v2H4zM0 6h1v1H0zm3 3h1v1H3z"/>
+    <path id="gc-spark" fill="#ffefba" d="M2 0h1v2h2v1H3v2H2V3H0V2h2z"/>
+  </defs></svg>
+<article data-flavor="sour"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#68de71;--depth:#239d6c;--fizz:#cbff77"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-rocks"/><use href="#gc-ice" x="12" y="17"/><use href="#gc-ice" x="20" y="20"/><use href="#gc-slice" x="23" y="8" color="#a3e63a"/></svg><div><h3>Bad Touch</h3><small>酸味 · 加冰 · 调和</small></div><div class="parts"><span>ADE <b>0</b></span><span>BRO <b>2</b></span><span>DEL <b>2</b></span><span>FLA <b>2</b></span><span>KAR <b>4</b></span></div></article>
+<article data-flavor="bubbly"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#ffb725;--depth:#dc681b;--fizz:#fff3b4"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-beer"/><use href="#gc-foam" x="5" y="4"/></svg><div><h3>Beer</h3><small>气泡 · 调和</small></div><div class="parts"><span>ADE <b>1</b></span><span>BRO <b>2</b></span><span>DEL <b>1</b></span><span>FLA <b>2</b></span><span>KAR <b>4</b></span></div></article>
+<article data-flavor="spicy"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#ed3856;--depth:#a91546;--fizz:#ff7749"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-highball"/><use href="#gc-mint" x="4" y="4"/><use href="#gc-straw" x="23" y="2"/><use href="#gc-ice" x="16" y="13"/></svg><div><h3>Bleeding Jane</h3><small>辛辣 · 烈摇</small></div><div class="parts"><span>ADE <b>0</b></span><span>BRO <b>1</b></span><span>DEL <b>3</b></span><span>FLA <b>3</b></span><span>KAR <b>0</b></span></div></article>
+<article data-flavor="spicy"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#f89845;--depth:#dd3e58;--fizz:#ffe58e"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-wine"/><use href="#gc-ice" x="18" y="11"/><use href="#gc-mint" x="22" y="2"/><use href="#gc-cherry" x="22" y="3"/></svg><div><h3>Bloom Light</h3><small>辛辣 · 加冰 · 陈化 · 调和</small></div><div class="parts"><span>ADE <b>4</b></span><span>BRO <b>0</b></span><span>DEL <b>1</b></span><span>FLA <b>2</b></span><span>KAR <b>3</b></span></div></article>
+<article data-flavor="sweet"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#4fcfff;--depth:#5661ec;--fizz:#b3fff9"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-flute"/><use href="#gc-bubbles" x="18" y="1"/><use href="#gc-star" x="22" y="3" color="#f7f3ff"/></svg><div><h3>Blue Fairy</h3><small>甜味 · 陈化 · 调和</small></div><div class="parts"><span>ADE <b>4</b></span><span>BRO <b>0</b></span><span>DEL <b>0</b></span><span>FLA <b>1</b></span><span>KAR <b>＊</b></span></div></article>
+<article data-flavor="sweet"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#f2c05d;--depth:#dc643b;--fizz:#fff4b6"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-martini"/><path fill="#ffdf9d" d="M13 17h2v-2h2v-2h2v-2h2V9h2V7h2V5h2V3h2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2z"/><path fill="#bad94c" d="M18 8h5v1h1v4h-1v1h-5v-1h-1V9h1z"/><path fill="#ee7254" d="M20 10h2v2h-2z"/></svg><div><h3>Brandtini</h3><small>甜味 · 陈化 · 调和</small></div><div class="parts"><span>ADE <b>6</b></span><span>BRO <b>0</b></span><span>DEL <b>3</b></span><span>FLA <b>0</b></span><span>KAR <b>1</b></span></div></article>
+<article data-flavor="bubbly"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#439bff;--depth:#4540d9;--fizz:#71fbff"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-coupe"/><use href="#gc-ice" x="16" y="10"/><use href="#gc-slice" x="24" y="4" color="#ffbb35"/></svg><div><h3>Cobalt Velvet</h3><small>气泡 · 加冰 · 调和</small></div><div class="parts"><span>ADE <b>2</b></span><span>BRO <b>0</b></span><span>DEL <b>0</b></span><span>FLA <b>3</b></span><span>KAR <b>5</b></span></div></article>
+<article data-flavor="sour"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#b8e842;--depth:#40a761;--fizz:#fcff92"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-highball"/><use href="#gc-slice" x="5" y="4" color="#c1ef5b"/><use href="#gc-bubbles" x="20" y="8"/></svg><div><h3>Crevice Spike</h3><small>酸味 · 烈摇</small></div><div class="parts"><span>ADE <b>0</b></span><span>BRO <b>0</b></span><span>DEL <b>2</b></span><span>FLA <b>4</b></span><span>KAR <b>＊</b></span></div></article>
+<article data-flavor="sour"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#ffa1d5;--depth:#aa6bea;--fizz:#fff0d0"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-tulip"/><use href="#gc-foam" x="8" y="4"/><use href="#gc-cherry" x="21"/></svg><div><h3>Fluffy Dream</h3><small>酸味 · 陈化 · 调和</small></div><div class="parts"><span>ADE <b>3</b></span><span>BRO <b>0</b></span><span>DEL <b>3</b></span><span>FLA <b>0</b></span><span>KAR <b>＊</b></span></div></article>
+<article data-flavor="bubbly"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#ffd973;--depth:#ed884d;--fizz:#fff497"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-flute"/><use href="#gc-bubbles" x="16" y="1"/><use href="#gc-bubbles" x="24" y="2"/></svg><div><h3>Fringe Weaver</h3><small>气泡 · 陈化 · 调和</small></div><div class="parts"><span>ADE <b>1</b></span><span>BRO <b>0</b></span><span>DEL <b>0</b></span><span>FLA <b>0</b></span><span>KAR <b>9</b></span></div></article>
+<article data-flavor="bubbly"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#8eece7;--depth:#539de0;--fizz:#edfff3"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-highball"/><use href="#gc-foam" x="8" y="5"/><use href="#gc-bubbles" x="17" y="19"/></svg><div><h3>Frothy Water</h3><small>气泡 · 陈化 · 调和</small></div><div class="parts"><span>ADE <b>1</b></span><span>BRO <b>1</b></span><span>DEL <b>1</b></span><span>FLA <b>1</b></span><span>KAR <b>0</b></span></div></article>
+<article data-flavor="bitter"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#cc6852;--depth:#732d3e;--fizz:#ffc57d"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-beer"/><use href="#gc-cherry" x="9" y="2"/><use href="#gc-straw" x="21" y="4"/></svg><div><h3>Grizzly Temple</h3><small>苦味 · 烈摇</small></div><div class="parts"><span>ADE <b>3</b></span><span>BRO <b>3</b></span><span>DEL <b>3</b></span><span>FLA <b>0</b></span><span>KAR <b>1</b></span></div></article>
+<article data-flavor="bitter"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#eb7832;--depth:#a13226;--fizz:#ffc242"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-rocks"/><use href="#gc-slice" x="7" y="8" color="#f07e30"/><use href="#gc-cherry" x="23" y="9"/></svg><div><h3>Gut Punch</h3><small>苦味 · 陈化 · 调和</small></div><div class="parts"><span>ADE <b>0</b></span><span>BRO <b>5</b></span><span>DEL <b>0</b></span><span>FLA <b>1</b></span><span>KAR <b>＊</b></span></div></article>
+<article data-flavor="spicy"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#ff6732;--depth:#d63041;--fizz:#ffce44"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-tulip"/><use href="#gc-slice" x="5" y="3" color="#ffa23b"/><use href="#gc-straw" x="22" y="2"/></svg><div><h3>Marsblast</h3><small>辛辣 · 烈摇</small></div><div class="parts"><span>ADE <b>0</b></span><span>BRO <b>6</b></span><span>DEL <b>1</b></span><span>FLA <b>4</b></span><span>KAR <b>2</b></span></div></article>
+<article data-flavor="sour"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#b0dbff;--depth:#657adc;--fizz:#ebfff9"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-highball"/><use href="#gc-ice" x="14" y="12"/><use href="#gc-ice" x="20" y="17"/><use href="#gc-mint" x="18" y="3"/></svg><div><h3>Mercuryblast</h3><small>酸味 · 加冰 · 烈摇</small></div><div class="parts"><span>ADE <b>1</b></span><span>BRO <b>1</b></span><span>DEL <b>3</b></span><span>FLA <b>3</b></span><span>KAR <b>2</b></span></div></article>
+<article data-flavor="sweet"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#e294ff;--depth:#8252dd;--fizz:#ffd8f7"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-wine"/><use href="#gc-ice" x="16" y="13"/><path fill="#ffefa2" d="M24 2h4v1h-2v2h-1v3h2v2h4V9h2v2h-2v1h-7v-1h-2V9h-1V5h1V3h2z"/></svg><div><h3>Moonblast</h3><small>甜味 · 加冰 · 烈摇</small></div><div class="parts"><span>ADE <b>6</b></span><span>BRO <b>0</b></span><span>DEL <b>1</b></span><span>FLA <b>1</b></span><span>KAR <b>2</b></span></div></article>
+<article data-flavor="sour"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#8979e9;--depth:#493c9f;--fizz:#ccc0fe"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-rocks"/><use href="#gc-ice" x="18" y="13"/><use href="#gc-key" x="12" y="24"/><use href="#gc-keys" x="12" y="24"/></svg><div><h3>Piano Man</h3><small>酸味 · 加冰 · 调和</small></div><div class="parts"><span>ADE <b>2</b></span><span>BRO <b>3</b></span><span>DEL <b>5</b></span><span>FLA <b>5</b></span><span>KAR <b>3</b></span></div></article>
+<article data-flavor="sweet"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#fe6590;--depth:#ae376c;--fizz:#ffdaad"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-coupe"/><use href="#gc-cherry" x="25" y="3"/><use href="#gc-key" x="12" y="14"/><use href="#gc-keys" x="12" y="14"/></svg><div><h3>Piano Woman</h3><small>甜味 · 陈化 · 调和</small></div><div class="parts"><span>ADE <b>5</b></span><span>BRO <b>5</b></span><span>DEL <b>2</b></span><span>FLA <b>3</b></span><span>KAR <b>3</b></span></div></article>
+<article data-flavor="bitter"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#de833c;--depth:#9c3e36;--fizz:#ffba5e"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-highball"/><path fill="#ffe485" d="M21 12h4v2h-1v4h-1v4h-1v4h-2v-4h1v-4h1v-4h-1zM20 5h7v6h-7z"/></svg><div><h3>Pile Driver</h3><small>苦味 · 调和</small></div><div class="parts"><span>ADE <b>0</b></span><span>BRO <b>3</b></span><span>DEL <b>0</b></span><span>FLA <b>3</b></span><span>KAR <b>4</b></span></div></article>
+<article data-flavor="sweet"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#fc87c8;--depth:#ac39b1;--fizz:#ffcbeb"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-martini"/><use href="#gc-star" x="23" y="3" color="#fff37b"/><use href="#gc-bubbles" x="11" y="2"/></svg><div><h3>Sparkle Star</h3><small>甜味 · 陈化 · 调和</small></div><div class="parts"><span>ADE <b>2</b></span><span>BRO <b>0</b></span><span>DEL <b>1</b></span><span>FLA <b>0</b></span><span>KAR <b>＊</b></span></div></article>
+<article data-flavor="sweet"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#ff558e;--depth:#c7266c;--fizz:#ffafa0"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-tulip"/><use href="#gc-straw" x="23" y="1"/><use href="#gc-slice" x="5" y="4" color="#ffc136"/><use href="#gc-cherry" x="15" y="2"/></svg><div><h3>Sugar Rush</h3><small>甜味 · 调和</small></div><div class="parts"><span>ADE <b>2</b></span><span>BRO <b>0</b></span><span>DEL <b>1</b></span><span>FLA <b>0</b></span><span>KAR <b>＊</b></span></div></article>
+<article data-flavor="bitter"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#ffc138;--depth:#f38329;--fizz:#ffed8c"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-coupe"/><use href="#gc-foam" x="8" y="6"/><use href="#gc-slice" x="22" y="3" color="#ffaa2f"/></svg><div><h3>Sunshine Cloud</h3><small>苦味 · 加冰 · 烈摇</small></div><div class="parts"><span>ADE <b>2</b></span><span>BRO <b>2</b></span><span>DEL <b>0</b></span><span>FLA <b>0</b></span><span>KAR <b>＊</b></span></div></article>
+<article data-flavor="bitter"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#bd644b;--depth:#78343e;--fizz:#efae69"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-rocks"/><use href="#gc-ice" x="12" y="18"/><use href="#gc-ice" x="20" y="15"/><use href="#gc-ice" x="22" y="22"/></svg><div><h3>Suplex</h3><small>苦味 · 加冰 · 调和</small></div><div class="parts"><span>ADE <b>0</b></span><span>BRO <b>4</b></span><span>DEL <b>0</b></span><span>FLA <b>3</b></span><span>KAR <b>3</b></span></div></article>
+<article data-flavor="sour"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#50dfc2;--depth:#257cc6;--fizz:#c6fbe9"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-wine"/><use href="#gc-star" x="15" y="13" color="#fff08e"/><use href="#gc-mint" x="6" y="2"/></svg><div><h3>Zen Star</h3><small>酸味 · 加冰 · 调和</small></div><div class="parts"><span>ADE <b>4</b></span><span>BRO <b>4</b></span><span>DEL <b>4</b></span><span>FLA <b>4</b></span><span>KAR <b>4</b></span></div></article>
+<article data-flavor="sour"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#f47a30;--depth:#e24721;--fizz:#ffda3a"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/>
+    <use href="#gc-highball"/>
+    <path fill="#55223b" d="M13 16h14v2H13zm1 3h4v2h-4zm8 0h4v2h-4zm-3 1h2v4h2v2h-6v-2h2zm-3 8h8v2h-8z"/>
+    <path fill="#ff582f" d="M11 11V6h2v2h2V5h2V3h3V0h2v4h2v4h2V5h2v7h-2v2H13v-3z"/>
+    <path fill="#ffd84a" d="M15 13V9h2v1h2V7h2V5h1v5h3v3z"/>
+    <path fill="#fffeda" d="M19 13v-2h2v-2h1v4z"/>
+  </svg><div><h3>Flaming Moai</h3><small>隐藏 · 酸味 · 调和</small></div><div class="parts"><span>ADE <b>1</b></span><span>BRO <b>1</b></span><span>DEL <b>2</b></span><span>FLA <b>3</b></span><span>KAR <b>5</b></span></div></article>
+<article data-flavor="bottled"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#b14a6a;--depth:#5a2446;--fizz:#ffca80"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-bottle"/><path fill="#edbd81" d="M13 2h3V1h3v1h3V1h4v2h1v4h4v2H9V7h4z"/><path fill="#491e3f" d="M13 5h14v2H13z"/></svg><div><h3>A Fedora</h3><small>直饮</small></div><div class="parts">直接上桌</div></article>
+<article data-flavor="bottled"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#d2853f;--depth:#cfa588;--fizz:#ffd898"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-teacup"/><use href="#gc-mint" x="23" y="9"/></svg><div><h3>Mulan Tea</h3><small>直饮</small></div><div class="parts">直接上桌</div></article>
+<article data-flavor="bottled"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#bd642e;--depth:#682a35;--fizz:#ffca65"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-bottle" transform="translate(-5 9) scale(1.25 .75)"/><path fill="#4a2243" d="M10 24h20v6H10z"/><path fill="#f9e6aa" d="M13 26h14v2H13z"/></svg><div><h3>Rum</h3><small>直饮</small></div><div class="parts">直接上桌</div></article>
+<article data-flavor="bottled"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#42ca78;--depth:#125d45;--fizz:#e5ff8f"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-bottle"/><use href="#gc-mint" x="20" y="9"/><use href="#gc-star" x="15" y="19" color="#125d45"/></svg><div><h3>Absinthe</h3><small>直饮</small></div><div class="parts">直接上桌</div></article>
+<!-- cocktails:end -->
+          </div>
+        </section>
+        <section id="faq">
+          <h2>常见问题</h2>
+          <details><summary>首页没有文章或找不到搜索按钮</summary><p>检查文章未标记为草稿，发布日期没有晚于构建时间。将站点顶层的 <code>mainSections</code> 指向真实目录，例如 <code>['posts', 'notes']</code>。首页输出必须含 JSON，构建后检查 <code>index.json</code>，通过本地 HTTP 服务或部署网址打开，再按 Ctrl / ⌘ + K 搜索。</p></details>
+          <details><summary>日夜模式如何跟随系统？</summary><p>日夜模式跟随系统配色，系统切换时页面会同步更新。点击导航栏的太阳或月亮可在当前标签页临时切换，再点一次就恢复跟随。系统配色改变时，临时选择也会自动结束。扫描线由 <code>enableCRT</code> 控制。</p></details>
+          <details><summary>子路径部署后样式或图片失效</summary><p>确保 <code>baseURL</code> 包含完整子路径和末尾斜线，例如 <code>https://example.org/blog/</code>。站点图标和首图配置使用相对路径，不加开头的斜线。检查 Hugo 使用了 Extended 版本。</p></details>
+          <details><summary>如何分别发布博客和本手册</summary><p>博客在站点根目录运行 <code>hugo --minify</code> 并部署生成的 public 目录。手册已经是独立静态文件。推送主题仓库后，可按 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Pages 官方说明</a>选择发布分支的 <code>/docs</code> 目录。两者使用不同的发布源。</p></details>
+        </section>
+      </div>
+    </div>
+    <footer>GlitchCT　/　非官方主题手册 <a href="#top">回到顶部 ↑</a></footer>
+  </main>
+</body>
+</html>

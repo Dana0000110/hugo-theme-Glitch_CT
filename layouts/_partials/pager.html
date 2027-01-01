@@ -1,0 +1,17 @@
+{{- /* Initialize once, before head and body, using the same filtered collection. */ -}}
+{{- $pager := false -}}
+{{- if or .IsHome .IsSection (eq .Kind "term") -}}
+  {{- $pages := partial "public-pages.html" .Pages -}}
+  {{- $limits := (partialCached "config/site.html" site site.Language.Lang).limits -}}
+  {{- $limit := $limits.archivepagesize -}}
+  {{- if .IsHome -}}
+    {{- $pages = where (partial "posts.html" .) "Params.hiddenFromHomePage" "ne" true -}}
+    {{- $limit = $limits.homepagesize -}}
+  {{- end -}}
+  {{- if gt $limit 0 -}}
+    {{- $pager = .Paginate $pages $limit -}}
+  {{- else -}}
+    {{- $pager = .Paginate $pages -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pager -}}

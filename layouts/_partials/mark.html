@@ -1,0 +1,11 @@
+{{- $aliases := resources.Get "marks/aliases.json" | transform.Unmarshal -}}
+{{- $key := index $aliases . | default . -}}
+{{- $catalog := partialCached "mark-catalog.html" "local" -}}
+{{- with index $catalog $key -}}
+  <svg class="gc-mark gc-mark-{{ $key }}" role="img" aria-label="{{ .label }}" viewBox="{{ .box | default "0 0 24 24" }}" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <title>{{ .label }}</title>
+    {{- range .paths -}}
+      <path d="{{ .d }}"{{ if .evenodd }} fill-rule="evenodd"{{ end }}{{ with .color }} fill="{{ . }}"{{ end }}/>
+    {{- end -}}
+  </svg>
+{{- end -}}

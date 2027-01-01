@@ -1,0 +1,37 @@
+{{- /* Tokenize the text once at build time. Keep named keys intact and preserve
+       separators so the displayed combination can still be copied as text. */ -}}
+{{- $text := strings.TrimSpace (string .) -}}
+{{- $tokens := findRE `(?i)\b(?:page[ \t]+(?:up|down)|(?:caps|num|scroll)[ \t]+lock|print[ \t]+screen|space[ \t]+bar|context[ \t]+menu|arrow[ \t]+(?:left|right|up|down))\b|[ \t]*[+＋][ \t]*|\s+|[⌘⇧⌥⌃↑↓←→↵⏎⇥↹⌫⌦⊞⇪␣]|[^+＋\s⌘⇧⌥⌃↑↓←→↵⏎⇥↹⌫⌦⊞⇪␣]+` $text -}}
+{{- $names := dict
+  "shift" "Shift" "⇧" "Shift" "上档" "Shift" "换挡" "Shift"
+  "enter" "Enter" "return" "Enter" "↵" "Enter" "⏎" "Enter" "回车" "Enter" "回车键" "Enter"
+  "tab" "Tab" "⇥" "Tab" "↹" "Tab" "制表" "Tab" "制表键" "Tab"
+  "backspace" "Backspace" "⌫" "Backspace" "退格" "Backspace" "退格键" "Backspace"
+  "win" "Win" "windows" "Win" "winkey" "Win" "⊞" "Win" "徽标键" "Win"
+  "caps lock" "Caps Lock" "capslock" "Caps Lock" "⇪" "Caps Lock" "大写锁定" "Caps Lock"
+  "space" "Space" "space bar" "Space" "spacebar" "Space" "空格" "Space" "空格键" "Space" "␣" "Space"
+-}}
+{{- $combo := gt (len $tokens) 1 -}}
+{{- if $combo -}}<kbd class="key-combo">{{- end -}}
+{{- $expectKey := true -}}
+{{- range $index, $token := $tokens -}}
+  {{- $value := strings.TrimSpace $token -}}
+  {{- $plus := in (slice "+" "＋") $value -}}
+  {{- if or (not $value) (and $plus (not $expectKey) (lt (add $index 1) (len $tokens))) -}}
+    <span>{{ $token }}</span>
+    {{- $expectKey = true -}}
+  {{- else -}}
+    {{- $key := lower (replaceRE `[ \t]+` " " $value) -}}
+    {{- $name := index $names $key | default "" -}}
+    {{- $modifier := or (in (slice "Shift" "Win") $name) (in (slice "ctrl" "control" "alt" "option" "cmd" "command" "super" "meta" "fn" "⌘" "⌥" "⌃") $key) -}}
+    <kbd class="keycap{{ if $modifier }} key-modifier{{ end }}"{{ with $name }} data-key="{{ . | anchorize }}" title="{{ . }}"{{ end }}>
+      {{- if $name -}}
+        <span class="key-name">{{ $token }}</span>{{ partialCached "key-icon.html" $name $name | strings.TrimSpace | safeHTML }}
+      {{- else -}}
+        {{ $token }}
+      {{- end -}}
+    </kbd>
+    {{- $expectKey = false -}}
+  {{- end -}}
+{{- end -}}
+{{- if $combo -}}</kbd>{{- end -}}

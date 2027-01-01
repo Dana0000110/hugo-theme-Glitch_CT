@@ -1,0 +1,9 @@
+{{- /* Recount after excluding hidden posts, and omit now-empty terms. */ -}}
+{{- $terms := slice -}}
+{{- range .Alphabetical -}}
+  {{- $count := len (partial "public-pages.html" .Pages) -}}
+  {{- if and $count (not .Page.Params.hidden) -}}
+    {{- $terms = $terms | append (dict "Page" .Page "Count" $count) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (sort $terms "Count" "desc") -}}

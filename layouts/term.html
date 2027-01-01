@@ -1,0 +1,22 @@
+{{ define "main" }}
+  {{ $pages := partial "public-pages.html" .Pages }}
+  {{ $pager := .Paginator }}
+  {{ $first := eq $pager.PageNumber 1 }}
+  <section data-log-layout="{{ if and $first (eq (.Param "archiveView") "years") }}years{{ else }}cards{{ end }}"{{ if not $first }} data-years-url="{{ .RelPermalink }}?view=years"{{ end }}>
+    <header class="archive-heading">
+      {{- with .Parent }}
+        <a class="archive-kicker" href="{{ .RelPermalink }}" {{ if eq .Title "Tags" }}data-i18n="nav_tags"{{ else if eq .Title "Categories" }}data-i18n="nav_categories"{{ end }}>{{ .LinkTitle }}</a>
+      {{- end }}
+      <h1><span aria-hidden="true">#</span>{{ .Title }}</h1>
+      {{ partial "view-switch.html" (len $pages) }}
+    </header>
+    {{- with .Content }}
+      <div class="cyber-prose archive-note">{{ . }}</div>
+    {{- end }}
+    {{ if $first }}{{ partial "year-list.html" $pages }}{{ end }}
+    <div class="archive-cards">
+      {{ partial "log-feed.html" $pager.Pages }}
+      {{ partial "pagination.html" $pager }}
+    </div>
+  </section>
+{{ end }}
