@@ -95,6 +95,9 @@ export function initSidebar({ playClickBlip, playMixChord, getLang }) {
     const items = find('#recipeItems');
     const filter = find('#recipeFlavor');
     const double = find('#recipeDouble');
+    const reference = find('#recipeReference');
+    const fillButton = find('#recipeFill');
+    const unpin = find('#recipeUnpin');
     const popup = find('#drinkPopup');
     const advance = find('#drinkAdvance');
     const close = find('#drinkClose');
@@ -110,6 +113,9 @@ export function initSidebar({ playClickBlip, playMixChord, getLang }) {
       bitter: ['苦味', 'Bitter'], bubbly: ['气泡', 'Bubbly'], bottled: ['直饮', 'Bottled']
     };
     let doubled = false;
+    // Snapshot the serving size too. Browsing or resetting the shaker never edits the reference.
+    let pinned;
+    let bottle;
     let served;
     let notice;
     let timer;
@@ -184,8 +190,7 @@ export function initSidebar({ playClickBlip, playMixChord, getLang }) {
       popup.hidden = true;
       covered.forEach(group => { group.inert = false; });
       if (restoreFocus) {
-        const trigger = served.special ? recipesButton : mixerButton;
-        trigger.focus({ preventScroll: true });
+        mixerButton.focus({ preventScroll: true });
       }
     }
 
@@ -205,17 +210,16 @@ export function initSidebar({ playClickBlip, playMixChord, getLang }) {
       }
     });
 
-    // Capture outside clicks before the target opens a new list or dialogue.
+    // Only the dialogue is an overlay. The recipe book stays open while mixing.
     document.addEventListener('click', event => {
       const target = event.target;
       if (target.closest?.('#langToggleBtn, #modeToggle')) return;
       if (!popup.hidden && !popup.contains(target)) dismiss();
-      if (!list.hidden && !list.contains(target) && !recipesButton.contains(target)) showRecipes(false);
     }, true);
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || event.defaultPrevented || document.querySelector('dialog[open]')) return;
       if (!popup.hidden) dismiss(popup.contains(document.activeElement));
-      else if (!list.hidden) {
+      else if (!list.hidden && panel.contains(event.target)) {
         const restoreFocus = list.contains(document.activeElement);
         showRecipes(false);
         if (restoreFocus) recipesButton.focus();
@@ -223,7 +227,6 @@ export function initSidebar({ playClickBlip, playMixChord, getLang }) {
     });
 
     function serve(recipe) {
-      showRecipes(false);
       served = recipe;
       if (recipe.flavor) setTheme(recipe.flavor);
       render();
@@ -233,7 +236,7 @@ export function initSidebar({ playClickBlip, playMixChord, getLang }) {
 
     function changeAmount(i, delta) {
       if (!popup.hidden || counts[i] + delta < 0) return;
-      served = notice = null;
+      bottle = served = notice = null;
       if (sum(counts) + delta > capacity) {
         notice = ['摇酒器已满', 'Shaker full'];
       } else {
@@ -264,12 +267,13 @@ export function initSidebar({ playClickBlip, playMixChord, getLang }) {
     controls.forEach(button => button.addEventListener('click', () => {
       const key = button.dataset.prep;
       prep[key] = !prep[key];
-      served = notice = null;
+      bottle = served = notice = null;
       render();
     }));
 
     mixerButton.addEventListener('click', () => {
       if (!popup.hidden) return dismiss(true);
+      if (bottle) return serve(bottle);
       if (sum(counts)) return serve(identify(counts, prep) ?? mess);
       served = null;
       notice = ['先选一种原料吧', 'Pick an ingredient first'];
@@ -277,6 +281,7 @@ export function initSidebar({ playClickBlip, playMixChord, getLang }) {
     });
 
     function fill(recipe, size = 1) {
+      bottle = recipe?.special ? recipe : null;
       counts.forEach((_, i) => { counts[i] = recipe ? recipe.parts[i] * size : 0; });
       Object.keys(prep).forEach(key => { prep[key] = Boolean(recipe?.[key]); });
       served = notice = null;
@@ -302,27 +307,82 @@ export function initSidebar({ playClickBlip, playMixChord, getLang }) {
       }
     }
 
-    function choose(recipe) {
+    function prepare(recipe, size) {
       showRecipes(false);
-      fill(recipe, doubled ? 2 : 1);
-      if (recipe.special) return serve(recipe);
-      const label = recipe.name + (doubled ? ' ×2' : '');
+      fill(recipe, size);
+      const label = recipe.name + (size === 2 ? ' ×2' : '');
       notice = [label + ' · 待调制', label + ' · Ready'];
       render();
       mixerButton.focus({ preventScroll: true });
+      revealMixerPart(find('.mixer-desk'));
+    }
+
+    function instructions(recipe) {
+      const steps = [lang(...flavors[recipe.flavor])];
+      if (recipe.secret) steps.push(lang('隐藏', 'Secret'));
+      if (recipe.ice) steps.push(lang('加冰', 'Ice'));
+      if (recipe.aged) steps.push(lang('陈化', 'Aged'));
+      if (!recipe.special) steps.push(recipe.blend ? lang('烈摇', 'Blend') : lang('调和', 'Mix'));
+      return steps.join(' · ');
+    }
+
+    function renderParts(container, recipe, size, labeled = false) {
+      container.replaceChildren();
+      recipe.parts.forEach((n, i) => {
+        const cell = document.createElement('span');
+        const optional = i === 4 && recipe.optional;
+        const amount = optional ? lang('可选', 'Opt.') : String(n * size);
+        const code = tanks[i].dataset.chem.toUpperCase();
+        cell.title = tanks[i].dataset.name + ' · ' + amount;
+        cell.toggleAttribute('data-zero', !n && !optional);
+        if (labeled) {
+          const label = document.createElement('b');
+          label.textContent = code;
+          cell.append(label, amount);
+        } else {
+          cell.textContent = optional ? '＊' : amount;
+        }
+        container.append(cell);
+      });
+    }
+
+    function renderReference() {
+      reference.hidden = !pinned;
+      if (!pinned) return;
+      const { recipe, size } = pinned;
+      find('#recipeTitle').textContent = recipe.name + (size === 2 ? ' ×2' : '');
+      find('#recipeSteps').textContent = instructions(recipe);
+      renderParts(find('#recipeParts'), recipe, size, true);
+      unpin.title = lang('取消固定 ', 'Unpin ') + recipe.name;
+      unpin.setAttribute('aria-label', unpin.title);
+    }
+
+    function setReference(next) {
+      pinned = next;
+      showRecipes(false);
+      renderReference();
+      renderChoices();
+      (pinned ? fillButton : recipesButton).focus({ preventScroll: true });
       revealMixerPart(panel);
     }
+
+    unpin.addEventListener('click', () => setReference(null));
+    fillButton.addEventListener('click', () => {
+      if (pinned) prepare(pinned.recipe, pinned.size);
+    });
 
     function renderChoices() {
       if (filter.value === 'bottled') doubled = false;
       double.disabled = filter.value === 'bottled';
       double.setAttribute('aria-pressed', String(doubled));
-      find('.recipe-guide').hidden = filter.value === 'bottled';
+      find('.recipe-guide').hidden = find('.recipe-tip').hidden = filter.value === 'bottled';
       items.replaceChildren();
       const size = doubled ? 2 : 1;
       for (const recipe of drinks) {
         if (filter.value && filter.value !== recipe.flavor) continue;
         if (doubled && !canDouble(recipe)) continue;
+        const row = document.createElement('div');
+        row.className = 'recipe-row';
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'recipe-choice';
@@ -331,30 +391,32 @@ export function initSidebar({ playClickBlip, playMixChord, getLang }) {
         name.className = 'recipe-name';
         name.textContent = recipe.name;
         const detail = document.createElement('small');
-        const steps = [lang(...flavors[recipe.flavor])];
-        if (recipe.secret) steps.push(lang('隐藏', 'Secret'));
-        if (recipe.ice) steps.push(lang('加冰', 'Ice'));
-        if (recipe.aged) steps.push(lang('陈化', 'Aged'));
-        if (!recipe.special) steps.push(recipe.blend ? lang('烈摇', 'Blend') : lang('调和', 'Mix'));
-        detail.textContent = steps.join(' · ');
+        detail.textContent = instructions(recipe);
         name.append(detail);
         const ratio = document.createElement('span');
         if (recipe.special) {
           ratio.className = 'serve-now';
-          ratio.textContent = lang('直接上桌 →', 'Serve →');
+          ratio.textContent = lang('选择直饮 →', 'Select →');
         } else {
           ratio.className = 'recipe-ratio';
-          recipe.parts.forEach((n, i) => {
-            const cell = document.createElement('span');
-            const optional = i === 4 && recipe.optional;
-            cell.textContent = optional ? '＊' : n * size;
-            cell.toggleAttribute('data-zero', !n && !optional);
-            ratio.append(cell);
-          });
+          renderParts(ratio, recipe, size);
         }
         btn.append(name, ratio);
-        btn.addEventListener('click', () => choose(recipe));
-        items.append(btn);
+        btn.addEventListener('click', () => prepare(recipe, size));
+        row.append(btn);
+        if (!recipe.special) {
+          const pin = document.createElement('button');
+          pin.type = 'button';
+          pin.className = 'recipe-pin';
+          pin.append(unpin.querySelector('svg').cloneNode(true));
+          const active = pinned?.recipe === recipe && pinned.size === size;
+          pin.setAttribute('aria-pressed', String(active));
+          pin.title = (active ? lang('取消固定 ', 'Unpin ') : lang('固定配方 ', 'Pin recipe ')) + recipe.name + (size === 2 ? ' ×2' : '');
+          pin.setAttribute('aria-label', pin.title);
+          pin.addEventListener('click', () => setReference(active ? null : { recipe, size }));
+          row.append(pin);
+        }
+        items.append(row);
       }
     }
 
@@ -363,7 +425,7 @@ export function initSidebar({ playClickBlip, playMixChord, getLang }) {
       if (!list.hidden && !event.detail) filter.focus({ preventScroll: true });
     });
     items.addEventListener('keydown', event => {
-      const current = event.target.closest('.recipe-choice');
+      const current = event.target.closest('.recipe-row');
       if (!current) return;
       const targets = {
         ArrowUp: current.previousElementSibling || items.lastElementChild,
@@ -373,7 +435,9 @@ export function initSidebar({ playClickBlip, playMixChord, getLang }) {
       };
       if (!Object.hasOwn(targets, event.key)) return;
       event.preventDefault();
-      targets[event.key].focus();
+      const row = targets[event.key];
+      const pin = event.target.closest('.recipe-pin') && row.querySelector('.recipe-pin');
+      (pin || row.querySelector('.recipe-choice')).focus();
     });
     filter.addEventListener('change', renderChoices);
     double.addEventListener('click', () => {
@@ -385,6 +449,7 @@ export function initSidebar({ playClickBlip, playMixChord, getLang }) {
       filter.replaceChildren(new Option(lang('全部风味', 'All flavors') + ' · ' + drinks.length, ''));
       for (const [value, label] of Object.entries(flavors)) filter.add(new Option(lang(...label), value));
       filter.value = selected;
+      renderReference();
       renderChoices();
       render();
       if (!popup.hidden) showLine(true);

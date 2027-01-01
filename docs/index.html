@@ -19,9 +19,16 @@
   </div></header>
   <main class="wrap" id="top">
     <div class="hero">
-      <span>HUGO THEME &nbsp;/&nbsp; FIELD GUIDE · v0.1.0-beta.2</span>
-      <h1>从一间小酒馆开始</h1>
-      <p>搭好博客，换上自己的招牌，再调一杯酒。</p>
+      <div class="off-shift">
+        <span>JILL’S ROOM &nbsp; / &nbsp; v0.1.0-beta.2</span>
+        <h1>先在被炉边坐一会儿</h1>
+        <p>Fore 睡着了。趁它还没醒，给博客起个名字吧。</p>
+      </div>
+      <div class="on-shift">
+        <span>VA-11 HALL-A &nbsp; / &nbsp; v0.1.0-beta.2</span>
+        <h1>今晚，你来当班</h1>
+        <p>点唱机响了。第一单，Sugar&nbsp;Rush。</p>
+      </div>
       <a href="#install">安装主题</a><a href="#catalog">配方图鉴 ↓</a>
     </div>
     <div class="layout">
@@ -39,6 +46,7 @@
       <div class="pages">
         <section id="install">
           <h2>安装与预览</h2>
+          <p>想先逛逛 Jill 的公寓和夜班酒吧？<a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/tree/main/exampleSite">《夜班手记》示例站</a>随 <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/heads/main.zip">main 源码包</a> 更新。需要新版图钉调酒台，请使用这份源码包，解压后将 hugo-theme-Glitch_CT-main 改名为 GlitchCT。下方固定标签和 npm 仍对应发行时的版本。</p>
           <p>使用 Hugo Extended 即可建站。Git 或 ZIP 安装无需 Node.js，另可选用<a href="https://dana0000110.github.io/GlitchCT-Wiki/settings/#npm">npm 一键更新</a>。</p>
           <p>除官方美术素材外，主题自带的默认美术素材均由 AI 生成。官方素材的权利归相应权利人所有。</p>
           <p>GlitchCT 是 Hugo 主题。已有博客只需要把主题装进 <code>themes/GlitchCT/</code>，再在<strong>站点自己的配置文件</strong>里启用它。保留原有的域名、文章和站点设置。首次使用 Hugo 时，可先用 <code>hugo new site my-blog</code> 创建站点。</p>
@@ -92,27 +100,27 @@ hugo server -D</code></pre>
           <h2>站名与场景</h2>
           <p>导航栏与首图默认读站点的 <code>title</code>。在 <code>content/_index.md</code> 里写入两种模式的介绍和页脚信息。正文会成为夜间简介，日间没有单独填写时沿用这段文字。</p>
           <pre><code>+++
-title = '星轨手记'
-description = '观星、写代码和野外记录。'
+title = '夜班手记'
+description = 'Glitch City 的吧台见闻、调酒配方和下班后的日常。'
 [params]
-  brand = '星轨'
-  authorName = '阿星'
-  bartender = '店长'
-  dayLabel = '观测室'
-  nightLabel = '天台'
-  dayIntro = '白天在这里整理昨夜的观测记录。'
-  dayIntroEn = 'Sorting through last night’s observations.'
-  nightIntroEn = 'The telescope is ready.'
-  footerQuote = '今晚也记得抬头看看。'
+  brand = 'Night Shift'
+  authorName = 'Jill'
+  bartender = 'Jill Stingray'
+  dayLabel = 'JILL’S ROOM'
+  nightLabel = 'VA-11 HALL-A'
+  dayIntro = 'Fore 占了被炉的一半。另一半，留给你。'
+  dayIntroEn = 'Fore took half the kotatsu. The other half is yours.'
+  nightIntroEn = 'Rain drips off the neon sign. Come in. What are you having?'
+  footerQuote = '最后一班车还没来，再坐一会儿吧。'
 +++
 
-望远镜已经架好了，一起看看今晚的星空。</code></pre>
+雨水顺着霓虹招牌往下淌。进来坐吧，第一杯想喝什么？</code></pre>
           <p>同一区域还接受 <code>github</code>、<code>steam</code>、<code>bilibili</code> 的完整网址、<code>email</code>、<code>licenseName</code> 和 <code>licenseURL</code>。不填的链接会隐藏。用 <code>nightIntro</code> 可以单独指定夜间简介。</p>
           <h3>换图与隐藏控件</h3>
           <p>把个人首图放进 <code>assets/images/</code>，建议用 3∶1 横图，主要内容靠右，左侧给标题留白。在站点的 <code>hugo.toml</code> 追加下表，改成自己的文件名。标题、按钮与时钟都能单独关闭。设置 <code>enabled = false</code> 可隐藏整个首图。</p>
           <pre><code>[params.hero]
   enabled = true
-  title = '星轨手记'
+  title = '夜班手记'
   dayImage = 'images/kotatsu-jill.png'
   nightImage = 'images/bar-interior.png'
   showTitle = true
@@ -136,11 +144,11 @@ description = '观星、写代码和野外记录。'
           <p>没有自定义菜单时，导航自动列出顶层栏目。可在站点配置末尾添加以下菜单，每一项都另起一组。<code>pageRef</code> 要指向已有页面。内置图标标识有 home、posts、categories、tags、about、friends。英文按钮仅切换界面及已提供译文的内容。</p>
           <pre><code>[[menus.main]]
   identifier = 'posts'
-  name = '观测笔记'
+  name = '吧台日志'
   pageRef = '/posts'
   weight = 10
   [menus.main.params]
-    en = 'Journal'</code></pre>
+    en = 'Bar log'</code></pre>
         </section>
         <section id="about">
           <h2>独立 About 页</h2>
@@ -155,11 +163,11 @@ layout = "about"
 
 ## 关于我
 
-在这里写下自我介绍。
+我是 Jill，夜班调酒师。下班后，我把吧台听来的故事讲给 Fore 听。
 
 ## 关于本站
 
-这里会记录些什么？</code></pre>
+这里收着酒单、杯垫背面的留言，还有几篇下班后写的手记。</code></pre>
           <h3>站长资料与「请我喝一杯」</h3>
           <p>把下面两节合并到站点的 <code>hugo.toml</code>。资料卡默认沿用首页的站长名与社交链接，设 <code>social = []</code> 可隐藏链接。要显示头像，把图片放进 <code>static/images/</code>，取消对应行的注释并核对文件名。</p>
           <pre><code>[params.about]
@@ -180,25 +188,40 @@ layout = "about"
         </section>
         <section id="writing">
           <h2>文章与代码</h2>
-          <p>将下面的内容保存为 <code>content/posts/first/index.md</code>。二至四级标题组成文章目录。要换封面，把图片放到文章旁边，将 <code>coverSlot = 1</code> 改为 <code>cover = 'sky.jpg'</code>。内置封面可以选 1 至 4，也可以留空自动选取。</p>
+          <p>将下面的内容保存为 <code>content/posts/first/index.md</code>。二至四级标题组成文章目录。要换封面，把图片放到文章旁边，将 <code>coverSlot = 1</code> 改为 <code>cover = 'home.webp'</code>。内置封面可以选 1 至 4，也可以留空自动选取。</p>
           <pre><code>+++
-title = '第一夜观测'
+title = '今晚的第一杯，Sugar Rush'
 date = 2025-08-08
-description = '从北斗七星开始。'
-categories = ['观测']
-tags = ['星空', '笔记']
+description = '一张湿漉漉的杯垫，背面写着今晚的第一笔订单。'
+categories = ['吧台日志']
+tags = ['Sugar Rush', '调酒笔记']
 coverSlot = 1
 +++
 
-## 记录温度
+## 杯垫背面的订单
+
+点唱机正好唱到副歌，我没听清。常客借走我的笔，在杯垫上写了两行字。
+
+&gt; 来点甜的，不要酒精。
+&gt;
+&gt; 还有，做两杯。
+
+一小杯 Sugar Rush 要两份 Adelhyde 和一份 Powdered Delta。两杯一共得备多少料？
 
 ```python
-print("18 °C")
+glasses = 2
+recipe = {"Adelhyde": 2, "Powdered Delta": 1}
+for ingredient, parts in recipe.items():
+    print(ingredient, parts * glasses)
 ```
 
-## 天空状况
+## 第二只杯子
 
-云散了，木星刚好露出来。</code></pre>
+切到夜间模式，在调酒台一杯一杯地做。点两次 Adelhyde，一次 Pwd Delta。保持调和，不加冰、不陈化，也不加 Karmotrine，按下「调制」。
+
+我把两只杯子并排放好。客人把其中一只推了回来。
+
+“这杯给你。还在上班嘛，所以没让你加酒精。”</code></pre>
           <p>桌面目录会标出正在读的小节。在窄屏上点正文上方的目录展开，选好小节自动收起，也能按 Esc。代码块有「换行」和「复制」，夜间使用 Monokai，日间使用暖色背景。保留 <code>noClasses = false</code> 让高亮跟随模式切换。</p>
           <details id="discovery">
             <summary>按文章搜索与按年份归档</summary>
@@ -211,7 +234,7 @@ searchExcerptLength = 240</code></pre>
           </details>
           <details id="post-options">
             <summary>分享预览、复制链接与配图</summary>
-            <p>将站点的 <code>baseURL</code> 设为正式地址。在文章头写 <code>shareImage = 'sky.jpg'</code> 指定分享图。省略时优先用文章封面，再用站点 <code>[params]</code> 的 <code>shareImage</code>。</p>
+            <p>将站点的 <code>baseURL</code> 设为正式地址。在文章头写 <code>shareImage = 'home.webp'</code> 指定分享图。省略时优先用文章封面，再用站点 <code>[params]</code> 的 <code>shareImage</code>。</p>
             <p>点文末「复制链接」分享整篇，点小标题旁的 <code>#</code> 分享段落。文章头可用 <code>copyLink = false</code>、<code>headingLinks = false</code> 和 <code>toc = false</code> 分别关闭文末按钮、标题链接和目录。</p>
             <p>普通 Markdown 图片与 <a href="shortcodes/index.html#image">image 短代码</a> 默认懒加载。页面包与 <code>assets/</code> 的本地位图可生成多种宽度，SVG 保持矢量。在站点 <code>[params]</code> 设置 <code>responsiveImages = false</code> 可关闭多尺寸生成。首屏插图可给 <code>image</code> 加 <code>loading="eager"</code>。</p>
           </details>
@@ -223,14 +246,14 @@ searchExcerptLength = 240</code></pre>
     block = [['\[', '\]'], ['$$', '$$']]
     inline = [['\(', '\)'], ['$', '$']]</code></pre>
             <p>在文章 Markdown 中可以加入折叠提示、配图、注音、链接和打字效果。</p>
-            <pre><code>{{&lt; admonition type="note" title="夜间观测" open=false &gt;}}
-带一件外套。
+            <pre><code>{{&lt; admonition type="note" title="交班提醒" open=false &gt;}}
+打烊前别忘了关点唱机。
 {{&lt; /admonition &gt;}}
 
-{{&lt; image src="sky.jpg" caption="月升" &gt;}}
-{{&lt; ruby "星" "ほし" &gt;}}
-{{&lt; link href="https://example.org/" content="观测站" &gt;}}
-{{&lt; typeit &gt;}}今晚的天气很好。{{&lt; /typeit &gt;}}</code></pre>
+{{&lt; image src="home.webp" caption="回到被炉旁" &gt;}}
+{{&lt; ruby "酒場" "さかば" &gt;}}
+{{&lt; link href="https://example.org/" content="吧台酒单" &gt;}}
+{{&lt; typeit &gt;}}今晚想喝点什么？{{&lt; /typeit &gt;}}</code></pre>
           </details>
           <details id="shortcodes">
             <summary>如何设置提示横幅、画廊和局部样式？</summary>
@@ -246,8 +269,8 @@ searchExcerptLength = 240</code></pre>
 {{&lt; /admonition-list &gt;}}
 
 {{&lt; gallery &gt;}}
-{{&lt; image src="bar.jpg" src_s="bar-small.jpg" src_l="bar-full.jpg" alt="吧台" caption="**打烊前**" &gt;}}
-{{&lt; image "sky.jpg" "夜空" "回家路上" &gt;}}
+{{&lt; image src="bar.webp" src_s="bar-small.webp" src_l="bar.webp" alt="吧台" caption="**打烊前**" &gt;}}
+{{&lt; image "home.webp" "被炉" "下班后，回到公寓" &gt;}}
 {{&lt; /gallery &gt;}}
 
 {{&lt; link href="https://example.org/" content="**查看原文**" title="来源" &gt;}}
@@ -322,7 +345,9 @@ searchExcerptLength = 240</code></pre>
           <ul>
             <li>点击原料罐加一份，用减号、右键或 Shift 加点击减一份。键盘聚焦罐子后可按 ↑ 和 ↓ 微调。</li>
             <li>每格代表一份。单罐显示十格，超过十份时以数字为准。摇酒壶上限为 20 份。</li>
-            <li>「配方」可按风味筛选，选中后自动备料。基础用量不超过 10 份的调酒可选双份，选直饮立即上桌。</li>
+            <li>点「配方」，酒单会在调酒台下方展开。列表可以单独滚动，按风味筛选时仍能手动加料。基础用量不超过 10 份的调酒可以选双份。</li>
+            <li>想照着做？点酒名旁的图钉，酒单自动收起，只留下这一杯的配比和做法，摇酒壶里的用量不变。重置后参照仍在，再点图钉取消。</li>
+            <li>赶时间就点酒名，或点固定配方上的「一键填充」。备好料后按「调制」才会上桌。直饮也需要确认，手动加料或重置会取消待确认的直饮。</li>
             <li>调制方式默认调和。点「烈摇」切换，冰与陈化分别设置。配方没对上时，酒保会端出「乱七八糟的饮品」。只有这杯酒的弹窗带故障色，收起对白就能接着调整原料。</li>
             <li>点「重置」清空原料并还原默认配色。昼夜模式独立切换。读者的选择保存在当前浏览器。</li>
           </ul>
@@ -519,10 +544,10 @@ searchExcerptLength = 240</code></pre>
     <path fill="#ffd84a" d="M15 13V9h2v1h2V7h2V5h1v5h3v3z"/>
     <path fill="#fffeda" d="M19 13v-2h2v-2h1v4z"/>
   </svg><div><h3>Flaming Moai</h3><small>隐藏 · 酸味 · 调和</small></div><div class="parts"><span>ADE <b>1</b></span><span>BRO <b>1</b></span><span>DEL <b>2</b></span><span>FLA <b>3</b></span><span>KAR <b>5</b></span></div></article>
-<article data-flavor="bottled"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#b14a6a;--depth:#5a2446;--fizz:#ffca80"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-bottle"/><path fill="#edbd81" d="M13 2h3V1h3v1h3V1h4v2h1v4h4v2H9V7h4z"/><path fill="#491e3f" d="M13 5h14v2H13z"/></svg><div><h3>A Fedora</h3><small>直饮</small></div><div class="parts">直接上桌</div></article>
-<article data-flavor="bottled"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#d2853f;--depth:#cfa588;--fizz:#ffd898"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-teacup"/><use href="#gc-mint" x="23" y="9"/></svg><div><h3>Mulan Tea</h3><small>直饮</small></div><div class="parts">直接上桌</div></article>
-<article data-flavor="bottled"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#bd642e;--depth:#682a35;--fizz:#ffca65"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-bottle" transform="translate(-5 9) scale(1.25 .75)"/><path fill="#4a2243" d="M10 24h20v6H10z"/><path fill="#f9e6aa" d="M13 26h14v2H13z"/></svg><div><h3>Rum</h3><small>直饮</small></div><div class="parts">直接上桌</div></article>
-<article data-flavor="bottled"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#42ca78;--depth:#125d45;--fizz:#e5ff8f"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-bottle"/><use href="#gc-mint" x="20" y="9"/><use href="#gc-star" x="15" y="19" color="#125d45"/></svg><div><h3>Absinthe</h3><small>直饮</small></div><div class="parts">直接上桌</div></article>
+<article data-flavor="bottled"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#b14a6a;--depth:#5a2446;--fizz:#ffca80"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-bottle"/><path fill="#edbd81" d="M13 2h3V1h3v1h3V1h4v2h1v4h4v2H9V7h4z"/><path fill="#491e3f" d="M13 5h14v2H13z"/></svg><div><h3>A Fedora</h3><small>直饮</small></div><div class="parts">按「调制」确认</div></article>
+<article data-flavor="bottled"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#d2853f;--depth:#cfa588;--fizz:#ffd898"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-teacup"/><use href="#gc-mint" x="23" y="9"/></svg><div><h3>Mulan Tea</h3><small>直饮</small></div><div class="parts">按「调制」确认</div></article>
+<article data-flavor="bottled"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#bd642e;--depth:#682a35;--fizz:#ffca65"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-bottle" transform="translate(-5 9) scale(1.25 .75)"/><path fill="#4a2243" d="M10 24h20v6H10z"/><path fill="#f9e6aa" d="M13 26h14v2H13z"/></svg><div><h3>Rum</h3><small>直饮</small></div><div class="parts">按「调制」确认</div></article>
+<article data-flavor="bottled"><svg aria-hidden="true" viewBox="0 0 40 40" style="color:#42ca78;--depth:#125d45;--fizz:#e5ff8f"><use href="#gc-spark" x="2" y="20"/><use href="#gc-spark" x="34" y="3"/><use href="#gc-bottle"/><use href="#gc-mint" x="20" y="9"/><use href="#gc-star" x="15" y="19" color="#125d45"/></svg><div><h3>Absinthe</h3><small>直饮</small></div><div class="parts">按「调制」确认</div></article>
 <!-- cocktails:end -->
           </div>
         </section>

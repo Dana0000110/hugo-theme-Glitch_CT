@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/tags/v0.1.0-beta.2.zip">Download ZIP</a> ·
+  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/heads/main.zip">Latest source ZIP</a> · <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/tags/v0.1.0-beta.2.zip">Release ZIP</a> ·
   <a href="https://dana0000110.github.io/GlitchCT-Wiki/">中文手册</a> ·
   <a href="https://dana0000110.github.io/GlitchCT-Wiki/en/">English Wiki</a> ·
   <a href="https://dana0000110.github.io/GlitchCT-Wiki/en/settings/">Settings</a> ·
@@ -35,6 +35,8 @@
 - **Play**　Pet the cat for a reading suggestion or mix a cocktail for a new color scheme. Customize the [About page](https://dana0000110.github.io/GlitchCT-Wiki/en/#about) and [day and night radio](https://dana0000110.github.io/GlitchCT-Wiki/en/#radio).
 
 ## Quick start
+
+[Download the latest source ZIP](https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/heads/main.zip) for **The Night Shift** demo and recipe pins. Rename the extracted folder to `themes/GlitchCT`. The tagged ZIP and npm instructions below use the original beta.2 release.
 
 Tested with Hugo Extended 0.165.0. **Node.js and npm are optional.** You only need them for the npm update workflow.
 

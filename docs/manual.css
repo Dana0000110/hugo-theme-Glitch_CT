@@ -63,7 +63,8 @@ footer{border-top:1px solid var(--edge);padding:22px 0}
 }
 @media(max-width:600px){
   nav{grid-template-columns:1fr 1fr}
-  .hero{margin-top:16px;background:linear-gradient(0deg,#0b0915 58%,transparent 82%),url("bar.webp") 84% top/auto 155px no-repeat;padding:136px 16px 30px}
+  .hero{position:relative;margin-top:16px;background:var(--base);padding:158px 16px 28px}
+  .hero::before{content:"";position:absolute;inset:0 0 auto;height:155px;background:linear-gradient(transparent 72%,var(--base)),url("bar.webp") 77% 58%/cover}
   .hero p{font-size:14px}
   .hero span{font-size:11px}
   .hero a{padding:10px 12px}
@@ -93,6 +94,20 @@ footer{border-top:1px solid var(--edge);padding:22px 0}
 [data-mode=day] .parts span:nth-child(3){color:#3a5593}
 [data-mode=day] .parts span:nth-child(4){color:#446331}
 @media(max-width:600px){
-  [data-mode=day] .hero{background:linear-gradient(0deg,#fff5e6 58%,transparent 80%),url("shortcodes/home.webp") center 62%/cover}
+  [data-mode=day] .hero{background:var(--paper)}
+  [data-mode=day] .hero::before{background:linear-gradient(transparent 75%,var(--paper)),url("shortcodes/home.webp") 80% 62%/cover}
 }
 @media(max-width:640px){header .wrap:has(a[href="keyboard/index.html"]){height:auto;min-height:56px;flex-wrap:wrap;padding:7px 0;gap:4px 10px;font-size:13px}}
+/* The shift changes with the scene, including on a system color change. */
+.hero .off-shift,[data-mode=day] .hero .on-shift{display:none}
+[data-mode=day] .hero .off-shift{display:block}
+.hero :is(.off-shift,.on-shift){max-width:28em}
+.hero span::before{content:"";display:inline-block;width:8px;height:8px;margin:0 10px 1px 0;background:currentColor;box-shadow:0 0 9px currentColor}
+.hero h1{letter-spacing:.02em}
+.hero p{line-height:1.65}
+@media(max-width:600px){
+  .hero h1{font-size:clamp(21px,6vw,26px)}
+  .hero span{letter-spacing:.04em}
+  .hero p{margin-bottom:19px}
+  .hero a{display:inline-block}
+}

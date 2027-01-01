@@ -167,10 +167,14 @@ test('dialogue completion, focus, language, preparation and recipe navigation', 
   assert.equal(all('.recipe-choice').length, 4);
   assert.ok(get('#recipeDouble').disabled);
   click('[data-recipe="Mulan Tea"]');
+  assert.ok(popup.hidden);
+  click('#mixerMixBtn');
+  assert.equal(popup.dataset.drink, 'Mulan Tea');
   click('#drinkClose');
-  assert.equal(document.activeElement, get('#recipeToggle'));
+  assert.equal(document.activeElement, get('#mixerMixBtn'));
   click('#recipeToggle');
   click('[data-recipe="Rum"]');
+  click('#mixerMixBtn');
   click('body');
   assert.ok(popup.hidden);
   click('#mixerResetBtn');
@@ -194,16 +198,14 @@ test('all recipes, optional KAR, valid doubles and direct serves with reduced mo
       if (!available) continue;
       if (get('#recipeList').hidden) click('#recipeToggle');
       click('[data-recipe="' + drink.name + '"]');
+      assert.ok(get('#drinkPopup').hidden, 'Selection waits for Mix: ' + drink.name);
       const maxKAR = drink.optional ? 20 - total : 0;
       for (let extra = 0; extra <= maxKAR; extra++) {
         if (extra) click('[data-chem=kar]');
         assertAmount(total + extra);
         if (drink.special) bottled++;
-        else {
-          assert.ok(get('#drinkPopup').hidden);
-          click('#mixerMixBtn');
-          mixed++;
-        }
+        else mixed++;
+        click('#mixerMixBtn');
         assert.equal(get('#drinkPopup').hidden, false, drink.name);
         assert.equal(get('#drinkPopup').dataset.drink, drink.name);
         assert.equal(get('#drinkName').textContent, drink.name + (size === 2 ? ' ×2' : ''));
@@ -216,6 +218,87 @@ test('all recipes, optional KAR, valid doubles and direct serves with reduced mo
   }
   assert.equal(mixed, 226);
   assert.equal(bottled, 4);
+});
+
+test('open book allows every manual control, reset and mixing without collapsing', t => {
+  const { click, get, all, assertAmount } = setup(t, true);
+  click('#recipeToggle');
+  click('[data-chem=bro]');
+  click('[data-remove=bro]');
+  assertAmount(0);
+  for (const key of ['ice', 'aged', 'blend']) {
+    click('[data-prep=' + key + ']');
+    assert.equal(get('[data-prep=' + key + ']').getAttribute('aria-pressed'), 'true');
+    assert.ok(!get('#recipeList').hidden);
+  }
+  click('#mixerResetBtn');
+  assert.ok(all('[data-prep]').every(button => button.getAttribute('aria-pressed') === 'false'));
+  click('[data-chem=ade]');
+  click('[data-chem=ade]');
+  click('[data-chem=del]');
+  click('#mixerMixBtn');
+  assert.equal(get('#drinkPopup').dataset.drink, 'Sugar Rush');
+  click('#drinkClose');
+  assert.equal(get('#recipeToggle').getAttribute('aria-expanded'), 'true');
+  click('#recipeToggle');
+  assert.ok(get('#recipeList').hidden);
+});
+
+test('pin collapses the book without filling, snapshots size and stays through reset and language changes', t => {
+  const { click, get, all, key, document, assertAmount } = setup(t, true);
+  const parts = () => all('#recipeParts span').map(cell => cell.lastChild.textContent);
+  click('[data-chem=bro]');
+  click('[data-prep=blend]');
+  click('#recipeToggle');
+  click('#recipeDouble');
+  key('#recipeItems .recipe-pin', 'ArrowDown');
+  assert.equal(document.activeElement, all('#recipeItems .recipe-pin')[1]);
+  click('[data-recipe="Blue Fairy"] + .recipe-pin');
+  assert.ok(get('#recipeList').hidden);
+  assert.equal(get('#recipeToggle').getAttribute('aria-expanded'), 'false');
+  assert.equal(get('#recipeReference').hidden, false);
+  assert.equal(get('#recipeTitle').textContent, 'Blue Fairy ×2');
+  assert.deepEqual(parts(), ['8', '0', '0', '2', '可选']);
+  assertAmount(1);
+  assert.equal(get('[data-chem=bro] .chem-cnt').textContent, '1');
+  assert.equal(get('[data-prep=blend]').getAttribute('aria-pressed'), 'true');
+  assert.equal(get('[data-prep=aged]').getAttribute('aria-pressed'), 'false');
+  click('#mixerResetBtn');
+  assertAmount(0);
+  click('#langToggleBtn');
+  assert.match(get('#recipeSteps').textContent, /Aged/);
+  assert.deepEqual(parts(), ['8', '0', '0', '2', 'Opt.']);
+  click('#recipeFill');
+  assertAmount(10);
+  assert.ok(get('#drinkPopup').hidden);
+  assert.equal(get('[data-prep=aged]').getAttribute('aria-pressed'), 'true');
+  click('[data-chem=kar]');
+  click('#mixerMixBtn');
+  assert.equal(get('#drinkName').textContent, 'Blue Fairy ×2');
+  click('#drinkClose');
+  click('#recipeToggle');
+  click('[data-recipe="Flaming Moai"] + .recipe-pin');
+  assert.ok(get('#recipeList').hidden);
+  assert.equal(get('#recipeTitle').textContent, 'Flaming Moai');
+  assertAmount(11);
+  click('#recipeUnpin');
+  assert.ok(get('#recipeReference').hidden);
+  assertAmount(11);
+});
+
+test('manual edits and reset cancel an unconfirmed bottled order', t => {
+  const { click, get, assertAmount } = setup(t, true);
+  for (const action of ['[data-chem=ade]', '[data-prep=aged]', '#mixerResetBtn']) {
+    click('#recipeToggle');
+    click('[data-recipe="Rum"]');
+    assertAmount(0);
+    click(action);
+    click('#mixerMixBtn');
+    if (action === '[data-chem=ade]') {
+      assert.equal(get('#drinkPopup').dataset.drink, 'A Mess');
+      click('#drinkClose');
+    } else assert.ok(get('#drinkPopup').hidden);
+  }
 });
 
 test('daytime cat skips the current page and keeps the night shift intact', async t => {

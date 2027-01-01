@@ -50,7 +50,7 @@ theme = 'GlitchCT'
     assert.match(home, /Existing entry/);
     assert.match(home, /\/journal\/scss\/glitchct/);
     assert.match(home, /\/journal\/css\/glitchct-custom/);
-    assert.doesNotMatch(home, /星轨手记|第一夜观测|glitchct-shortcodes/);
+    assert.doesNotMatch(home, /夜班手记|今晚的第一杯，Sugar Rush|glitchct-shortcodes/);
     assert.match(read('journal/entry/index.html'), /Body from the host/);
     assert.equal(read('my-site.txt'), 'Host asset');
     assert.ok(!existsSync(join(dest, 'posts/glitchct-shortcodes.html/index.html')));

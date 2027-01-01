@@ -1,18 +1,22 @@
 +++
 title = '关于'
 layout = 'about'
-description = '星轨手记的示例关于页。'
+description = '从 Jill 的公寓到 VA-11 HALL-A，一本可以动手试的夜班手记。'
 +++
 
-## 关于这本手记
+## 吧台这边
 
-欢迎来到星轨手记。这是 GlitchCT 的示例站，记录了一个观星夜晚和一些写作实验。试试切换日夜，再给资料卡旁的杯子加三份果味。
+我是 Jill。上班时隔着吧台听人讲故事，回家以后，轮到我讲给 Fore 听。它很少插嘴，除非饭碗空了。
 
-## 从这里出发
+这本手记是 GlitchCT 的示例站。切到日间，摸摸被炉旁的 Fore，让它替你挑一篇。到了夜里，吧台就归你了。
 
-- [第一夜观测]({{< relref "/articles/first" >}}) 是一篇带有代码块的观测记录。
-- [短代码使用指南]({{< relref "/posts/glitchct-shortcodes" >}}) 把每个效果和对应的写法放在一起。
+## 换你当班
 
-## 换成你的故事
+- [今晚的第一杯，Sugar Rush]({{< relref "/articles/first" >}}) 的订单写在杯垫背面。用几行 Python 算好分量，再到夜间调酒台试试。
+- [短代码使用指南]({{< relref "/posts/glitchct-shortcodes" >}}) 里有吧台的呼叫铃和一张折起来的纸条。每个示例旁都附了写法。
 
-你可以直接编辑这份 Markdown，增加或移动二级标题，目录会自动更新。站长资料和调酒互动在站点配置的 `[params.about]` 和 `[params.about.drink]` 中单独设置。
+轮到我点单了。在「请我喝一杯」里任选三份果味，调好后，记得把杯垫带走。
+
+## 写下你的夜班
+
+在 `content/about.md` 里换成自己的故事。用 `##` 分章，目录会跟着更新。资料卡和果味调饮分别由 `[params.about]` 和 `[params.about.drink]` 控制。

@@ -1,12 +1,16 @@
 +++
-title = '星轨手记'
-description = '观星、写代码和夜班手记。'
+title = '夜班手记'
+description = 'Glitch City 的吧台见闻、调酒配方和下班后的日常。'
 [params]
-  authorName = '阿星'
-  dayIntro = '白天在这里整理昨夜的观测记录。'
-  nightIntroEn = 'A notebook for the night shift.'
-  dayIntroEn = 'Sorting through last night’s observations.'
-  footerQuote = '抬头看看今晚的星空。'
+  brand = 'Night Shift'
+  authorName = 'Jill'
+  bartender = 'Jill Stingray'
+  dayLabel = 'JILL’S ROOM'
+  nightLabel = 'VA-11 HALL-A'
+  dayIntro = 'Fore 占了被炉的一半。另一半，留给你。'
+  dayIntroEn = 'Fore took half the kotatsu. The other half is yours.'
+  nightIntroEn = 'Rain drips off the neon sign. Come in. What are you having?'
+  footerQuote = '最后一班车还没来，再坐一会儿吧。'
 +++
 
-天色暗下来，第一颗星已经亮了。这里记着我的观测笔记和编程心得。
+雨水顺着霓虹招牌往下淌。进来坐吧，第一杯想喝什么？

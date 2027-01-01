@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/tags/v0.1.0-beta.2.zip">下载主题</a> ·
+  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/heads/main.zip">最新源码 ZIP</a> · <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/tags/v0.1.0-beta.2.zip">发行版 ZIP</a> ·
   <a href="https://dana0000110.github.io/GlitchCT-Wiki/">中文手册</a> ·
   <a href="https://dana0000110.github.io/GlitchCT-Wiki/en/">English Wiki</a> ·
   <a href="https://dana0000110.github.io/GlitchCT-Wiki/settings/">配置速查</a> ·
@@ -33,6 +33,8 @@
 - **互动**　白天摸猫荐文，夜晚调酒换色。可单独设置 [About](https://dana0000110.github.io/GlitchCT-Wiki/#about) 和[日夜电台](https://dana0000110.github.io/GlitchCT-Wiki/#radio)。
 
 ## 快速开始
+
+想试**《夜班手记》示例站和图钉配方**，请[下载最新源码 ZIP](https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/heads/main.zip)，解压后放到 `themes/GlitchCT/`。下方固定标签和 npm 安装保留 beta.2 发行时的版本。
 
 已在 Hugo Extended 0.165.0 上测试。**使用主题无需 Node.js 或 npm**，仅在选择 npm 更新时需要它们。
 
