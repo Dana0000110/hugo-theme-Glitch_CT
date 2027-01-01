@@ -8,13 +8,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/tree/v0.1.0-beta.2"><strong>v0.1.0-beta.2</strong></a> ·
+  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.3"><strong>Releases · v0.1.0-beta.3</strong></a> ·
   <a href="https://gohugo.io/installation/">Hugo Extended ≥ 0.158.0</a> ·
   <a href="LICENSE">MITNC-1.0</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/heads/main.zip">Latest source ZIP</a> · <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/tags/v0.1.0-beta.2.zip">Release ZIP</a> ·
   <a href="https://dana0000110.github.io/GlitchCT-Wiki/">中文手册</a> ·
   <a href="https://dana0000110.github.io/GlitchCT-Wiki/en/">English Wiki</a> ·
   <a href="https://dana0000110.github.io/GlitchCT-Wiki/en/settings/">Settings</a> ·
@@ -40,11 +39,13 @@ Tested with Hugo Extended 0.165.0. **Node.js and npm are optional.** You only ne
 
 **npm**　Follow the [one-time setup](https://dana0000110.github.io/GlitchCT-Wiki/en/settings/#npm), then run `npm run theme:update` in your site root to follow GitHub tags. [Rolling back to a tag](https://dana0000110.github.io/GlitchCT-Wiki/en/settings/#npm-rollback) keeps site settings and posts intact.
 
-**Git or ZIP**　Run these commands in the root of a Git-managed blog. You can also [download the ZIP](https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/tags/v0.1.0-beta.2.zip) and extract the theme into `themes/GlitchCT/`.
+**ZIP**　Download the theme package from [Releases](https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.3) and extract it into your blog’s `themes/` directory. Check that `themes/GlitchCT/theme.toml` exists.
+
+**Git**　Run these commands in the root of a Git-managed blog.
 
 ```sh
 git submodule add https://github.com/Dana0000110/hugo-theme-Glitch_CT.git themes/GlitchCT
-git -C themes/GlitchCT checkout v0.1.0-beta.2
+git -C themes/GlitchCT checkout v0.1.0-beta.3
 ```
 
 For Git or ZIP, set the following key at the top of your **site’s** `hugo.toml`. Edit the existing key if present.
@@ -54,8 +55,6 @@ theme = "GlitchCT"
 ```
 
 Run `hugo server -D` to preview drafts. New to Hugo? See the [installation guide](https://dana0000110.github.io/GlitchCT-Wiki/en/#install). To enable search and day/night syntax colors, merge the settings you need from the [example configuration](exampleSite/hugo.toml). Keep your own domain and content.
-
-## Public beta
 
 **AI generated most of the code and documentation, as well as all default artwork except official game art.** Please help [test the theme](CONTRIBUTING.md), [discuss settings](https://github.com/Dana0000110/hugo-theme-Glitch_CT/discussions) or [report issues](https://github.com/Dana0000110/hugo-theme-Glitch_CT/issues/new/choose). Remove personal details and secrets before sharing.
 

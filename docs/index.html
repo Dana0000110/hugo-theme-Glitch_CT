@@ -20,12 +20,12 @@
   <main class="wrap" id="top">
     <div class="hero">
       <div class="off-shift">
-        <span>JILL’S ROOM &nbsp; / &nbsp; v0.1.0-beta.2</span>
+        <span>JILL’S ROOM &nbsp; / &nbsp; v0.1.0-beta.3</span>
         <h1>先在被炉边坐一会儿</h1>
         <p>Fore 睡着了。趁它还没醒，给博客起个名字吧。</p>
       </div>
       <div class="on-shift">
-        <span>VA-11 HALL-A &nbsp; / &nbsp; v0.1.0-beta.2</span>
+        <span>VA-11 HALL-A &nbsp; / &nbsp; v0.1.0-beta.3</span>
         <h1>今晚，你来当班</h1>
         <p>点唱机响了。第一单，Sugar&nbsp;Rush。</p>
       </div>
@@ -50,7 +50,7 @@
           <p>除官方美术素材外，主题自带的默认美术素材均由 AI 生成。官方素材的权利归相应权利人所有。</p>
           <p>Glitch_CT 是 Hugo 主题。已有博客只需要把主题装进 <code>themes/GlitchCT/</code>，再在<strong>站点自己的配置文件</strong>里启用它。保留原有的域名、文章和站点设置。首次使用 Hugo 时，可先用 <code>hugo new site my-blog</code> 创建站点。</p>
           <h3>1 · 放入主题目录</h3>
-          <p><a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT">GitHub 主题仓库</a> · <a href="https://dana0000110.github.io/GlitchCT-Wiki/">在线手册</a> · <a href="https://dana0000110.github.io/GlitchCT-Wiki/settings/">配置速查</a> · <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/discussions">参与讨论</a></p>
+          <p><a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT">GitHub 主题仓库</a> · <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.3">Releases</a> · <a href="https://dana0000110.github.io/GlitchCT-Wiki/">在线手册</a> · <a href="https://dana0000110.github.io/GlitchCT-Wiki/settings/">配置速查</a> · <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/discussions">参与讨论</a></p>
           <p>使用 Hugo Extended 0.158.0 或更新版本。将解压出的主题文件夹命名为 <code>GlitchCT</code>，确认 <code>layouts/</code> 就在它下面。目录名大小写要与配置一致。</p>
           <p>想先试用，在主题目录运行 <code>hugo server --source exampleSite --themesDir ../..</code>。完整配置注释见主题包内的 <code>exampleSite/hugo.toml</code>。</p>
           <pre><code>my-blog/
@@ -67,6 +67,7 @@
           <p>打开 <code>my-blog/hugo.toml</code>，在第一个 <code>[表名]</code> 之前添加下面这一行。已有 <code>theme</code> 时修改原值即可。若使用分目录配置，就在现有的主配置文件里设置它。</p>
           <pre><code>theme = "GlitchCT"</code></pre>
           <p>在 <code>my-blog/</code> 运行 <code>hugo server</code>，打开终端显示的地址。示例内容不会进入你的博客。以下步骤在 Hugo Extended 0.165.0 验证过。</p>
+          <p>发布时，在博客根目录运行 <code>hugo --minify</code>，将生成的 <code>public/</code> 目录中的文件上传到网站根目录。</p>
           <details><summary>新建文章和 About 草稿</summary>
             <pre><code>hugo new content posts/first/index.md
 hugo new content --kind about about.md
@@ -555,7 +556,6 @@ searchExcerptLength = 240</code></pre>
           <details><summary>首页没有文章或找不到搜索按钮</summary><p>检查文章未标记为草稿，发布日期没有晚于构建时间。将站点顶层的 <code>mainSections</code> 指向真实目录，例如 <code>['posts', 'notes']</code>。首页输出必须含 JSON，构建后检查 <code>index.json</code>，通过本地 HTTP 服务或部署网址打开，再按 Ctrl / ⌘ + K 搜索。</p></details>
           <details><summary>日夜模式如何跟随系统？</summary><p>日夜模式跟随系统配色，系统切换时页面会同步更新。点击导航栏的太阳或月亮可在当前标签页临时切换，再点一次就恢复跟随。系统配色改变时，临时选择也会自动结束。扫描线由 <code>enableCRT</code> 控制。</p></details>
           <details><summary>子路径部署后样式或图片失效</summary><p>确保 <code>baseURL</code> 包含完整子路径和末尾斜线，例如 <code>https://example.org/blog/</code>。站点图标和首图配置使用相对路径，不加开头的斜线。检查 Hugo 使用了 Extended 版本。</p></details>
-          <details><summary>如何分别发布博客和本手册</summary><p>博客在站点根目录运行 <code>hugo --minify</code> 并部署生成的 public 目录。手册已经是独立静态文件。推送主题仓库后，可按 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Pages 官方说明</a>选择发布分支的 <code>/docs</code> 目录。两者使用不同的发布源。</p></details>
         </section>
       </div>
     </div>

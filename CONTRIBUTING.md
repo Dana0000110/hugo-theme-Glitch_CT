@@ -12,7 +12,9 @@ hugo server --source exampleSite --themesDir ../..
 
 ## 维护文档与运行测试
 
-在线手册由[独立的 Wiki 仓库](https://github.com/Dana0000110/GlitchCT-Wiki)发布。主题中的 `docs/` 提供离线手册，修改配置或示例后请同时核对在线中英文说明。
+[在线手册](https://dana0000110.github.io/GlitchCT-Wiki/) 由[独立的 Wiki 仓库](https://github.com/Dana0000110/GlitchCT-Wiki)发布。GitHub Pages 的发布源为该仓库的 `main` 分支根目录。主题仓库的 `docs/` 随源码提供离线手册。
+
+更新手册时，同步修改在线中英文页面与离线说明。推送 Wiki 仓库后，检查 Pages 构建结果，再核对中英文入口和示例。发布手册无需重新部署博客。
 
 图标库随主题分发，页面只内嵌实际使用的 SVG。品牌图形来自 [Simple Icons](https://simpleicons.org/) 和 [Devicon](https://devicon.dev/)，各标志归相应权利人所有。来源和许可见 [assets/marks](assets/marks/)。更新图标数据时，可安装 `simple-icons@16.42.0` 与 `devicon@2.18.0`，依次运行 `node scripts/sync-marks.mjs`、`node scripts/sync-icon-index.mjs` 和 `node scripts/sync-shortcodes.mjs`。图标别名由 `assets/marks/aliases.json` 统一维护。
 

@@ -8,13 +8,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/tree/v0.1.0-beta.2"><strong>v0.1.0-beta.2</strong></a> ·
+  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.3"><strong>Releases · v0.1.0-beta.3</strong></a> ·
   <a href="https://gohugo.io/installation/">Hugo Extended ≥ 0.158.0</a> ·
   <a href="LICENSE">MITNC-1.0</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/heads/main.zip">最新源码 ZIP</a> · <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/tags/v0.1.0-beta.2.zip">发行版 ZIP</a> ·
   <a href="https://dana0000110.github.io/GlitchCT-Wiki/">中文手册</a> ·
   <a href="https://dana0000110.github.io/GlitchCT-Wiki/en/">English Wiki</a> ·
   <a href="https://dana0000110.github.io/GlitchCT-Wiki/settings/">配置速查</a> ·
@@ -38,11 +37,13 @@
 
 **npm**　[首次接入](https://dana0000110.github.io/GlitchCT-Wiki/settings/#npm)后，在博客根目录运行 `npm run theme:update` 跟随 GitHub 标签更新。[指定版本回退](https://dana0000110.github.io/GlitchCT-Wiki/settings/#npm-rollback)会保留站点配置和文章。
 
-**Git 或 ZIP**　在已有 Git 博客的根目录运行下面的命令。也可以[下载 ZIP](https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/tags/v0.1.0-beta.2.zip)，将解压出的主题文件夹放到 `themes/GlitchCT/`。
+**ZIP**　在 [Releases](https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.3) 中下载主题安装包，解压到博客的 `themes/` 目录，确认有 `themes/GlitchCT/theme.toml`。
+
+**Git**　在已有 Git 博客的根目录运行以下命令。
 
 ```sh
 git submodule add https://github.com/Dana0000110/hugo-theme-Glitch_CT.git themes/GlitchCT
-git -C themes/GlitchCT checkout v0.1.0-beta.2
+git -C themes/GlitchCT checkout v0.1.0-beta.3
 ```
 
 使用 Git 或 ZIP 时，在**站点根目录**的 `hugo.toml` 顶部设置主题。已有同名键时修改原值。
@@ -52,8 +53,6 @@ theme = "GlitchCT"
 ```
 
 运行 `hugo server -D` 预览草稿。第一次建站请看[安装指南](https://dana0000110.github.io/GlitchCT-Wiki/#install)。启用搜索、日夜代码配色等功能时，按需合并[示例配置](exampleSite/hugo.toml)，保留自己的域名和文章。
-
-## 公开测试
 
 **大部分代码和文档由 AI 生成。除官方美术素材外，主题自带的默认美术素材均由 AI 生成。** 欢迎[讨论配置](https://github.com/Dana0000110/hugo-theme-Glitch_CT/discussions)、[报告问题](https://github.com/Dana0000110/hugo-theme-Glitch_CT/issues/new/choose)或[参与测试](CONTRIBUTING.md)。请在反馈前移除个人信息和密钥。
 
