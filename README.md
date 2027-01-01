@@ -1,9 +1,9 @@
-<h1 align="center">GlitchCT</h1>
+<h1 align="center">Glitch_CT</h1>
 
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md" lang="en">English</a></p>
 
 <p align="center">
-  GlitchCT 是一款专为 <a href="https://gohugo.io/"><img src="docs/hugo.svg" alt="" width="19" height="19"> <strong>Hugo</strong></a> 设计的博客主题，灵感来自《VA-11 HALL-A》。<br>
+  Glitch_CT 是一款专为 <a href="https://gohugo.io/"><img src="docs/hugo.svg" alt="" width="19" height="19"> <strong>Hugo</strong></a> 设计的博客主题，灵感来自《VA-11 HALL-A》。<br>
   白天窝在被炉旁读文章，入夜到吧台调一杯，换一种配色。
 </p>
 
@@ -24,7 +24,7 @@
 <a href="https://dana0000110.github.io/GlitchCT-Wiki/">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/shortcodes/home.webp">
-    <img src="docs/bar.webp" alt="GlitchCT 日间公寓与夜间酒吧，点击打开主题手册" width="100%">
+    <img src="docs/bar.webp" alt="Glitch_CT 日间公寓与夜间酒吧，点击打开主题手册" width="100%">
   </picture>
 </a>
 
@@ -33,8 +33,6 @@
 - **互动**　白天摸猫荐文，夜晚调酒换色。可单独设置 [About](https://dana0000110.github.io/GlitchCT-Wiki/#about) 和[日夜电台](https://dana0000110.github.io/GlitchCT-Wiki/#radio)。
 
 ## 快速开始
-
-想试**《夜班手记》示例站和图钉配方**，请[下载最新源码 ZIP](https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/heads/main.zip)，解压后放到 `themes/GlitchCT/`。下方固定标签和 npm 安装保留 beta.2 发行时的版本。
 
 已在 Hugo Extended 0.165.0 上测试。**使用主题无需 Node.js 或 npm**，仅在选择 npm 更新时需要它们。
 

@@ -1,9 +1,9 @@
-<h1 align="center">GlitchCT</h1>
+<h1 align="center">Glitch_CT</h1>
 
 <p align="center"><a href="README.md" lang="zh-CN">简体中文</a> · <strong>English</strong></p>
 
 <p align="center">
-  GlitchCT is a blog theme for <a href="https://gohugo.io/"><img src="docs/hugo.svg" alt="" width="19" height="19"> <strong>Hugo</strong></a> inspired by VA-11 HALL-A.<br>
+  Glitch_CT is a blog theme for <a href="https://gohugo.io/"><img src="docs/hugo.svg" alt="" width="19" height="19"> <strong>Hugo</strong></a> inspired by VA-11 HALL-A.<br>
   Read by the kotatsu during the day. At night, mix a drink at the bar to change the palette.
 </p>
 
@@ -24,7 +24,7 @@
 <a href="https://dana0000110.github.io/GlitchCT-Wiki/en/">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/shortcodes/home.webp">
-    <img src="docs/bar.webp" alt="GlitchCT apartment by day and bar by night. Open the English guide." width="100%">
+    <img src="docs/bar.webp" alt="Glitch_CT apartment by day and bar by night. Open the English guide." width="100%">
   </picture>
 </a>
 
@@ -35,8 +35,6 @@
 - **Play**　Pet the cat for a reading suggestion or mix a cocktail for a new color scheme. Customize the [About page](https://dana0000110.github.io/GlitchCT-Wiki/en/#about) and [day and night radio](https://dana0000110.github.io/GlitchCT-Wiki/en/#radio).
 
 ## Quick start
-
-[Download the latest source ZIP](https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/heads/main.zip) for **The Night Shift** demo and recipe pins. Rename the extracted folder to `themes/GlitchCT`. The tagged ZIP and npm instructions below use the original beta.2 release.
 
 Tested with Hugo Extended 0.165.0. **Node.js and npm are optional.** You only need them for the npm update workflow.
 
@@ -61,4 +59,4 @@ Run `hugo server -D` to preview drafts. New to Hugo? See the [installation guide
 
 **AI generated most of the code and documentation, as well as all default artwork except official game art.** Please help [test the theme](CONTRIBUTING.md), [discuss settings](https://github.com/Dana0000110/hugo-theme-Glitch_CT/discussions) or [report issues](https://github.com/Dana0000110/hugo-theme-Glitch_CT/issues/new/choose). Remove personal details and secrets before sharing.
 
-GlitchCT is an unofficial theme. Original work is available under the [MITNC-1.0 (No Claude) source-available license](LICENSE). Official assets and third-party components belong to their respective rights holders. See [third-party notices](THIRD_PARTY.md).
+Glitch_CT is an unofficial theme. Original work is available under the [MITNC-1.0 (No Claude) source-available license](LICENSE). Official assets and third-party components belong to their respective rights holders. See [third-party notices](THIRD_PARTY.md).

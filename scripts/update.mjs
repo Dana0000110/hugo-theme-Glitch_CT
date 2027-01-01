@@ -53,11 +53,11 @@ async function update(args) {
   const npm = process.env.npm_execpath
   if (!npm || !version(current) || project.devDependencies?.glitchct !== archive(current) ||
       lstatSync(dir).isSymbolicLink() || realpathSync(dir) !== realpathSync(fileURLToPath(new URL('../', import.meta.url)))) {
-    throw Error('Run the npm script in a site with GlitchCT installed from a tagged archive.')
+    throw Error('Run the npm script in a site with Glitch_CT installed from a tagged archive.')
   }
   const target = explicit ? args[1] : await latest(current)
-  if (current === target) return console.log(`GlitchCT ${current} (unchanged)`)
-  console.log(`GlitchCT ${current} -> ${target}`)
+  if (current === target) return console.log(`Glitch_CT ${current} (unchanged)`)
+  console.log(`Glitch_CT ${current} -> ${target}`)
   if (check) return
 
   // npm may replace the entire dependency. Preserve even local additions before invoking it.
@@ -73,10 +73,10 @@ async function update(args) {
       read('package.json').devDependencies?.glitchct !== archive(target)) {
     throw Error('Could not verify installation. Check the npm output and saved theme.')
   }
-  console.log(`Installed GlitchCT ${target}. Preview with hugo server -D`)
+  console.log(`Installed Glitch_CT ${target}. Preview with hugo server -D`)
 }
 
 update(process.argv.slice(2)).catch(error => {
-  console.error('GlitchCT:', error.message)
+  console.error('Glitch_CT:', error.message)
   process.exitCode = 1
 })

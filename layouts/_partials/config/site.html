@@ -19,18 +19,18 @@
     {{- if findRE "^[0-9]+$" (string $value) -}}
       {{- $limits = merge $limits (dict $id (int $value)) -}}
     {{- else -}}
-      {{- warnf "GlitchCT: params.%s 应为非负整数，已使用默认值 / expected a non-negative integer, using the default" $key -}}
+      {{- warnf "Glitch_CT: params.%s 应为非负整数，已使用默认值 / expected a non-negative integer, using the default" $key -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- with $p.giscus -}}
   {{- if and (ne .enabled false) (or .enabled .repo .repoid .category .categoryid) (not (and .repo .repoid .category .categoryid)) -}}
-    {{- warnf "GlitchCT: [params.giscus] 缺少配置，评论已关闭 / comments disabled. Check repo, repoId, category and categoryId" -}}
+    {{- warnf "Glitch_CT: [params.giscus] 缺少配置，评论已关闭 / comments disabled. Check repo, repoId, category and categoryId" -}}
   {{- end -}}
 {{- end -}}
 {{- with $p.archiveView -}}
   {{- if not (in (slice "cards" "years") .) -}}
-    {{- warnf "GlitchCT: params.archiveView 仅支持 cards 或 years / expected cards or years" -}}
+    {{- warnf "Glitch_CT: params.archiveView 仅支持 cards 或 years / expected cards or years" -}}
   {{- end -}}
 {{- end -}}
 {{- return (dict "author" $author "social" $social "limits" $limits

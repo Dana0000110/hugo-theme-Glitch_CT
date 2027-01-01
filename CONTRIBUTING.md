@@ -1,4 +1,4 @@
-# 参与 GlitchCT 测试
+# 参与 Glitch_CT 测试
 
 欢迎从 [示例站](exampleSite/) 入手。进入名为 GlitchCT 的主题根目录，运行下面的命令。
 

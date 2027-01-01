@@ -19,7 +19,7 @@ const markup = drinks.map(d => {
   const steps = [d.secret && '隐藏',flavor[d.flavor],d.ice && '加冰', d.aged && '陈化', !d.special && (d.blend ? '烈摇' : '调和')].filter(Boolean);
   const ratios = d.parts.map((n,i) => '<span>' + ingredients[i] + ' <b>' + (i === 4 && d.optional ? '＊' : n) + '</b></span>').join('');
   return '<article data-flavor="' + d.flavor + '">' + art + '<div><h3>' + d.name + '</h3><small>' + steps.join(' · ') + '</small></div>'
-    + '<div class="parts">' + (d.special ? '直接上桌' : ratios) + '</div></article>';
+    + '<div class="parts">' + (d.special ? '按「调制」确认' : ratios) + '</div></article>';
 }).join('\n');
 const content = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + defs + '</svg>\n' + markup;
 const page = read('docs/index.html');

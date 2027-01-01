@@ -1,8 +1,8 @@
 +++
-title = '夜班手记'
+title = 'Glitch_CT'
 description = 'Glitch City 的吧台见闻、调酒配方和下班后的日常。'
 [params]
-  brand = 'Night Shift'
+  brand = 'Glitch_CT'
   authorName = 'Jill'
   bartender = 'Jill Stingray'
   dayLabel = 'JILL’S ROOM'

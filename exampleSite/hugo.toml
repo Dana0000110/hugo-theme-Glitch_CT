@@ -1,4 +1,4 @@
-# GlitchCT · 示例站 / Example site · Hugo Extended ≥ 0.158.0
+# Glitch_CT · 示例站 / Example site · Hugo Extended ≥ 0.158.0
 # 先试用：在名为 GlitchCT 的主题目录运行 hugo server --source exampleSite --themesDir ../..
 # 已有博客：只在博客根目录 hugo.toml 顶部设置 theme，按需合并下列字段。同名表不要重复声明。
 # Existing site: set theme in your own hugo.toml. Merge individual keys into existing tables.
@@ -8,7 +8,7 @@
 # 01 · 站点 / Site — 顶层字段必须写在第一个 [表头] 之前 / Keep before the first table.
 theme = 'GlitchCT'                 # 与 themes/ 下文件夹名一致，注意大小写 / Exact theme folder name
 baseURL = 'https://example.org/'   # 换为完整公开地址，包含子路径和末尾 /，如 https://example.org/blog/
-title = '夜班手记'                  # 网站标题，导航、头图、页脚默认沿用 / Site title
+title = 'Glitch_CT'                  # 网站标题，导航、头图、页脚默认沿用 / Site title
 locale = 'zh-CN'                   # HTML 语言标记，不会翻译文章 / HTML locale, not content translation
 hasCJKLanguage = true              # 含中日韩文字时开启，影响字数与摘要 / CJK word counts and summaries
 enableEmoji = true                 # 支持 :smile: 等表情简码 / Emoji short names
@@ -59,7 +59,7 @@ mainSections = ['posts', 'articles'] # 首页、搜索、猫咪荐文 / Home fee
 # Home front matter overrides the corresponding home fields. Article bylines use author or params.authorName.
 [params]
   description = 'Glitch City 的吧台见闻、调酒配方和下班后的日常。' # 页面没有独立简介时的后备 / Fallback description
-  # brand = 'Night Shift'                  # 左上角短站名 / Navigation title
+  # brand = 'Glitch_CT'                  # 左上角短站名 / Navigation title
   # authorName = 'Jill'             # 文章默认署名，也是页脚和 About 的后备 / Default author
   # logo = 'images/logo.svg'        # 放在 static/images/ 下，省略使用主题图标 / Relative to static/
   # favicon = 'images/favicon.ico'  # 浏览器标签图标 / Browser tab icon
@@ -119,7 +119,7 @@ mainSections = ['posts', 'articles'] # 首页、搜索、猫咪荐文 / Home fee
 # Override under your site's assets/images/. Keep the built-in paths to use bundled artwork.
 [params.hero]
   enabled = true                   # 显示首页头图 / Show the entire hero
-  # title = '夜班手记'             # 覆盖头图标题 / Override the site title in the hero
+  # title = 'Glitch_CT'             # 覆盖头图标题 / Override the site title in the hero
   showTitle = true                 # 标题 / Title
   showActions = true               # 浏览日志和电台按钮 / Action buttons
   showClock = true                 # 读者本地时钟 / Local clock

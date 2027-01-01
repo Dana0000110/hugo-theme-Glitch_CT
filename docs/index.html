@@ -5,14 +5,14 @@
   <script src="appearance.js"></script>
   <link rel="stylesheet" href="keycaps.css">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GlitchCT · 主题手册</title>
-  <meta name="description" content="Hugo 主题 GlitchCT 的安装、个性化、文章写作与调酒配方图鉴。">
+  <title>Glitch_CT · 主题手册</title>
+  <meta name="description" content="Hugo 主题 Glitch_CT 的安装、个性化、文章写作与调酒配方图鉴。">
   <link rel="stylesheet" href="manual.css">
   <script src="manual.js" defer></script>
 </head>
 <body>
   <header><div class="wrap">
-    <a class="brand" href="#top">Glitch<span>CT</span></a>
+    <a class="brand" href="#top">Glitch<span>_CT</span></a>
     <a href="icons/index.html">图标查询 ↗</a>
     <a href="keyboard/index.html">交互键盘 ↗</a>
     <a href="shortcodes/index.html">短代码 ↗</a>
@@ -46,10 +46,9 @@
       <div class="pages">
         <section id="install">
           <h2>安装与预览</h2>
-          <p>想先逛逛 Jill 的公寓和夜班酒吧？<a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/tree/main/exampleSite">《夜班手记》示例站</a>随 <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/archive/refs/heads/main.zip">main 源码包</a> 更新。需要新版图钉调酒台，请使用这份源码包，解压后将 hugo-theme-Glitch_CT-main 改名为 GlitchCT。下方固定标签和 npm 仍对应发行时的版本。</p>
           <p>使用 Hugo Extended 即可建站。Git 或 ZIP 安装无需 Node.js，另可选用<a href="https://dana0000110.github.io/GlitchCT-Wiki/settings/#npm">npm 一键更新</a>。</p>
           <p>除官方美术素材外，主题自带的默认美术素材均由 AI 生成。官方素材的权利归相应权利人所有。</p>
-          <p>GlitchCT 是 Hugo 主题。已有博客只需要把主题装进 <code>themes/GlitchCT/</code>，再在<strong>站点自己的配置文件</strong>里启用它。保留原有的域名、文章和站点设置。首次使用 Hugo 时，可先用 <code>hugo new site my-blog</code> 创建站点。</p>
+          <p>Glitch_CT 是 Hugo 主题。已有博客只需要把主题装进 <code>themes/GlitchCT/</code>，再在<strong>站点自己的配置文件</strong>里启用它。保留原有的域名、文章和站点设置。首次使用 Hugo 时，可先用 <code>hugo new site my-blog</code> 创建站点。</p>
           <h3>1 · 放入主题目录</h3>
           <p><a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT">GitHub 主题仓库</a> · <a href="https://dana0000110.github.io/GlitchCT-Wiki/">在线手册</a> · <a href="https://dana0000110.github.io/GlitchCT-Wiki/settings/">配置速查</a> · <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/discussions">参与讨论</a></p>
           <p>使用 Hugo Extended 0.158.0 或更新版本。将解压出的主题文件夹命名为 <code>GlitchCT</code>，确认 <code>layouts/</code> 就在它下面。目录名大小写要与配置一致。</p>
@@ -64,7 +63,7 @@
         ├── assets/
         ├── static/
         └── exampleSite/   # 独立演示站</code></pre>
-          <h3>2 · 在站点启用 GlitchCT</h3>
+          <h3>2 · 在站点启用 Glitch_CT</h3>
           <p>打开 <code>my-blog/hugo.toml</code>，在第一个 <code>[表名]</code> 之前添加下面这一行。已有 <code>theme</code> 时修改原值即可。若使用分目录配置，就在现有的主配置文件里设置它。</p>
           <pre><code>theme = "GlitchCT"</code></pre>
           <p>在 <code>my-blog/</code> 运行 <code>hugo server</code>，打开终端显示的地址。示例内容不会进入你的博客。以下步骤在 Hugo Extended 0.165.0 验证过。</p>
@@ -100,10 +99,10 @@ hugo server -D</code></pre>
           <h2>站名与场景</h2>
           <p>导航栏与首图默认读站点的 <code>title</code>。在 <code>content/_index.md</code> 里写入两种模式的介绍和页脚信息。正文会成为夜间简介，日间没有单独填写时沿用这段文字。</p>
           <pre><code>+++
-title = '夜班手记'
+title = 'Glitch_CT'
 description = 'Glitch City 的吧台见闻、调酒配方和下班后的日常。'
 [params]
-  brand = 'Night Shift'
+  brand = 'Glitch_CT'
   authorName = 'Jill'
   bartender = 'Jill Stingray'
   dayLabel = 'JILL’S ROOM'
@@ -120,7 +119,7 @@ description = 'Glitch City 的吧台见闻、调酒配方和下班后的日常�
           <p>把个人首图放进 <code>assets/images/</code>，建议用 3∶1 横图，主要内容靠右，左侧给标题留白。在站点的 <code>hugo.toml</code> 追加下表，改成自己的文件名。标题、按钮与时钟都能单独关闭。设置 <code>enabled = false</code> 可隐藏整个首图。</p>
           <pre><code>[params.hero]
   enabled = true
-  title = '夜班手记'
+  title = 'Glitch_CT'
   dayImage = 'images/kotatsu-jill.png'
   nightImage = 'images/bar-interior.png'
   showTitle = true
@@ -560,7 +559,7 @@ searchExcerptLength = 240</code></pre>
         </section>
       </div>
     </div>
-    <footer>GlitchCT　/　非官方主题手册 <a href="#top">回到顶部 ↑</a></footer>
+    <footer>Glitch_CT　/　非官方主题手册 <a href="#top">回到顶部 ↑</a></footer>
   </main>
 </body>
 </html>

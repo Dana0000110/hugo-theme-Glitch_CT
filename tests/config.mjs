@@ -79,7 +79,7 @@ test('invalid options warn by key without printing private values or blocking an
   save('content/about.md', '+++\ntitle = "About"\nlayout = "about"\n+++\n');
   const log = hugo('--noBuildLock');
   for (const key of ['archiveView', 'searchExcerptLength', 'homePageSize', 'giscus']) {
-    assert.equal(log.split('GlitchCT: ').filter(line => line.startsWith('params.' + key) ||
+    assert.equal(log.split('Glitch_CT: ').filter(line => line.startsWith('params.' + key) ||
       line.startsWith('[params.' + key + ']')).length, 1, log);
   }
   assert.doesNotMatch(log, /private-placeholder|invalid-value/);
