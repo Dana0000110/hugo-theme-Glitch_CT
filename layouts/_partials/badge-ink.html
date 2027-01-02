@@ -1,0 +1,16 @@
+{{- /* Pick the higher-contrast foreground from the relative luminance of a validated RGB hex color. */ -}}
+{{- $rgb := strings.TrimPrefix "#" . -}}
+{{- $width := div (len $rgb) 3 -}}
+{{- $lum := 0.0 -}}
+{{- range $i, $weight := slice 0.2126 0.7152 0.0722 -}}
+  {{- $hex := substr $rgb (mul $i $width) $width -}}
+  {{- if eq $width 1 }}{{ $hex = print $hex $hex }}{{ end -}}
+  {{- $c := div (float (int (print "0x" $hex))) 255.0 -}}
+  {{- if le $c 0.04045 -}}
+    {{- $c = div $c 12.92 -}}
+  {{- else -}}
+    {{- $c = math.Pow (div (add $c 0.055) 1.055) 2.4 -}}
+  {{- end -}}
+  {{- $lum = add $lum (mul $weight $c) -}}
+{{- end -}}
+{{- return cond (gt $lum 0.179) "#000" "#fff" -}}

@@ -17,7 +17,7 @@ for (const [name, location] of [['Wiki', join(root,'docs/shortcodes/index.html')
     const dom = new JSDOM(readFileSync(file, 'utf8'));
     t.after(() => dom.window.close());
     const body = dom.window.document.querySelector('.cyber-prose');
-    assert.equal(sections.length, 21);
+    assert.equal(sections.length, 22);
     const anchors = Array.from(body.querySelectorAll('h3'));
     assert.equal(anchors.length, sections.length);
     for (const [i, section] of sections.entries()) {
@@ -35,8 +35,21 @@ for (const [name, location] of [['Wiki', join(root,'docs/shortcodes/index.html')
     assert.deepEqual([...body.querySelectorAll('gc-ftg')].map(el => el.textContent), ['236 LK','623MP','421MP','214+LP+LK','5MP > 236 HP','63214789632147896 HP']);
     const icons = body.querySelectorAll('svg.gc-mark');
     assert.deepEqual(Array.from(icons, el => el.getAttribute('aria-label')),
-      ['Java','LaTeX','GitHub','Python','C++','C#','VS Code','Hugo','Steam','Bilibili','Email','RSS']);
+      ['Java','LaTeX','GitHub','Python','C++','C#','VS Code','Hugo','Steam','Bilibili','Email','RSS','Hugo','GitHub','Hugo','GitHub','Hugo','GitHub','Hugo','GitHub','GitHub','Python']);
     assert.ok(Array.from(icons).every(el => el.querySelector('path') && el.getAttribute('role') === 'img'));
+    assert.equal(body.querySelectorAll('.gc-badge').length, 15);
+    for (const style of ['flat','plastic','pixel','metal-pixel']) {
+      const row = body.querySelectorAll('.gc-badge[data-style="' + style + '"]');
+      assert.equal(row[0].querySelector('.gc-badge-text').textContent,'Passing');
+      assert.match(row[1].querySelector('.gc-badge-text').textContent, /^\d+\.\d+/);
+      assert.equal(row[2].dataset.metric,'github-stars');
+      assert.equal(row[2].dataset.repo,'gohugoio/hugo');
+      assert.equal(row[2].querySelector('.gc-badge-text').textContent,'—');
+    }
+    assert.ok(dom.window.document.querySelector('#gc-badge-script, script[src*="badges."]'));
+    assert.equal(body.querySelector('.gc-badge-link[href="#icons"]').getAttribute('href'), '#icons');
+    assert.ok(body.querySelector('.gc-badge[data-color=pink] .gc-mark-hugo'));
+    assert.ok(!body.querySelector('pre .gc-badge'));
     assert.ok(!body.querySelector('pre .gc-mark'));
     const plain = [...body.querySelectorAll('p > code')].map(el => el.textContent);
     assert.ok(plain.includes('Java') && plain.includes('\\MyTool'));

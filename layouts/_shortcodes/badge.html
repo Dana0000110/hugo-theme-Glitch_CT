@@ -1,0 +1,63 @@
+{{- /* A one-part caption, a label/value pair, or a public project metric. */ -}}
+{{- $opts := dict -}}
+{{- if .IsNamedParams -}}
+  {{- $opts = .Params -}}
+{{- else if gt (len .Params) 1 -}}
+  {{- $opts = dict "label" (.Get 0) "message" (.Get 1) "color" (.Get 2) "style" (.Get 3) -}}
+{{- else -}}
+  {{- $opts = dict "text" (.Get 0) -}}
+{{- end -}}
+{{- $style := lower ($opts.style | default site.Params.badge.style | default "flat") -}}
+{{- if eq $style "metal+pixel" }}{{ $style = "metal-pixel" }}{{ end -}}
+{{- if not (in (slice "flat" "plastic" "pixel" "metal-pixel") $style) }}{{ $style = "flat" }}{{ end -}}
+{{- $label := $opts.label -}}
+{{- $text := $opts.message -}}
+{{- if not (isset $opts "message") }}{{ $text = $opts.text }}{{ end -}}
+{{- $icon := $opts.icon -}}
+{{- $color := $opts.color -}}
+{{- $href := $opts.href -}}
+{{- $type := $opts.type | default "" -}}
+{{- $metrics := dict "github-stars" "Stars" "github-forks" "Forks" "github-release" "Release" -}}
+{{- $repo := "" -}}
+{{- if eq $type "hugo-version" -}}
+  {{- $label = $label | default "Hugo" -}}
+  {{- $icon = $icon | default "hugo" -}}
+  {{- $color = $color | default "pink" -}}
+  {{- $text = hugo.Version -}}
+{{- else if isset $metrics $type -}}
+  {{- $repo = $opts.repo | default "" -}}
+  {{- if or (not (findRE "^[a-zA-Z0-9][a-zA-Z0-9-]*/[a-zA-Z0-9_.-]+$" $repo)) (hasSuffix $repo "/.") (hasSuffix $repo "/..") -}}
+    {{- errorf "badge: supply a public repo as owner/name at %s" .Position -}}
+  {{- end -}}
+  {{- $label = $label | default (index $metrics $type) -}}
+  {{- $icon = $icon | default "github" -}}
+  {{- $color = $color | default "amber" -}}
+  {{- $href = $href | default (printf "https://github.com/%s%s" $repo (cond (eq $type "github-release") "/releases" "")) -}}
+  {{- $text = $opts.fallback | default "—" -}}
+  {{- .Page.Store.Set "gc-github-badges" true -}}
+{{- else if $type -}}
+  {{- errorf "badge: unknown type %q at %s" $type .Position -}}
+{{- end -}}
+{{- if or (eq $text nil) (not (strings.TrimSpace (string $text))) -}}
+  {{- errorf "badge: supply text or a label and message at %s" .Position -}}
+{{- end -}}
+{{- $color = lower ($color | default "cyan") -}}
+{{- $hex := findRE "^#([0-9a-f]{3}|[0-9a-f]{6})$" $color -}}
+{{- if $href }}<a class="gc-badge-link" href="{{ $href }}">{{ end -}}
+<span class="gc-badge" data-style="{{ $style }}"
+  {{- if $hex }} style="{{ printf "--badge-color:%s;--badge-ink:%s" $color (partial "badge-ink.html" $color) | safeCSS }}"{{ else }} data-color="{{ $color }}"{{ end -}}
+  {{- if $repo }} data-repo="{{ $repo }}" data-metric="{{ $type }}"{{ end }}>
+  {{- $mark := "" -}}
+  {{- with $icon -}}
+    {{- $key := lower (string .) -}}
+    {{- $mark = partialCached "mark.html" $key $key -}}
+  {{- end -}}
+  {{- if or $label $mark -}}
+    <span class="gc-badge-label">
+      {{- with $mark }}<span class="gc-badge-icon" aria-hidden="true">{{ . }}</span>{{ end -}}
+      {{- with $label }}<span>{{ . }}</span><span class="sr-only">: </span>{{ end -}}
+    </span>
+  {{- end -}}
+  <span class="gc-badge-text">{{ $text }}</span>
+</span>
+{{- if $href }}</a>{{ end -}}

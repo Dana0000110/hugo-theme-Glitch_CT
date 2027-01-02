@@ -5,12 +5,12 @@ slug = "glitchct-shortcodes.html"
 cover = "bar-small.webp"
 categories = ["Hugo博客"]
 tags = ["Glitch_CT", "Shortcodes"]
-description = "从单张配图到可切换的画廊，从一条提示到 12 种日夜横幅。21 组可复制的实用示例，含选项卡、步骤和 Mermaid 流程图。"
+description = "从单张配图到可切换的画廊，从一条提示到 12 种日夜横幅。22 组可复制的实用示例，含选项卡、步骤和 Mermaid 流程图。"
 +++
 
-想给文章加一组照片、一段视频，或者一条能藏住答案的提示？这里有 **21 组短代码与 Markdown 示例**。每节先展示效果，再给出生成它的 Markdown。点代码框右上角的「复制」，就能把同样的效果带到自己的文章里。
+想给文章加一组照片、一段视频，或者一条能藏住答案的提示？这里有 **22 组短代码与 Markdown 示例**。每节先展示效果，再给出生成它的 Markdown。点代码框右上角的「复制」，就能把同样的效果带到自己的文章里。
 
-赶时间可以直接看 [行内图标](#icons)、[画廊](#gallery)、[12 种横幅](#admonition-list) 和 [播放器](#music)。写教程可以直接看 [选项卡](#tabs)、[步骤](#steps)、[引用提示](#alerts) 和 [流程图](#mermaid)。导航栏的日夜开关能随时切换配色。
+赶时间可以直接看 [行内图标](#icons)、[行内徽章](#badge)、[画廊](#gallery)、[12 种横幅](#admonition-list) 和 [播放器](#music)。写教程可以直接看 [选项卡](#tabs)、[步骤](#steps)、[引用提示](#alerts) 和 [流程图](#mermaid)。导航栏的日夜开关能随时切换配色。
 
 用 Hugo Extended 和 Glitch_CT 预览文章。配图示例采用页面包，把图片与文章的 `index.md` 放在同一目录，复制时换成自己的文件名。成对的短代码要保留结束标签，块级示例上下各留一个空行。
 
@@ -33,6 +33,66 @@ description = "从单张配图到可切换的画廊，从一条提示到 12 种�
 也可以试试 `\Steam`、`\Bilibili`、`\Email` 和 `\RSS`。常见缩写如 JS、TS、CPP 可以直接用。更多名称可查 [Simple Icons](https://simpleicons.org/) 的图标标识符。LaTeX 默认显示排版字标，LaTeXProject 显示项目图标。
 
 只有整段行内代码与图标名匹配才会替换。普通的 `Java`、未收录的 `\MyTool` 和上方代码框中的内容都会保留。
+
+### badge　行内徽章 {#badge}
+
+同一组数据，四种外观。左边是属性，右边是值。第一枚是示范文字，第二枚读取构建本站的 Hugo 版本，第三枚可点击，显示 Hugo 公开仓库的星标数。切换日夜模式看看差别。
+
+**flat**\
+{{< badge "Build" "Passing" "green" "flat" >}}
+{{< badge type="hugo-version" style="flat" >}}
+{{< badge type="github-stars" repo="gohugoio/hugo" style="flat" >}}
+
+**plastic**\
+{{< badge "Build" "Passing" "green" "plastic" >}}
+{{< badge type="hugo-version" style="plastic" >}}
+{{< badge type="github-stars" repo="gohugoio/hugo" style="plastic" >}}
+
+**pixel**\
+{{< badge "Build" "Passing" "green" "pixel" >}}
+{{< badge type="hugo-version" style="pixel" >}}
+{{< badge type="github-stars" repo="gohugoio/hugo" style="pixel" >}}
+
+**metal-pixel**\
+{{< badge "Build" "Passing" "green" "metal-pixel" >}}
+{{< badge type="hugo-version" style="metal-pixel" >}}
+{{< badge type="github-stars" repo="gohugoio/hugo" style="metal-pixel" >}}
+
+{{< badge "营业中" >}}
+{{< badge text="行内图标" icon="GitHub" color="amber" href="#icons" >}}
+{{< badge label="Python" message="3.12" icon="py" color="#7299ef" >}}
+
+```md
+**flat**\
+{{</* badge "Build" "Passing" "green" "flat" */>}}
+{{</* badge type="hugo-version" style="flat" */>}}
+{{</* badge type="github-stars" repo="gohugoio/hugo" style="flat" */>}}
+
+**plastic**\
+{{</* badge "Build" "Passing" "green" "plastic" */>}}
+{{</* badge type="hugo-version" style="plastic" */>}}
+{{</* badge type="github-stars" repo="gohugoio/hugo" style="plastic" */>}}
+
+**pixel**\
+{{</* badge "Build" "Passing" "green" "pixel" */>}}
+{{</* badge type="hugo-version" style="pixel" */>}}
+{{</* badge type="github-stars" repo="gohugoio/hugo" style="pixel" */>}}
+
+**metal-pixel**\
+{{</* badge "Build" "Passing" "green" "metal-pixel" */>}}
+{{</* badge type="hugo-version" style="metal-pixel" */>}}
+{{</* badge type="github-stars" repo="gohugoio/hugo" style="metal-pixel" */>}}
+
+{{</* badge "营业中" */>}}
+{{</* badge text="行内图标" icon="GitHub" color="amber" href="#icons" */>}}
+{{</* badge label="Python" message="3.12" icon="py" color="#7299ef" */>}}
+```
+
+**写法**　文章和 About 都能用。依次写标签、值、颜色、样式，或用 `label` 和 `message` 命名。只写一段文字或使用 `text` 就是单段徽章。图标名 `icon` 不用加反斜杠，`href` 支持网址、站内路径和锚点。
+
+**外观**　`style` 可选 `flat`（默认）、`plastic`、`pixel`、`metal-pixel`。最后一款也可以写成 `metal+pixel`，日间是暖铜铭牌，夜间是冷银铭牌。在站点配置的 `[params.badge]` 下设置 `style = "pixel"` 可以统一默认样式，短码里的值优先。`color` 支持 `cyan`、`pink`、`green`、`amber`、`violet`、`blue`、`red` 以及 `#RGB`、`#RRGGBB`。仅前两种跟随调酒配色。
+
+**动态数据**　`hugo-version` 在本地构建时生成。用 `github-stars`、`github-forks`、`github-release` 分别显示星标数、派生数、公开发布的版本标签（含预发布）。`repo` 填公开仓库的 `所有者/仓库名`。徽章接近视口时浏览器才会访问 GitHub API，结果在当前标签页缓存 10 分钟。网络不可用或禁用脚本时显示 `—`，可用 `fallback` 自定义。
 
 ### 1 · figure　带图注的插图 {#figure}
 

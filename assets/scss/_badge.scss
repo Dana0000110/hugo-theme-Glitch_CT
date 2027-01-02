@@ -1,0 +1,144 @@
+// The nameplate follows the room. Status colours stay meaningful across cocktails.
+.gc-badge-link, .cyber-prose a.gc-badge-link {
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: middle;
+  text-decoration: none;
+  border-radius: 3px;
+  &:hover .gc-badge, &:focus-visible .gc-badge {
+    outline: 1px solid var(--badge-color);
+    outline-offset: 2px;
+  }
+  &:hover .gc-badge-text, &:focus-visible .gc-badge-text {
+    text-decoration: underline;
+    text-underline-offset: .13em;
+  }
+}
+.gc-badge {
+  --badge-base: #44435a;
+  --badge-color: var(--cyan);
+  --badge-ink: #10111d;
+  &[data-color=pink] { --badge-color: var(--pink); }
+  &[data-color=green] { --badge-color: #69dfaa; }
+  &[data-color=amber] { --badge-color: #ffcb70; }
+  &[data-color=violet] { --badge-color: #c5a3ff; }
+  &[data-color=blue] { --badge-color: #7ac6ff; }
+  &[data-color=red] { --badge-color: #ff8188; }
+  [data-mode=day] & {
+    --badge-base: #584940;
+    --badge-ink: #fff;
+    &[data-color=green] { --badge-color: #20734b; }
+    &[data-color=amber] { --badge-color: #955008; }
+    &[data-color=violet] { --badge-color: #725097; }
+    &[data-color=blue] { --badge-color: #205f96; }
+    &[data-color=red] { --badge-color: #b03242; }
+  }
+
+  display: inline-flex;
+  vertical-align: middle;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 3px;
+  color: #fff;
+  background: var(--badge-base);
+  font: 500 .79em/1.3 Verdana, var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .015em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  &-label, &-text {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    padding: .2em .58em;
+  }
+  &-label { gap: .38em; }
+  &-label > span:not(.gc-badge-icon) { min-width: 0; }
+  &-icon {
+    display: inline-flex;
+    flex: none;
+    .gc-mark { margin: 0; }
+  }
+  &-text {
+    background: var(--badge-color);
+    color: var(--badge-ink);
+    font-weight: 700;
+  }
+  &[data-style=plastic] {
+    border-radius: .42em;
+    text-shadow: 0 1px 1px #0006;
+    .gc-badge-label, .gc-badge-text {
+      padding-block: .25em;
+      background-image: linear-gradient(to bottom, #fff7, #fff2 45%, #0001 49%, transparent 82%, #fff2);
+      box-shadow: inset 0 1px #fff6, inset 0 -2px #0003, inset 0 0 0 1px #0002;
+    }
+    .gc-badge-text { text-shadow: none; }
+  }
+  &[data-style=pixel], &[data-style=metal-pixel] {
+    border-radius: 0;
+    clip-path: polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 4px) 0,
+      calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,
+      100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),
+      calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),
+      2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px));
+    font: 400 1.22em/1 var(--pixel), var(--sans);
+    letter-spacing: .025em;
+    .gc-badge-label, .gc-badge-text {
+      padding: 2px 9px 4px;
+      box-shadow: inset 0 2px #fff4, inset 0 -3px #0005;
+      font-weight: inherit;
+    }
+    .gc-badge-label { gap: .25em; }
+    .gc-badge-icon { font-size: .68em; }
+    .gc-badge-text { border-left: 2px solid var(--bg); }
+    .gc-badge-text:only-child { border-left: 0; }
+  }
+  // Stamped nameplate, two recessed fasteners and an inset enamel readout.
+  &[data-style=metal-pixel] {
+    --metal-light: #eff6ff;
+    --metal-face: #b5c1d8;
+    --metal-edge: #697591;
+    --metal-dark: #343c56;
+    --metal-ink: #161b2d;
+    [data-mode=day] & {
+      --metal-light: #fff2cd;
+      --metal-face: #e4b986;
+      --metal-edge: #ac754f;
+      --metal-dark: #68412e;
+      --metal-ink: #321d19;
+    }
+    padding: 3px 4px 4px;
+    background:
+      linear-gradient(115deg, transparent 12%, #fff4 12%, #fff4 19%, transparent 19%, transparent 22%, #fff4 22%, #fff4 24%, transparent 24%),
+      repeating-linear-gradient(0deg, #fff1 0, #fff1 1px, #00000008 1px, #00000008 2px),
+      linear-gradient(var(--metal-face), var(--metal-light) 18%, var(--metal-face) 48%, var(--metal-edge) 49%, var(--metal-face) 56%, var(--metal-light) 88%, var(--metal-face));
+    box-shadow: inset 0 1px var(--metal-light), inset 0 -2px var(--metal-dark),
+                inset 0 -3px var(--metal-edge), inset 0 0 0 2px var(--metal-edge);
+    .gc-badge-label {
+      position: relative;
+      color: var(--metal-ink);
+      text-shadow: 0 1px var(--metal-light);
+      box-shadow: none;
+      padding: 0 9px 0 10px;
+      &::before, &::after {
+        content: "";
+        position: absolute;
+        left: 1px;
+        width: 3px;
+        height: 3px;
+        background: var(--metal-dark);
+        box-shadow: inset 1px 1px var(--metal-edge), 0 1px var(--metal-light);
+      }
+      &::before { top: 2px; }
+      &::after { bottom: 2px; }
+    }
+    .gc-badge-text {
+      border: 0;
+      padding: 1px 8px 2px;
+      background-image: linear-gradient(110deg, transparent 57%, #fff1 57%, #fff1 72%, transparent 72%);
+      box-shadow: 0 -1px var(--metal-dark), 0 1px var(--metal-light),
+                  inset 0 0 0 1px var(--metal-dark), inset 0 3px #0003, inset 0 -2px #fff5;
+    }
+  }
+}

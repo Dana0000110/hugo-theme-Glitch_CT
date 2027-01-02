@@ -67,6 +67,7 @@ disableKinds = ['taxonomy', 'term', 'RSS', 'sitemap', '404', 'section']
 </div>
 {{ $js := resources.Get "js/main.js" | js.Build (dict "minify" true) }}
 <script>{{ $js.Content | safeJS }}</script>
+{{ with resources.Get "js/badges.js" | js.Build (dict "minify" true) }}<script id="gc-badge-script">{{ .Content | safeJS }}</script>{{ end }}
 </body>
 </html>`);
   execFileSync('hugo', ['--source',dir,'--noBuildLock','--quiet'], {stdio:'inherit'});
@@ -86,14 +87,14 @@ disableKinds = ['taxonomy', 'term', 'RSS', 'sitemap', '404', 'section']
     .replace(/<h3 id="ftg">[^<]*<\/h3>/, '$&<p><a href="../keyboard/index.html#ftg">打开街机指令编辑器 ↗</a></p>')
     .replaceAll('="/glitchct-shortcodes.html/', '="./');
   assert.ok(html.includes('href="../index.html#writing"'));
-  assert.equal((html.match(/<h3 id="/g) || []).length, 21);
-  assert.equal((html.match(/<div class="highlight"/g) || []).length, 21);
+  assert.equal((html.match(/<h3 id="/g) || []).length, 22);
+  assert.equal((html.match(/<div class="highlight"/g) || []).length, 22);
   for (const name of readdirSync(output).filter(name => name.endsWith('.webp'))) {
     assert.ok(html.includes('./' + name), name);
     save(name, readFileSync(join(output, name)));
   }
   save('index.html', html.replaceAll('\r\n', '\n').replace(/^[ \t]+$/gm, ''));
-  console.log('Wiki · 21 writing examples');
+  console.log('Wiki · 22 writing examples');
 } finally {
   rmSync(dir, {recursive:true, force:true});
 }

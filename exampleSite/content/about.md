@@ -6,6 +6,8 @@ description = '从 Jill 的公寓到 VA-11 HALL-A，体验 Glitch_CT 的日夜�
 
 ## 吧台这边
 
+{{< badge label="Glitch_CT" message="夜班手记" icon="Hugo" color="pink" style="metal-pixel" >}} {{< badge type="hugo-version" style="plastic" color="blue" >}} {{< badge text="写作指南" color="amber" href="#写下你的夜班" >}}
+
 我是 Jill。上班时隔着吧台听人讲故事，回家以后，轮到我讲给 Fore 听。它很少插嘴，除非饭碗空了。
 
 这里是 Glitch_CT 的示例站。切到日间，摸摸被炉旁的 Fore，让它替你挑一篇。到了夜里，吧台就归你了。

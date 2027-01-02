@@ -13,3 +13,8 @@
     {{- end }}
   {{- end }}
 {{- end }}
+{{- if .Store.Get "gc-github-badges" }}
+  {{- with resources.Get "js/badges.js" | js.Build (dict "minify" true) | fingerprint }}
+    <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+  {{- end }}
+{{- end }}

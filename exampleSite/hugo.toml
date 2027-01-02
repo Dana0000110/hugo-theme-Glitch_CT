@@ -202,6 +202,9 @@ mainSections = ['posts', 'articles'] # 首页、搜索、猫咪荐文 / Home fee
   category = ''                    # data-category
   categoryId = ''                  # data-category-id
 
+# [params.badge]                   # 短码可单独覆盖 / Individual badge shortcodes take precedence
+#   style = 'flat'                 # flat / plastic / pixel / metal-pixel
+
 # [params.typeit]                  # 短码上的参数优先，时间单位为毫秒 / Shortcode overrides, times in ms
 #   speed = 55                     # 打字间隔 / Typing interval
 #   deleteSpeed = 30               # 删除间隔 / Deletion interval

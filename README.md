@@ -8,9 +8,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.3"><strong>Releases · v0.1.0-beta.3</strong></a> ·
-  <a href="https://gohugo.io/installation/">Hugo Extended ≥ 0.158.0</a> ·
-  <a href="LICENSE">MITNC-1.0</a>
+  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.3"><picture><source media="(prefers-color-scheme: light)" srcset="docs/badges/release-day.png"><img src="docs/badges/release-night.png" alt="发行版 v0.1.0-beta.3" width="209" height="30"></picture></a>
+  <a href="https://gohugo.io/installation/"><picture><source media="(prefers-color-scheme: light)" srcset="docs/badges/hugo-day.png"><img src="docs/badges/hugo-night.png" alt="Hugo Extended ≥ 0.158.0" width="224" height="30"></picture></a>
+  <a href="LICENSE"><picture><source media="(prefers-color-scheme: light)" srcset="docs/badges/license-day.png"><img src="docs/badges/license-night.png" alt="许可证 MITNC-1.0" width="162" height="30"></picture></a>
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
 </a>
 
 - **阅读**　日夜模式跟随系统，支持文章搜索、年表归档，目录随阅读进度高亮。
-- **写作**　代码高亮、公式、图表与 [21 组短码示例](https://dana0000110.github.io/GlitchCT-Wiki/shortcodes/)，另有[图标查询](https://dana0000110.github.io/GlitchCT-Wiki/icons/)和[交互键盘](https://dana0000110.github.io/GlitchCT-Wiki/keyboard/)。
+- **写作**　代码高亮、公式、图表与 [22 组短码示例](https://dana0000110.github.io/GlitchCT-Wiki/shortcodes/)，包括[行内徽章](https://dana0000110.github.io/GlitchCT-Wiki/shortcodes/#badge)。另有[图标查询](https://dana0000110.github.io/GlitchCT-Wiki/icons/)和[交互键盘](https://dana0000110.github.io/GlitchCT-Wiki/keyboard/)。
 - **互动**　白天摸猫荐文，夜晚调酒换色。可单独设置 [About](https://dana0000110.github.io/GlitchCT-Wiki/#about) 和[日夜电台](https://dana0000110.github.io/GlitchCT-Wiki/#radio)。
 
 ## 快速开始
