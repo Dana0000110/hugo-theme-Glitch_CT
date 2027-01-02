@@ -1,12 +1,12 @@
 # Glitch_CT · 示例站 / Example site · Hugo Extended ≥ 0.158.0
-# 先试用：在名为 GlitchCT 的主题目录运行 hugo server --source exampleSite --themesDir ../..
+# 先试用：在名为 Glitch_CT 的主题目录运行 hugo server --source exampleSite --themesDir ../..
 # 已有博客：只在博客根目录 hugo.toml 顶部设置 theme，按需合并下列字段。同名表不要重复声明。
 # Existing site: set theme in your own hugo.toml. Merge individual keys into existing tables.
 # 示例使用 articles 和 posts 两个栏目。自己的站点请按实际目录调整。请勿填写密码、私钥或访问令牌。
 # This demo uses two sections. Adjust mainSections to your content. Never put secrets here.
 
 # 01 · 站点 / Site — 顶层字段必须写在第一个 [表头] 之前 / Keep before the first table.
-theme = 'GlitchCT'                 # 与 themes/ 下文件夹名一致，注意大小写 / Exact theme folder name
+theme = 'Glitch_CT'                 # 与 themes/ 下文件夹名一致，注意大小写 / Exact theme folder name
 baseURL = 'https://example.org/'   # 换为完整公开地址，包含子路径和末尾 /，如 https://example.org/blog/
 title = 'Glitch_CT'                  # 网站标题，导航、头图、页脚默认沿用 / Site title
 locale = 'zh-CN'                   # HTML 语言标记，不会翻译文章 / HTML locale, not content translation

@@ -2,7 +2,7 @@
 import { spawnSync } from 'node:child_process'
 import { cpSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const repo = 'Dana0000110/hugo-theme-Glitch_CT'
@@ -47,12 +47,16 @@ async function update(args) {
     throw Error('Choose an npm-compatible tag (v0.1.0-beta.2 or newer). For beta.1 use Git or ZIP.')
   }
 
-  const dir = resolve('node_modules/glitchct')
+  // beta.2 and beta.3 installed by package name. Keep that directory on in-place updates.
+  const installed = realpathSync(fileURLToPath(new URL('../', import.meta.url)))
+  const name = basename(installed)
+  if (!['Glitch_CT', 'glitchct'].includes(name)) throw Error('Unexpected theme directory.')
+  const dir = resolve('node_modules', name)
   const current = 'v' + read(join(dir, 'package.json')).version
   const project = read('package.json')
   const npm = process.env.npm_execpath
-  if (!npm || !version(current) || project.devDependencies?.glitchct !== archive(current) ||
-      lstatSync(dir).isSymbolicLink() || realpathSync(dir) !== realpathSync(fileURLToPath(new URL('../', import.meta.url)))) {
+  if (!npm || !version(current) || project.devDependencies?.[name] !== archive(current) ||
+      lstatSync(dir).isSymbolicLink() || realpathSync(dir) !== installed) {
     throw Error('Run the npm script in a site with Glitch_CT installed from a tagged archive.')
   }
   const target = explicit ? args[1] : await latest(current)
@@ -64,14 +68,17 @@ async function update(args) {
   const backups = join(homedir(), '.glitchct', 'backups')
   mkdirSync(backups, { recursive: true, mode: 0o700 })
   const backup = mkdtempSync(join(backups, current + '-'))
-  cpSync(dir, join(backup, 'glitchct'), { recursive: true, verbatimSymlinks: true, errorOnExist: true, force: false })
+  cpSync(dir, join(backup, name), { recursive: true, verbatimSymlinks: true, errorOnExist: true, force: false })
   console.log('Saved previous theme:', backup)
   const result = spawnSync(process.execPath, [npm, 'install', '--include=dev', '--save-dev',
-    '--ignore-scripts', '--no-audit', '--no-fund', archive(target)], { stdio: 'inherit' })
+    '--ignore-scripts', '--no-audit', '--no-fund', name + '@' + archive(target)], { stdio: 'inherit' })
   if (result.error) throw result.error
   if (result.status !== 0 || 'v' + read(join(dir, 'package.json')).version !== target ||
-      read('package.json').devDependencies?.glitchct !== archive(target)) {
+      read('package.json').devDependencies?.[name] !== archive(target)) {
     throw Error('Could not verify installation. Check the npm output and saved theme.')
+  }
+  if (name === 'Glitch_CT' && compare(target, 'v0.1.0-beta.4') < 0) {
+    console.log('This older updater expects the legacy directory. To return, back up edits and repeat the npm install command in the Wiki.')
   }
   console.log(`Installed Glitch_CT ${target}. Preview with hugo server -D`)
 }

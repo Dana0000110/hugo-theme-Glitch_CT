@@ -20,12 +20,12 @@
   <main class="wrap" id="top">
     <div class="hero">
       <div class="off-shift">
-        <span>JILL’S ROOM &nbsp; / &nbsp; v0.1.0-beta.3</span>
+        <span>JILL’S ROOM &nbsp; / &nbsp; v0.1.0-beta.4</span>
         <h1>先在被炉边坐一会儿</h1>
         <p>Fore 睡着了。趁它还没醒，给博客起个名字吧。</p>
       </div>
       <div class="on-shift">
-        <span>VA-11 HALL-A &nbsp; / &nbsp; v0.1.0-beta.3</span>
+        <span>VA-11 HALL-A &nbsp; / &nbsp; v0.1.0-beta.4</span>
         <h1>今晚，你来当班</h1>
         <p>点唱机响了。第一单，Sugar&nbsp;Rush。</p>
       </div>
@@ -48,24 +48,24 @@
           <h2>安装与预览</h2>
           <p>使用 Hugo Extended 即可建站。Git 或 ZIP 安装无需 Node.js，另可选用<a href="https://dana0000110.github.io/GlitchCT-Wiki/settings/#npm">npm 一键更新</a>。</p>
           <p>除官方美术素材外，主题自带的默认美术素材均由 AI 生成。官方素材的权利归相应权利人所有。</p>
-          <p>Glitch_CT 是 Hugo 主题。已有博客只需要把主题装进 <code>themes/GlitchCT/</code>，再在<strong>站点自己的配置文件</strong>里启用它。保留原有的域名、文章和站点设置。首次使用 Hugo 时，可先用 <code>hugo new site my-blog</code> 创建站点。</p>
+          <p>Glitch_CT 是 Hugo 主题。已有博客只需要把主题装进 <code>themes/Glitch_CT/</code>，再在<strong>站点自己的配置文件</strong>里启用它。保留原有的域名、文章和站点设置。首次使用 Hugo 时，可先用 <code>hugo new site my-blog</code> 创建站点。</p>
           <h3>1 · 放入主题目录</h3>
-          <p><a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT">GitHub 主题仓库</a> · <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.3">Releases</a> · <a href="https://dana0000110.github.io/GlitchCT-Wiki/">在线手册</a> · <a href="https://dana0000110.github.io/GlitchCT-Wiki/settings/">配置速查</a> · <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/discussions">参与讨论</a></p>
-          <p>使用 Hugo Extended 0.158.0 或更新版本。将解压出的主题文件夹命名为 <code>GlitchCT</code>，确认 <code>layouts/</code> 就在它下面。目录名大小写要与配置一致。</p>
+          <p><a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT">GitHub 主题仓库</a> · <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.4">Releases</a> · <a href="https://dana0000110.github.io/GlitchCT-Wiki/">在线手册</a> · <a href="https://dana0000110.github.io/GlitchCT-Wiki/settings/">配置速查</a> · <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/discussions">参与讨论</a></p>
+          <p>使用 Hugo Extended 0.158.0 或更新版本。将解压出的主题文件夹命名为 <code>Glitch_CT</code>，确认 <code>layouts/</code> 就在它下面。目录名大小写要与配置一致。</p>
           <p>想先试用，在主题目录运行 <code>hugo server --source exampleSite --themesDir ../..</code>。完整配置注释见主题包内的 <code>exampleSite/hugo.toml</code>。</p>
           <pre><code>my-blog/
 ├── hugo.toml              # 你的站点配置
 ├── content/               # 你的文章
 ├── assets/                # 自定义图片和样式
 └── themes/
-    └── GlitchCT/          # 更新主题只更新这里
+    └── Glitch_CT/          # 更新主题只更新这里
         ├── layouts/
         ├── assets/
         ├── static/
         └── exampleSite/   # 独立演示站</code></pre>
           <h3>2 · 在站点启用 Glitch_CT</h3>
           <p>打开 <code>my-blog/hugo.toml</code>，在第一个 <code>[表名]</code> 之前添加下面这一行。已有 <code>theme</code> 时修改原值即可。若使用分目录配置，就在现有的主配置文件里设置它。</p>
-          <pre><code>theme = "GlitchCT"</code></pre>
+          <pre><code>theme = "Glitch_CT"</code></pre>
           <p>在 <code>my-blog/</code> 运行 <code>hugo server</code>，打开终端显示的地址。示例内容不会进入你的博客。以下步骤在 Hugo Extended 0.165.0 验证过。</p>
           <p>发布时，在博客根目录运行 <code>hugo --minify</code>，将生成的 <code>public/</code> 目录中的文件上传到网站根目录。</p>
           <details><summary>新建文章和 About 草稿</summary>
@@ -90,9 +90,9 @@ hugo server -D</code></pre>
   enableJukebox = true</code></pre>
           </details>
           <h3>3 · 更新主题，保留站点设置</h3>
-          <p>更新时只替换 <code>themes/GlitchCT/</code>，使用 Git 子模块安装时只更新该子模块。请勿用主题或示例站的 <code>hugo.toml</code> 覆盖站点配置。自定义样式放在站点的 <code>assets/css/glitchct-custom.css</code>。如果以前直接改过主题文件，先备份并迁出这些改动。</p>
+          <p>更新时只替换 <code>themes/Glitch_CT/</code>，使用 Git 子模块安装时只更新该子模块。请勿用主题或示例站的 <code>hugo.toml</code> 覆盖站点配置。自定义样式放在站点的 <code>assets/css/glitchct-custom.css</code>。如果以前直接改过主题文件，先备份并迁出这些改动。</p>
           <details><summary>只想预览示例站？</summary>
-            <p>在 <code>themes/GlitchCT/</code> 目录中运行以下命令。演示站有自己的 <code>exampleSite/hugo.toml</code> 和 <code>exampleSite/content/</code>，无需修改博客。</p>
+            <p>在 <code>themes/Glitch_CT/</code> 目录中运行以下命令。演示站有自己的 <code>exampleSite/hugo.toml</code> 和 <code>exampleSite/content/</code>，无需修改博客。</p>
             <pre><code>hugo server --source exampleSite --themesDir ../..</code></pre>
           </details>
         </section>

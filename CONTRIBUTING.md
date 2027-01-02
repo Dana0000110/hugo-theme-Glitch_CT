@@ -1,6 +1,6 @@
 # 参与 Glitch_CT 测试
 
-欢迎从 [示例站](exampleSite/) 入手。进入名为 GlitchCT 的主题根目录，运行下面的命令。
+欢迎从 [示例站](exampleSite/) 入手。进入名为 Glitch_CT 的主题根目录，运行下面的命令。
 
 ```sh
 hugo server --source exampleSite --themesDir ../..
@@ -9,6 +9,16 @@ hugo server --source exampleSite --themesDir ../..
 先只改一项设置，比较首页、文章与 About，再切换日夜模式和屏幕宽度。配置不明白的地方欢迎到 [Discussions](https://github.com/Dana0000110/hugo-theme-Glitch_CT/discussions) 讨论。
 
 能稳定复现的问题请发到 [Issues](https://github.com/Dana0000110/hugo-theme-Glitch_CT/issues/new/choose)。请附主题版本、Hugo 版本、设备或浏览器、最少的复现步骤、预期和实际结果。请使用示例值，移除域名、个人资料、本机路径、凭据及截图里的隐私信息。
+
+## 安装目录与发行包
+
+站点配置中的 `theme = "Glitch_CT"` 必须与安装目录同名。Git 和 ZIP 使用 `themes/Glitch_CT/`，npm 用显式别名安装到 `node_modules/Glitch_CT/`。保留内部包名 `glitchct`，以便旧版更新器原地升级。不要改写已发布的标签。
+
+发布前同步包版本、两份 README 的链接和版本徽章、示例及在线与离线手册。在主题根目录用已验证的标签生成安装包，并在空站解压验证。以下命令以当前版本为例。
+
+```sh
+git archive --format=zip --prefix=Glitch_CT/ -o ../Glitch_CT-v0.1.0-beta.4.zip v0.1.0-beta.4 archetypes assets layouts static hugo.toml theme.toml LICENSE LICENSES THIRD_PARTY.md exampleSite
+```
 
 ## 维护文档与运行测试
 

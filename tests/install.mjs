@@ -10,15 +10,32 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const packageFiles = ['archetypes', 'assets', 'layouts', 'static', 'theme.toml', 'hugo.toml', 'exampleSite'];
 
-test('theme installs under themes/GlitchCT and upgrades without replacing any host files', t => {
+test('theme metadata, demo, installation paths and release links agree', () => {
+  const source = file => readFileSync(join(root, file), 'utf8');
+  const tag = 'v' + JSON.parse(source('package.json')).version;
+  const name = source('theme.toml').match(/^name = '([^']+)'/m)[1];
+  assert.equal(name, 'Glitch_CT');
+  assert.equal(source('exampleSite/hugo.toml').match(/^theme = '([^']+)'/m)[1], name);
+  assert.equal(source('theme.toml').match(/^min_version = '([^']+)'/m)[1],
+    source('hugo.toml').match(/min = '([^']+)'/)[1]);
+  for (const file of ['README.md', 'README.en.md', 'docs/index.html']) {
+    const text = source(file);
+    assert.ok(text.includes('themes/' + name + '/'), file);
+    assert.ok(text.includes('theme = "' + name + '"'), file);
+    assert.ok(text.includes('/releases/tag/' + tag), file);
+    assert.ok(!text.includes('themes/GlitchCT/'), file);
+  }
+});
+
+test('theme installs under themes/Glitch_CT and upgrades without replacing any host files', t => {
   const tmp = mkdtempSync(join(tmpdir(), 'glitchct-install-'));
   t.after(() => rmSync(tmp, { recursive: true, force: true }));
   const site = join(tmp, 'blog');
-  const theme = join(site, 'themes', 'GlitchCT');
+  const theme = join(site, 'themes', 'Glitch_CT');
   const userFiles = {
     'hugo.toml': `baseURL = 'https://example.org/journal/'
 title = 'Independent Site'
-theme = 'GlitchCT'
+theme = 'Glitch_CT'
 `,
     'content/journal/entry.md': '+++\ntitle = "Existing entry"\ndate = "2024-02-03"\n+++\n\nBody from the host.\n',
     'assets/css/glitchct-custom.css': ':root { --host-setting: 42px; }',

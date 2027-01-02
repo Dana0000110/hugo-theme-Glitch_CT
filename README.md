@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.3"><picture><source media="(prefers-color-scheme: light)" srcset="docs/badges/release-day.png"><img src="docs/badges/release-night.png" alt="发行版 v0.1.0-beta.3" width="209" height="30"></picture></a>
+  <a href="https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.4"><picture><source media="(prefers-color-scheme: light)" srcset="docs/badges/release-day.png"><img src="docs/badges/release-night.png" alt="发行版 v0.1.0-beta.4" width="208" height="30"></picture></a>
   <a href="https://gohugo.io/installation/"><picture><source media="(prefers-color-scheme: light)" srcset="docs/badges/hugo-day.png"><img src="docs/badges/hugo-night.png" alt="Hugo Extended ≥ 0.158.0" width="224" height="30"></picture></a>
   <a href="LICENSE"><picture><source media="(prefers-color-scheme: light)" srcset="docs/badges/license-day.png"><img src="docs/badges/license-night.png" alt="许可证 MITNC-1.0" width="162" height="30"></picture></a>
 </p>
@@ -37,20 +37,22 @@
 
 **npm**　[首次接入](https://dana0000110.github.io/GlitchCT-Wiki/settings/#npm)后，在博客根目录运行 `npm run theme:update` 跟随 GitHub 标签更新。[指定版本回退](https://dana0000110.github.io/GlitchCT-Wiki/settings/#npm-rollback)会保留站点配置和文章。
 
-**ZIP**　在 [Releases](https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.3) 中下载主题安装包，解压到博客的 `themes/` 目录，确认有 `themes/GlitchCT/theme.toml`。
+**ZIP**　在 [Releases](https://github.com/Dana0000110/hugo-theme-Glitch_CT/releases/tag/v0.1.0-beta.4) 中下载主题安装包，解压到博客的 `themes/` 目录，确认有 `themes/Glitch_CT/theme.toml`。
 
 **Git**　在已有 Git 博客的根目录运行以下命令。
 
 ```sh
-git submodule add https://github.com/Dana0000110/hugo-theme-Glitch_CT.git themes/GlitchCT
-git -C themes/GlitchCT checkout v0.1.0-beta.3
+git submodule add https://github.com/Dana0000110/hugo-theme-Glitch_CT.git themes/Glitch_CT
+git -C themes/Glitch_CT checkout v0.1.0-beta.4
 ```
 
 使用 Git 或 ZIP 时，在**站点根目录**的 `hugo.toml` 顶部设置主题。已有同名键时修改原值。
 
 ```toml
-theme = "GlitchCT"
+theme = "Glitch_CT"
 ```
+
+从 beta.3 或更早版本升级时，请按[迁移说明](https://dana0000110.github.io/GlitchCT-Wiki/settings/#migration)同步修改主题目录名和配置。
 
 运行 `hugo server -D` 预览草稿。第一次建站请看[安装指南](https://dana0000110.github.io/GlitchCT-Wiki/#install)。启用搜索、日夜代码配色等功能时，按需合并[示例配置](exampleSite/hugo.toml)，保留自己的域名和文章。
 

@@ -15,7 +15,7 @@ function write(file, data) {
   writeFileSync(file, data)
 }
 
-test('npm update and rollback preserve site edits, scripts and local theme additions', async t => {
+for (const name of ['Glitch_CT', 'glitchct']) test('npm update and rollback preserve files under ' + name, async t => {
   const root = mkdtempSync(join(tmpdir(), 'glitchct-updates-'))
   const site = join(root, 'blog')
   const home = join(root, 'home')
@@ -49,18 +49,23 @@ test('npm update and rollback preserve site edits, scripts and local theme addit
     ? exec(process.execPath, [cli, ...args], { cwd, env })
     : exec('npm', args, { cwd, env })
   const run = (...args) => npm(site, 'run', 'theme:update', '--', ...args)
-  const installed = join(site, 'node_modules/glitchct')
+  const installed = join(site, 'node_modules/' + name)
   const backups = join(home, '.glitchct/backups')
   const verify = tag => {
     assert.equal('v' + JSON.parse(text(join(installed, 'package.json'))).version, tag)
-    assert.equal(JSON.parse(text(join(site, 'package.json'))).devDependencies.glitchct, host + path + tag)
-    assert.equal(JSON.parse(text(join(site, 'package-lock.json'))).packages['node_modules/glitchct'].resolved, host + path + tag)
+    assert.equal(JSON.parse(text(join(site, 'package.json'))).devDependencies[name], host + path + tag)
+    assert.equal(JSON.parse(text(join(site, 'package-lock.json'))).packages['node_modules/' + name].resolved, host + path + tag)
   }
 
   // Use the real npm CLI with local archives. No release, registry or credentials needed.
   const script = text(new URL('../scripts/update.mjs', import.meta.url))
     .replace('https://api.github.com', host).replace('https://codeload.github.com', host)
   write(join(pkg, 'scripts/update.mjs'), script)
+  write(join(pkg, 'layouts/home.html'), 'Theme loaded from npm')
+  const build = async () => {
+    await exec('hugo', ['--quiet', '--noBuildLock'], { cwd: site, env })
+    assert.equal(text(join(site, 'public/index.html')).trim(), 'Theme loaded from npm')
+  }
   mkdirSync(home)
   for (const tag of [old, next]) {
     write(join(pkg, 'package.json'), JSON.stringify({ name: 'glitchct', version: tag.slice(1), private: true }))
@@ -68,21 +73,24 @@ test('npm update and rollback preserve site edits, scripts and local theme addit
     archives.set(path + tag, readFileSync(join(root, result.stdout.trim())))
   }
   write(join(site, 'package.json'), '{"private":true}')
-  write(join(site, 'hugo.toml'), 'theme = "glitchct"')
-  await npm(site, 'install', '--save-dev', '--ignore-scripts', host + path + old)
-  await npm(site, 'pkg', 'set', 'scripts.theme:update=node node_modules/glitchct/scripts/update.mjs')
+  const config = 'themesDir = "node_modules"\ntheme = "' + name + '"'
+  write(join(site, 'hugo.toml'), config)
+  await npm(site, 'install', '--save-dev', '--ignore-scripts', (name === 'Glitch_CT' ? name + '@' : '') + host + path + old)
+  await npm(site, 'pkg', 'set', 'scripts.theme:update=node node_modules/' + name + '/scripts/update.mjs')
   assert.ok((await run('--check')).stdout.includes(next))
   verify(old)
+  await build()
   await assert.rejects(run('--to', 'v0.1.0-beta.1'))
   await assert.rejects(run('--to', 'main'))
   assert.equal(existsSync(backups), false)
   write(join(installed, 'local.txt'), 'old customization')
   await run()
   verify(next)
-  assert.equal(text(join(site, 'hugo.toml')), 'theme = "glitchct"')
-  assert.equal(text(join(backups, readdirSync(backups)[0], 'glitchct/local.txt')), 'old customization')
+  await build()
+  assert.equal(text(join(site, 'hugo.toml')), config)
+  assert.equal(text(join(backups, readdirSync(backups)[0], name, 'local.txt')), 'old customization')
   const files = ['hugo.toml', 'config/_default/params.toml', 'content/posts/new.md', 'assets/css/site.css',
-    'layouts/partials/custom.html', 'static/my.png', 'themes/GlitchCT/hugo.toml', 'scripts/site.js']
+    'layouts/partials/custom.html', 'static/my.png', 'themes/Glitch_CT/hugo.toml', 'scripts/site.js']
   for (const file of files) write(join(site, file), 'edited after update: ' + file)
   await npm(site, 'pkg', 'set', 'scripts.mine=node scripts/site.js')
   write(join(installed, 'assets/custom.css'), 'keep me')
@@ -94,7 +102,7 @@ test('npm update and rollback preserve site edits, scripts and local theme addit
   verify(old)
   assert.equal(readdirSync(backups).length, 2)
   const saved = readdirSync(backups).find(name => name.startsWith(next))
-  assert.equal(text(join(backups, saved, 'glitchct/assets/custom.css')), 'keep me')
+  assert.equal(text(join(backups, saved, name, 'assets/custom.css')), 'keep me')
   assert.equal(JSON.parse(text(join(site, 'package.json'))).scripts.mine, 'node scripts/site.js')
   await npm(site, 'ci', '--offline', '--ignore-scripts', '--include=dev')
   verify(old)
